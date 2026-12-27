@@ -7,6 +7,12 @@ Reglas:
 - La severidad, el peso y el riesgo de mortalidad del GRD (fuga, R6) y los médicos encriptados no pasan a Plata.
 - El desenlace (tipo de alta, fecha de alta, estadía) va a un archivo aparte; el de 2024 queda sellado.
 - Garantía: cada fila de Bronce está en Plata (misma cantidad de filas, mismo orden).
+
+Fase 3 v1.0 (alineada con la Fase 2 v1.0):
+- un identificador de paciente que es centinela no se usa (igual que la Fase 2);
+- N_DX_SECUNDARIOS cuenta los diagnósticos secundarios informados que no son centinela; N_DX_SEC_10, los de las 10 primeras posiciones (C1);
+- el desenlace lleva el rol de mortalidad y el de estadía de ``tipoalta_roles_v1.0.csv`` (ROL, ROL_ESTANCIA) y si el alta fue una
+  derivación a otro establecimiento (ES_DERIVACION, B2 y opción B de D14).
 """
 from __future__ import annotations
 
@@ -43,16 +49,21 @@ def _faltante(c: str) -> pl.Expr:
 
 
 def _contar_informadas(df: pl.DataFrame, columnas) -> pl.Series:
-    return df.select(pl.sum_horizontal([_informada(c).cast(pl.Int32) for c in columnas]).cast(pl.Int32).alias("n"))["n"]
+    """Diagnósticos informados: no nulos, no vacíos y que no son centinela (definición de la Fase 2 v1.0)."""
+    return df.select(pl.sum_horizontal([(_informada(c) & ~esquema.es_centinela(pl.col(c))).fill_null(False).cast(pl.Int32) for c in columnas])
+                     .cast(pl.Int32).alias("n"))["n"]
 
 
-def mapa_roles(etiquetas: list[str], roles: pl.DataFrame) -> tuple[dict[str, str], dict[str, str]]:
-    rol, canon = {}, {}
+def mapa_roles(etiquetas: list[str], roles: pl.DataFrame) -> tuple[dict[str, str], dict[str, str], dict[str, str]]:
+    """Etiqueta cruda de TIPOALTA -> (rol de mortalidad, nombre canónico, rol de estadía)."""
+    est = dict(zip(roles["tipoalta"].to_list(), roles["rol_estancia"].to_list())) if "rol_estancia" in roles.columns else {}
+    rol, canon, rol_e = {}, {}, {}
     for et in etiquetas:
         nombre, _, r = dfn.rol_de_etiqueta(et, roles)
         rol[et] = r or "SIN_DATO"
         canon[et] = nombre or "(sin rol)"
-    return rol, canon
+        rol_e[et] = est.get(nombre, "EXCLUIDO") if nombre else "EXCLUIDO"
+    return rol, canon, rol_e
 
 
 def transformar_lote(df: pl.DataFrame, anio: int, roles: pl.DataFrame, u: Umbrales) -> tuple[pl.DataFrame, pl.DataFrame, Counter, Counter]:
@@ -64,7 +75,7 @@ def transformar_lote(df: pl.DataFrame, anio: int, roles: pl.DataFrame, u: Umbral
     g = pl.col("IR_29301_COD_GRD").str.strip_chars()
     fmt6 = g.str.contains(r"^\d{6}$")
     idc = pl.col("CIP_ENCRIPTADO").str.strip_chars()
-    id_valido = idc.str.contains(r"^\d+$") & (idc.str.len_chars() >= int(u["id_largo_minimo"]))
+    id_valido = idc.str.contains(r"^\d+$") & (idc.str.len_chars() >= int(u["id_largo_minimo"])) & ~esquema.es_centinela(idc)
     base = df.select(
         "ID_EPISODIO",
         pl.col("ANIO_ARCHIVO").cast(pl.Int32).alias("ANIO_EGRESO"),
@@ -90,6 +101,7 @@ def transformar_lote(df: pl.DataFrame, anio: int, roles: pl.DataFrame, u: Umbral
     extra = pl.DataFrame({c: dfn.limpiar_categorica(cat[c]) for c in cat.columns})
     cuentas = pl.DataFrame({
         "N_DX_SECUNDARIOS": _contar_informadas(df, esquema.DIAG_SEC),
+        "N_DX_SEC_10": _contar_informadas(df, esquema.DIAG_SEC[:10]),
         "N_PROCEDIMIENTOS": _contar_informadas(df, esquema.PROC),
         "N_TRASLADOS_INTERNOS": _contar_informadas(df, esquema.FECHAS_TRASLADO),
         "ES_TRASLADO_ENTRANTE": dfn.entrante_tipo_procedencia(df["TIPO_PROCEDENCIA"]).cast(pl.Int8),
@@ -98,17 +110,20 @@ def transformar_lote(df: pl.DataFrame, anio: int, roles: pl.DataFrame, u: Umbral
     # ---- desenlace (aparte)
     alta = tr.a_fecha(pl.col("FECHAALTA"))
     etiquetas = df["TIPOALTA"].drop_nulls().unique().to_list()
-    rol, canon = mapa_roles(etiquetas, roles) if etiquetas else ({}, {})
+    rol, canon, rol_e = mapa_roles(etiquetas, roles) if etiquetas else ({}, {}, {})
     est_b = tr.estancia_dias(ing, alta)
     des = df.select(
         "ID_EPISODIO",
         pl.col("TIPOALTA").replace_strict(rol, default="SIN_DATO", return_dtype=pl.String).fill_null("SIN_DATO").alias("ROL") if etiquetas else pl.lit("SIN_DATO").alias("ROL"),
         pl.col("TIPOALTA").replace_strict(canon, default="(sin rol)", return_dtype=pl.String).fill_null(dfn.SIN_DATO).alias("ETIQUETA_TIPOALTA") if etiquetas else pl.lit(dfn.SIN_DATO).alias("ETIQUETA_TIPOALTA"),
+        pl.col("TIPOALTA").replace_strict(rol_e, default="EXCLUIDO", return_dtype=pl.String).fill_null("EXCLUIDO").alias("ROL_ESTANCIA") if etiquetas else pl.lit("EXCLUIDO").alias("ROL_ESTANCIA"),
         alta.alias("FECHAALTA"),
         pl.when(est_b >= 0).then(est_b).cast(pl.Int32).alias("ESTANCIA_DIAS"),
     )
     etiquetas_salida = [l for l in roles["tipoalta"].to_list() if dfn.codigo_tipoalta(l) in dfn.CODIGOS_SALIDA_HOSPITAL]
-    des = des.with_columns(pl.col("ETIQUETA_TIPOALTA").is_in(etiquetas_salida).cast(pl.Int8).alias("ES_TRASLADO_SALIENTE"))
+    etiquetas_deriv = [l for l in roles["tipoalta"].to_list() if dfn.codigo_tipoalta(l) in dfn.CODIGOS_DERIVACION]
+    des = des.with_columns(pl.col("ETIQUETA_TIPOALTA").is_in(etiquetas_salida).cast(pl.Int8).alias("ES_TRASLADO_SALIENTE"),
+                           pl.col("ETIQUETA_TIPOALTA").is_in(etiquetas_deriv).cast(pl.Int8).alias("ES_DERIVACION"))
     # ---- conteos de control
     falt: Counter = Counter()
     anul: Counter = Counter()

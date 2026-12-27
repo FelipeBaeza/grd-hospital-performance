@@ -15,7 +15,9 @@ el cambio se decidió antes o después de abrir 2024. Las horas son UTC.
 | Protocolo de la Fase 5 v1.0 (`fase5_evaluacion/config/protocolo_fase5.toml`) | 19-10-2026 12:16:38 (huella `5624bdae…`) | **Pre-registro de la evaluación** | Fija la regla de veredicto, el volumen mínimo, el embudo y la apertura única, 48 minutos antes de abrir 2024 |
 | Fase 1 v4 (`docs/historial/fase1/Informe_Fase1_v4_consenso.docx`) | Archivo del 19-10 a las 22:53. Su texto cita resultados de la Fase 5 de 2024 | **Enmienda posterior a la apertura** | Adopta como decisiones del proyecto lo que ya se había ejecutado. En los traslados entrantes da como motivo que excluirlos «obligaría a… repetir el examen de 2024» |
 | Fase 1 v5 (`docs/historial/fase1/Informe_Fase1_v5.docx`) | 21-10-2026 | Versión explicativa breve | Explica lo que se ejecutó, sin tomar decisiones nuevas. Reemplazada por la v6 |
-| Fase 1 v6 (`docs/fase1_comprension_dominio/Informe_Fase1_v6.docx`) | 25-10-2026 | **Informe vigente** | Restaura la estructura y el texto de la versión 2 y corrige lo que ya no se aplica, con cifras del repositorio. No toma decisiones nuevas. Incorpora la revisión técnica del profesor guía (24-10-2026); las observaciones que la Fase 2 ya había resuelto se responden en el informe de la Fase 2 (v6, sección 9; desde el 26-10-2026, v7, sección 12). La tabla de cambios respecto de la versión 2 y la respuesta a cada observación del profesor estuvieron en los anexos A y B hasta el commit `6321de3`; se quitaron el 25-10-2026 a pedido del autor, igual que el aviso a FONASA de los valores con forma de RUT (decisión 11) |
+| Fase 1 v6 (`docs/fase1_comprension_dominio/Informe_Fase1_v6.docx`; desde el 04-12-2026 también en `docs/historial/fase1/Informe_Fase1_v6.1_enfoque_anterior.docx` en su revisión 6.1 del 09-11-2026) | 25-10-2026 (v6.1: 09-11-2026) | **Último informe del enfoque anterior; vigente hasta el 04-12-2026** | Restaura la estructura y el texto de la versión 2 y corrige lo que ya no se aplica, con cifras del repositorio. No toma decisiones nuevas. Incorpora la revisión técnica del profesor guía (24-10-2026); las observaciones que la Fase 2 ya había resuelto se responden en el informe de la Fase 2 (v6, sección 9; desde el 26-10-2026, v7, sección 12). La tabla de cambios respecto de la versión 2 y la respuesta a cada observación del profesor estuvieron en los anexos A y B hasta el commit `6321de3`; se quitaron el 25-10-2026 a pedido del autor, igual que el aviso a FONASA de los valores con forma de RUT (decisión 11) |
+| Fase 1 v1.1, enfoque revisado (`docs/fase1_comprension_dominio/Informe_Fase1_v1.1_enfoque_revisado.docx`) | 04-12-2026 | **Informe vigente (enfoque revisado)** | Enmienda de la v1.0 después de la revisión senior de la Fase 2 (sección 5) |
+| Fase 1 v1.0, enfoque revisado (`docs/historial/fase1/Informe_Fase1_v1.0_enfoque_revisado.docx`) | 04-12-2026 | Primera versión del enfoque revisado; reemplazada por la v1.1 el mismo día | Reinicia la numeración por el cambio de enfoque (sección 4). Es un documento de diseño, posterior a las dos aperturas de 2024: no es pre-registro. Todo análisis nuevo que exige usa el diseño anidado |
 
 **Por qué el pre-registro es la versión del 27-09 y no la v3.** El plan de corrección proponía restituir la v3. Al
 revisar las fechas se ve que la v3 no puede probar que es anterior a la apertura. Además, se escribió después de
@@ -47,6 +49,7 @@ lo pre-registrado).
 | 10 | **Nombres de hospitales** (decisión 10) | — | «Pendiente definir» / «Aceptado» | Solo códigos, sin nombres | Fase 5 (D6), el 19-10 | Aclaración | Ninguno. Los códigos DEIS no anonimizan (H-18) | — |
 | 11 | **Qué no es el indicador** (§11.4) | Seminario §4.3 y §5.2 | Sin sección | Sección nueva | v4 | Aclaración | Ninguno | — |
 | 12 | **Qué pasa si un criterio falla en 2024** (§12) | Versión 2 (§12): si el modelo no supera a la logística en 2024, el modelo final es la logística | Igual | El protocolo de la Fase 5 v1.0 mantuvo un «plan B» (logística o línea base congeladas) que se activaría con el resultado de 2024 | Pre-registrado el 19-10, antes de abrir. Lo señaló el profesor guía (observación O1, 24-10) | Desviación de diseño: usa 2024 para elegir, contra la regla R7 | Ninguno: no se activó, porque los siete criterios se cumplieron | La v6 de la Fase 1 fija que en 2024 solo se reporta; los análisis posteriores usan el diseño anidado |
+| 13 | **Nombres de hospitales en la plataforma** (decisión 10; E2 del plan de la Fase 6) | — | «Pendiente definir» | Solo códigos (fila 10). **El 08-11-2026 el autor decidió mostrar el nombre** en la plataforma de la Fase 6, desde `Hospitales.csv`; los hospitales sin nombre en el catálogo no se muestran (hoy, el 200717) | 08-11-2026, después de las dos aperturas de 2024; no toca modelos ni la evaluación | Desviación | Ninguno en cifras. Cambia lo que ve el usuario: el riesgo de leer el indicador como ranking es mayor; se mantiene el orden por código y las advertencias. FONASA no ha respondido sobre las condiciones de publicación por hospital | — |
 
 ## 3. Cómo leer esta tabla
 
@@ -56,3 +59,87 @@ lo pre-registrado).
 - La enmienda 01 (`fase5_evaluacion/documentos/ENMIENDA_01.md`) convierte las filas 1, 2, 3 y 5 en análisis
   declarados, con una regla de lectura fijada antes de correrlos.
 - Las filas 6 y 7 dependen de terceros: el profesor guía (constancia) y una contraparte clínica.
+
+## 4. Enfoque revisado: versión 1.0 (04-12-2026)
+
+El 03-12-2026 el autor cambió el enfoque del proyecto. La Fase 1 se reescribió y su numeración parte de nuevo en la
+**versión 1.0 (enfoque revisado)**. Las versiones 2 a 6.1 quedan como historial del enfoque anterior y no se modifican.
+
+**Qué cambió.**
+
+- **Problema y usuario.** Antes: comparar el desempeño entre hospitales. Ahora: señalar dónde priorizar la revisión
+  clínica, para equipos de calidad y gestión (D1).
+- **Indicadores.** Antes: mortalidad y estadía con igual peso. Ahora: la mortalidad es el indicador principal y la
+  estadía forma parte de una medida de balance que vigila el alta o el traslado anticipados (D2, D5).
+- **Regla R9.** Lo que depende de la capacidad o la práctica del hospital no ajusta el modelo principal: el nivel de
+  cuidado al ingreso pasa a la sensibilidad S2 (D3). Responde al hallazgo H-10 (fila 5 de la tabla 2).
+- **Validez del indicador.** Se agregan los criterios V1 a V4 (kappa, estabilidad entre años, calibración por grupo
+  de pares), que reemplazan la regla del 80 % de hospitales en la misma zona (D6).
+- **Plataforma.** Solo códigos y acceso restringido hasta la respuesta de FONASA y la revisión ética (D9). Revierte la
+  desviación 13.
+
+**Cómo se protege la evaluación.** La v1.0 se escribió después de explorar los datos y de abrir 2024 dos veces con
+el enfoque anterior. Por eso no es un pre-registro. Todo análisis nuevo que exige se registra con fecha y código
+antes de correrlo y se evalúa en el diseño anidado (entrenar 2019–2021, elegir 2022, evaluar 2023). 2024 se informa
+solo como dato secundario.
+
+**Decisiones por ratificar.** D3 a D9 requieren la aprobación del profesor guía y, cuando corresponde, de la
+contraparte clínica. El detalle está en la sección 16 del informe y en `decisiones_v1.0.csv`.
+
+**Archivos de la v1.0.** Los archivos de configuración anteriores no se modifican, para no romper el código que los
+lee. Se agregan versiones nuevas con sufijo `_v1.0`:
+
+| Archivo anterior | Archivo v1.0 | Qué cambia |
+|---|---|---|
+| `config/fase1_spec.json` | `config/fase1_spec_v1.0.json` | Variables del modelo principal (39), diseño anidado, criterios V1–V4, medida de balance, sensibilidades S1–S10, plataforma restringida y una sola lista de comorbilidades que pueden ser complicaciones |
+| `decisiones_pendientes.csv` | `decisiones_v1.0.csv` | Decisiones D1–D13 con su estado |
+| `reglas_variables.csv` | `reglas_variables_v1.0.csv` | El nivel de cuidado y el ingreso crítico pasan a SENSIBILIDAD; las variables de estructura del hospital pasan a DESCARTAR; la procedencia hospitalaria y el tipo de actividad pasan a FILTRO_COHORTE |
+| `tipoalta_roles.csv` | `tipoalta_roles_v1.0.csv` | Alinea con la enmienda 03: la hospitalización domiciliaria cuenta como egreso vivo en mortalidad; alta voluntaria y fuga entran en estadía. Agrega la columna de medida de balance |
+
+Hasta que el código de las Fases 3 a 6 lea los archivos `_v1.0`, los resultados existentes corresponden al enfoque
+anterior.
+
+## 5. Enmienda 1.1 del enfoque revisado (04-12-2026)
+
+La revisión senior de la Fase 2 encontró cinco puntos donde la v1.0 no resistía los datos o quedaba incompleta. Se corrigieron en la v1.1,
+antes de implementar nada:
+
+| Punto | v1.0 | v1.1 | Por qué |
+|---|---|---|---|
+| Umbrales de lectura (D5) | Percentiles 10 y 90 entre todos los generales | Por año y nivel de complejidad | Los de mediana complejidad derivan 8,2 % frente a 3,1 %: quedarían marcados por su papel en la red |
+| Institutos (D7) | Embudo aparte | Cada uno contra su propia historia | Con 3 institutos no se puede estimar la variación entre hospitales |
+| COVID-19 (D15) | Sin regla | U07 principal fuera; S11 sin U07 en ninguna posición | NHS Digital excluye esta actividad del SHMI desde julio de 2020 |
+| Traslados (D14) | Salientes fuera y entrantes enlazados fuera | Opción A o B, a decidir por el profesor | Sacar a la vez al saliente y al entrante enlazado dejaba esas muertes fuera de todo hospital. La opción B es la decisión 13 aprobada el 02-11-2026 |
+| Reingreso (B4) | Solo desde 2021 | 2019–2020 y 2021–2024, dentro de cada régimen | El identificador es estable dentro de cada régimen |
+
+Se agregan las sensibilidades S11 (sin U07 en ninguna posición), S12 (Elixhauser con las 10 primeras posiciones, D16) y S13 (topes por GRD,
+declarada no factible). Los archivos `config/fase1_spec_v1.1.json` y `decisiones_v1.1.csv` reemplazan a los de la v1.0; `reglas_variables_v1.0.csv`
+y `tipoalta_roles_v1.0.csv` siguen vigentes.
+
+## 6. Ajuste del enfoque sobre la v1.1 (26-12-2026)
+
+El autor modificó la v1.1 sin crear una versión nueva. El texto anterior está en git (commit `ba1c895`).
+
+| Punto | Antes | Ahora | Por qué |
+|---|---|---|---|
+| Producto (D17) | Un sistema que genera el indicador de mortalidad | Una plataforma web; los modelos y los indicadores son su núcleo | Es una tesis de desarrollo y así lo planteó el informe de seminario |
+| Estadía (D2) | Solo medida de balance | Indicador propio junto a la mortalidad, y también parte de la medida de balance | Que exista el IEMA no hace innecesario el indicador: usa otro ajuste y otra referencia |
+
+No cambian los datos, los modelos, los límites ni el protocolo de la Fase 5, que ya evalúan los dos indicadores. El ajuste es posterior a
+ver los resultados de 2023 y anterior a aplicar los modelos vigentes a 2024.
+
+## 7. Ajuste de los modelos sobre la v1.1 (26-12-2026)
+
+El autor actualizó la v1.1 en el mismo archivo para que coincida con la Fase 4 v1.1, que el profesor guía aceptó el 23-12-2026.
+
+| Punto | Antes | Ahora |
+|---|---|---|
+| Variables (D11) | 39: 8 basales y 31 comorbilidades | 34: salen las 5 comorbilidades que pueden ser complicaciones, que pasan a S1 |
+| Modelos (D18) | Regresión, LightGBM y XGBoost | Regresión logística y de Poisson ampliadas; la versión simple y LightGBM son comparación |
+| Elección | Mejora de 0,01 en PR AUC | Equivalencia por hospital en 2023 y, si se cumple, menor pérdida en 2021 y 2022 |
+| Hospitalización domiciliaria (D18) | Egreso vivo en mortalidad | Fuera de mortalidad; se incluye en S7 |
+| Recalibración | Platt y factor único | Curva en los dos modelos, más dos términos para menores de 40 años en mortalidad |
+| V1 y S10 | Frente a la regresión logística | Frente a LightGBM (y la versión simple en S10) |
+| Diseño de 2023 | Entrena 2019–2021, elige 2022 | Elige con 2021 y 2022, entrena 2019–2022 y recalibra fuera de muestra |
+
+Estas decisiones son posteriores a ver los resultados de 2023. No cambian los modelos, los límites ni el protocolo de la Fase 5.

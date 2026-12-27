@@ -1,4 +1,4 @@
-"""Orquestador de la Fase 3: corre las etapas en orden, escribe las tablas de salida y verifica las ocho puertas."""
+"""Orquestador de la Fase 3 v1.0 (enfoque revisado; única versión vigente): corre las etapas en orden, escribe las tablas de salida y verifica las nueve puertas."""
 from __future__ import annotations
 
 import argparse
@@ -13,10 +13,13 @@ from pathlib import Path
 
 import polars as pl
 
-from . import bronce, catalogo, cohortes, definiciones as dfn, elixhauser, oro, plata, verificacion
-from .config import ANIO_SELLADO, ANIOS, ANIOS_RESULTADO, DIR_CONFIG, DIR_SALIDAS, RAIZ, RAIZ_PROYECTO, cargar_umbrales
+from . import bronce, catalogo, cohortes, definiciones as dfn, elixhauser, enlaces, hospital_anio, oro, plata, verificacion
+from .config import ANIO_SELLADO, ANIOS, ANIOS_RESULTADO, DIR_CONFIG, DIR_SALIDAS, RAIZ, RAIZ_PROYECTO, RUTA_ROLES, cargar_umbrales
 
-ETAPAS = ("bronce", "plata", "cohortes", "oro", "catalogo", "verificacion")
+ETAPAS = ("bronce", "plata", "cohortes", "oro", "hospital", "catalogo", "verificacion")
+RUTA_FASE2_HOSPITAL = RAIZ_PROYECTO / "fase2_eda" / "salidas" / "fase2_v1" / "completo" / "tablas" / "v1_hospital_indicador.csv"
+# tablas de versiones anteriores de la Fase 3 que ya no se generan: se borran al verificar para que no se lean como vigentes
+SALIDAS_OBSOLETAS = ("cascada_control_vs_oficial.csv", "comparacion_cascada_revision.csv", "cascada_revision.csv")
 
 
 def pico_ram_gb() -> float:
@@ -52,7 +55,7 @@ def descripcion_oro() -> pl.DataFrame:
     filas = [
         ("ID_EPISODIO", "Identificador del egreso: año, línea del archivo y huella del contenido", "clave", "no es predictor", "Bronce"),
         ("ANIO_EGRESO", "Año del archivo de egresos", "clave", "no es predictor", "nombre del archivo"),
-        ("SPLIT", "Conjunto: entrenamiento (2019–2022), calibración (2023) o prueba (2024); se decide solo por el año", "clave", "no es predictor", "ANIO_EGRESO"),
+        ("SPLIT", "Conjunto: entrenamiento (2019–2022), calibracion (2023) o prueba (2024); solo por el año", "clave", "no es predictor", "ANIO_EGRESO"),
         ("COD_HOSPITAL", "Código del hospital; sirve para agrupar resultados, nunca como predictor (R2)", "clave", "no es predictor", "COD_HOSPITAL"),
         ("EDAD_ANIOS", "Edad al ingreso, en años cumplidos (vacía si es imposible)", "numérica", "permitida", "FECHA_NACIMIENTO y FECHA_INGRESO"),
         ("SEXO", "Sexo registrado (MUJER, HOMBRE o SIN_DATO)", "categórica", "permitida", "SEXO"),
@@ -60,7 +63,6 @@ def descripcion_oro() -> pl.DataFrame:
         ("TIPO_INGRESO", "Forma de ingreso (urgencia o programado)", "categórica", "condicional", "TIPO_INGRESO"),
         ("TIPO_PROCEDENCIA", "De dónde viene el paciente", "categórica", "condicional", "TIPO_PROCEDENCIA"),
         ("PROCEDENCIA_AGR", "Procedencia agrupada: URGENCIA, PROGRAMADO o DERIVADO_OTRO_HOSPITAL (pendiente de revisión clínica)", "categórica", "condicional", "TIPO_PROCEDENCIA"),
-        ("NIVEL_CUIDADO_INGRESO", "1 si ingresó a una unidad de cuidados especiales (UCI, UTI o intermedios); vacía si falta el servicio", "binaria", "condicional", "SERVICIOINGRESO"),
         ("CIE10_3C", "Diagnóstico principal en 3 caracteres (los poco frecuentes: RARO)", "categórica", "permitida con reserva", "DIAGNOSTICO1"),
         ("GRUPO_CLINICO", "Capítulo CIE-10 del diagnóstico principal", "categórica", "permitida con reserva", "DIAGNOSTICO1 y catálogo CIE-10"),
     ]
@@ -70,13 +72,25 @@ def descripcion_oro() -> pl.DataFrame:
     filas += [
         ("EN_COHORTE_D", "El egreso pertenece a la cohorte de mortalidad (vacía en 2024)", "marca", "no es predictor", "cohortes"),
         ("EN_COHORTE_E", "El egreso pertenece a la cohorte de estadía (vacía en 2024)", "marca", "no es predictor", "cohortes"),
-        ("MORTALIDAD_BINARIA", "1 si el paciente falleció; archivo de desenlace aparte", "desenlace", "desenlace", "TIPOALTA"),
+        ("EN_COHORTE_D_B", "El egreso pertenece a la cohorte de mortalidad de la opción B de D14 (sensibilidad S6; vacía en 2024)", "marca", "no es predictor", "enlaces"),
+        ("MORTALIDAD_BINARIA", "1 si el paciente falleció (en la opción B, en el hospital que recibe al trasladado); archivo de desenlace aparte", "desenlace", "desenlace", "TIPOALTA"),
+        ("ES_HOSP_DOMICILIARIA", "1 si el alta fue a hospitalización domiciliaria (sensibilidad S7); archivo de desenlace aparte", "desenlace", "desenlace", "TIPOALTA"),
         ("ESTANCIA_DIAS", "Días de hospitalización (fecha de alta menos fecha de ingreso); archivo de desenlace aparte", "desenlace", "desenlace", "FECHAALTA y FECHA_INGRESO"),
-        ("ESTANCIA_DIAS_TOPE", "Estadía recortada en el percentil 99 de 2019–2022; archivo de desenlace aparte", "desenlace", "desenlace", "ESTANCIA_DIAS"),
+        ("ESTANCIA_DIAS_TOPE", "Estadía recortada en el percentil 99 de los años de entrenamiento (2019–2022); archivo de desenlace aparte", "desenlace", "desenlace", "ESTANCIA_DIAS"),
         ("N_COMORB_ELIX", "Número de categorías de Elixhauser; tabla de línea base aparte", "numérica", "solo línea base", "ELIX_01 a ELIX_31"),
         ("PUNTAJE_VAN_WALRAVEN", "Puntaje de van Walraven; tabla de línea base aparte", "numérica", "solo línea base", "ELIX_01 a ELIX_31"),
-        ("N_DX_SECUNDARIOS", "Cantidad de diagnósticos secundarios (exhaustividad); tabla de línea base aparte", "numérica", "no es predictor", "DIAGNOSTICO2 a DIAGNOSTICO35"),
+        ("N_DX_SECUNDARIOS", "Cantidad de diagnósticos secundarios informados (exhaustividad, C1); tabla de línea base aparte", "numérica", "no es predictor", "DIAGNOSTICO2 a DIAGNOSTICO35"),
+        ("N_DX_SEC_10", "Lo mismo con las 10 primeras posiciones (D16); tabla de línea base aparte", "numérica", "no es predictor", "DIAGNOSTICO2 a DIAGNOSTICO11"),
+        ("NIVEL_CUIDADO_INGRESO", "1 si ingresó a UCI, UTI o intermedios; vacía si falta el servicio. Fuera del modelo principal (R9/D3): solo sensibilidad S2", "binaria", "solo sensibilidad", "SERVICIOINGRESO"),
+        ("DX4", "Diagnóstico principal en 4 caracteres (sensibilidad S4)", "categórica", "solo sensibilidad", "DIAGNOSTICO1"),
+        ("CODIGO_DESENLACE", "I46, R57, J96, R99 o Z515 si el diagnóstico principal es un código de desenlace (S4, C2)", "categórica", "solo sensibilidad", "DIAGNOSTICO1"),
+        ("ES_CODIGO_DESENLACE", "1 si CODIGO_DESENLACE no está vacío", "binaria", "solo sensibilidad", "DIAGNOSTICO1"),
+        ("U07_PRINCIPAL", "1 si el diagnóstico principal es U07 (fuera de D por EX10)", "binaria", "solo sensibilidad", "DIAGNOSTICO1"),
+        ("U07_CUALQUIER", "1 si hay U07 en cualquier posición (sensibilidad S11)", "binaria", "solo sensibilidad", "DIAGNOSTICO1 a DIAGNOSTICO35"),
+        ("ES_TRASLADO_ENTRANTE", "1 si la procedencia es otro hospital (C3)", "binaria", "solo sensibilidad", "TIPO_PROCEDENCIA"),
     ]
+    for i in elixhauser.IDS:
+        filas.append((i.replace("ELIX_", "ELIX10_"), f"Elixhauser con las 10 primeras posiciones secundarias: {nombres[i]} (sensibilidad S12, D16)", "binaria", "solo sensibilidad", "DIAGNOSTICO2 a DIAGNOSTICO11"))
     return pl.DataFrame(filas, schema=["columna", "descripcion", "tipo", "estado", "origen"], orient="row")
 
 
@@ -84,7 +98,7 @@ def run(data_root: Path, capas: Path, salidas: Path, etapas: list[str], anios: l
     u = cargar_umbrales()
     tablas = salidas / "tablas"
     tablas.mkdir(parents=True, exist_ok=True)
-    roles = pl.read_csv(DIR_CONFIG / "tipoalta_roles.csv")
+    roles = pl.read_csv(RUTA_ROLES)
     d_b, d_p, d_s, d_c, d_o = (capas / n for n in ("bronce", "plata", "sellado", "cohortes", "oro"))
     tiempos = []
 
@@ -107,22 +121,30 @@ def run(data_root: Path, capas: Path, salidas: Path, etapas: list[str], anios: l
         fin()
     if "cohortes" in etapas:
         fin = paso("cohortes")
-        casc = []
         for a in anios:
             print(f"[cohortes] {a}", flush=True)
-            casc.append(cohortes.construir_cohorte(a, d_p, d_c, u))
+            cohortes.construir_cohorte(a, d_p, d_c, u)
+        print("[cohortes] enlaces (opción B de D14 y reingresos)", flush=True)
+        var = enlaces.construir_enlaces(anios, d_p, d_c, u)
+        if var.height:
+            var.write_csv(d_c / "variante_traslados_interna.csv")
         fin()
     if "oro" in etapas:
         fin = paso("oro")
         info = oro.construir_oro(anios, d_p, d_c, d_o, proyecto / "CIE-10.csv", u)
         print("[oro] matrices", flush=True)
-        m = oro.construir_matrices(anios, d_p, d_o, u)
+        m = oro.construir_matrices(anios, d_p, d_o, u, d_c)
         fin()
-        escribir(texto_suprimido(info["tabla_vocabularios"], ["n_entrenamiento"], int(u["celda_minima"])), tablas / "oro_vocabularios.csv")
+        escribir(texto_suprimido(info["tabla_vocabularios"], ["n_aprendizaje"], int(u["celda_minima"])), tablas / "oro_vocabularios.csv")
         (d_o / "parametros_oro.json").write_text(json.dumps({**m, "vocabularios": info["vocabularios"]}, indent=1), encoding="utf8")
+    if "hospital" in etapas:
+        fin = paso("hospital")
+        print("[hospital] tabla hospital-año (uso interno)", flush=True)
+        hospital_anio.construir(anios, d_p, d_c, d_o, u)
+        fin()
     if "catalogo" in etapas:
         fin = paso("catalogo")
-        cat, concil = catalogo.construir_catalogo(anios, d_p, d_c, d_o, proyecto / "Hospitales.csv", int(u["celda_minima"]))
+        cat, concil = catalogo.construir_catalogo(anios, d_p, d_c, d_o, proyecto / "Hospitales.csv", int(u["celda_minima"]), int(u["volumen_minimo"]))
         escribir(cat, tablas / "catalogo_hospitales_anio.csv")
         escribir(concil, tablas / "catalogo_conciliacion.csv")
         (tablas / "catalogo_hospitales.sql").write_text(catalogo.script_sql(cat), encoding="utf8")
@@ -165,30 +187,61 @@ def tablas_resumen(capas: Path, salidas: Path, anios: list[int]) -> None:
                             "episodios_mismo_paciente_mismas_fechas": r["episodios_mismo_paciente_mismas_fechas"]} for r in rp]), tablas / "plata_resumen.csv")
     escribir(pl.DataFrame([{"anio": r["anio"], "regla": k, "n": v} for r in rp for k, v in r["anulados"].items()]).pipe(texto_suprimido, ["n"], celda), tablas / "plata_anulados.csv")
     escribir(pl.DataFrame([{"anio": r["anio"], "columna": k, "n_faltantes": v, "prop": (v / r["filas_plata"]) if (v == 0 or v >= celda) else None} for r in rp for k, v in r["faltantes"].items()]).pipe(texto_suprimido, ["n_faltantes"], celda), tablas / "plata_faltantes.csv")
-    # cascada
-    casc = pl.concat([cohortes_cascada_desde_archivo(d_c, d_p, a) for a in anios])
-    escribir(casc, tablas / "cascada_fase3.csv")
-    comp = cohortes.comparar_con_referencia(casc, DIR_CONFIG / "cifras_referencia_cascada.csv")
-    escribir(comp, tablas / "comparacion_cascada_fase2.csv")
+    # cascada (única cohorte: Fase 3 v1.0)
+    for f in SALIDAS_OBSOLETAS:
+        (tablas / f).unlink(missing_ok=True)
+    casc = pl.concat([cohortes_cascada_desde_archivo(d_c, a) for a in anios])
     cuadran = {str(a): cohortes.cuadra(casc.filter(pl.col("periodo") == str(a))) for a in anios}
-    (tablas / "cascada_cuadra.json").write_text(json.dumps({"por_anio": cuadran, "todas_cuadran": all(cuadran.values())}, indent=1), encoding="utf8")
-    # períodos
+    escribir(cohortes.cascada_publicable(casc, celda), tablas / "cascada_fase3.csv")
+    res = [a for a in anios if a in ANIOS_RESULTADO]
+    total = periodo_total(casc, res)
+    comp = cohortes.comparar_con_referencia(pl.concat([casc, total], how="vertical_relaxed"), DIR_CONFIG / "cifras_referencia_fase2_v1.csv")
+    comp = comp.filter(pl.col("periodo").is_in([str(a) for a in anios] + ([total["periodo"][0]] if total.height else [])))
+    escribir(texto_suprimido(comp, ["n_fase2", "n_fase3"], celda), tablas / "comparacion_cascada_fase2.csv")
+    (tablas / "cascada_cuadra.json").write_text(json.dumps({"por_anio": cuadran, "todas_cuadran": all(cuadran.values()), "version_fase": "1.0",
+                                                            "reglas": "Fase 1 v1.1 y Fase 2 v1.0 (única cohorte)"}, indent=1), encoding="utf8")
+    # opción B de D14 (S6) frente a la Fase 2 v1.0
+    ruta_var = d_c / "variante_traslados_interna.csv"
+    if ruta_var.exists():
+        var = pl.read_csv(ruta_var)
+        cols_n = [c for c in var.columns if not c.startswith("mortalidad") and c != "periodo"]
+        escribir(texto_suprimido(var, cols_n, celda), tablas / "variante_traslados.csv")
+        ref = pl.read_csv(DIR_CONFIG / "cifras_referencia_fase2_v1_traslados.csv")
+        lv = var.unpivot(index="periodo", on=cols_n, variable_name="cifra", value_name="n_fase3").with_columns(pl.col("periodo").cast(pl.String))
+        lr = ref.unpivot(index="periodo", on=cols_n, variable_name="cifra", value_name="n_fase2").with_columns(pl.col("periodo").cast(pl.String))
+        ct = lr.join(lv, on=["periodo", "cifra"], how="inner").with_columns((pl.col("n_fase3") - pl.col("n_fase2")).alias("diferencia"),
+                                                                             (pl.col("n_fase3") == pl.col("n_fase2")).alias("coincide"))
+        escribir(texto_suprimido(ct, ["n_fase2", "n_fase3"], celda), tablas / "comparacion_traslados_fase2.csv")
+    # comparación de la tabla hospital-año con la Fase 2 v1.0 (sin códigos de hospital: solo cuántas celdas coinciden)
+    ruta_ind = d_o / "hospital_anio_indicadores.parquet"
+    if ruta_ind.exists() and RUTA_FASE2_HOSPITAL.exists():
+        escribir(hospital_anio.comparar_con_fase2(pl.read_parquet(ruta_ind), RUTA_FASE2_HOSPITAL), tablas / "comparacion_hospital_fase2.csv")
+    # períodos de la partición
     per = []
     for nombre, lista, pasos in (("2019-2024 (estructura)", list(anios), ["TOTAL", "EX01", "EX02", "EX03", "A", "EX04", "B", "EX05", "C"]),
-                                 ("2019-2023 (desenlace)", [a for a in anios if a in ANIOS_RESULTADO], ["TOTAL", "C", "EX06", "D", "EX07", "EX08", "E"]),
-                                 ("2019-2022 (entrenamiento)", [a for a in anios if a <= 2022], ["D", "E"]), ("2023 (calibración)", [2023] if 2023 in anios else [], ["D", "E"])):
+                                 ("2019-2023 (desenlace)", res, ["TOTAL", "C", "EX06", "EX09", "EX10", "D", "EX07", "EX07b", "EX08", "E"]),
+                                 ("2019-2022 (entrenamiento)", [a for a in anios if a in u.anios_aprendizaje], ["D", "E"]),
+                                 ("2023 (calibracion)", [a for a in anios if a == u.particion["anio_calibracion"]], ["D", "E"])):
         sub = casc.filter(pl.col("periodo").is_in([str(a) for a in lista]) & pl.col("paso").is_in(pasos)).group_by("paso", "descripcion", "orden").agg(pl.col("n").sum()).sort("orden")
         per += [{"periodo": nombre, "paso": r["paso"], "descripcion": r["descripcion"], "n": r["n"]} for r in sub.iter_rows(named=True)]
-    escribir(pl.DataFrame(per), tablas / "cascada_periodos.csv")
+    perdf = pl.DataFrame(per)
+    if perdf.filter((pl.col("n") > 0) & (pl.col("n") < celda)).height:
+        raise ValueError("un paso de un período tiene de 1 a 9 egresos")
+    escribir(perdf, tablas / "cascada_periodos.csv")
 
 
-def cohortes_cascada_desde_archivo(d_c: Path, d_p: Path, a: int) -> pl.DataFrame:
+def periodo_total(casc: pl.DataFrame, res: list[int]) -> pl.DataFrame:
+    """Suma de la cascada en los años con desenlace (fila «2019-2023»), para compararla con la Fase 2 v1.0."""
+    if not res:
+        return casc.clear()
+    sub = casc.filter(pl.col("periodo").is_in([str(a) for a in res]))
+    return sub.group_by("orden", "paso", "tipo", "descripcion", "usa_desenlace", "alcance").agg(pl.col("n").sum()).with_columns(
+        pl.lit(f"{res[0]}-{res[-1]}").alias("periodo"), pl.lit(None, dtype=pl.Float64).alias("prop_del_total")).select(casc.columns).sort("orden")
+
+
+def cohortes_cascada_desde_archivo(d_c: Path, a: int) -> pl.DataFrame:
     """Reconstruye la cascada de un año desde el archivo de cohorte (así se puede regenerar sin recalcular)."""
-    c = pl.read_parquet(d_c / f"cohorte_{a}.parquet")
-    if a != ANIO_SELLADO:
-        des = pl.read_parquet(d_p / f"desenlace_{a}.parquet", columns=["ROL"])
-        c = c.with_columns(des["ROL"])
-    return cohortes.cascada_anio(c, a)
+    return cohortes.cascada_anio(pl.read_parquet(d_c / f"cohorte_{a}.parquet"), a)
 
 
 def tablas_oro(capas: Path, salidas: Path, anios: list[int]) -> dict:
@@ -211,10 +264,10 @@ def tablas_oro(capas: Path, salidas: Path, anios: list[int]) -> dict:
                                       (pl.col("ESTANCIA_DIAS") > pl.col("ESTANCIA_DIAS_TOPE")).sum().alias("n_recortados")).sort("SPLIT"), tablas / "oro_estadia_conjuntos.csv")
     par = json.loads((d_o / "parametros_oro.json").read_text(encoding="utf8"))
     tope = int(par["tope_estancia_dias"])
-    # tope recalculado de forma independiente (solo 2019-2022) y vocabularios con y sin 2023-2024
+    # tope recalculado de forma independiente (solo años de aprendizaje) y vocabularios sin los años posteriores
     dias = []
     for a in anios:
-        if a in u.particion["anios_entrenamiento"]:
+        if a in u.anios_aprendizaje:
             c = pl.read_parquet(capas / "cohortes" / f"cohorte_{a}.parquet", columns=["E"])
             des = pl.read_parquet(d_p / f"desenlace_{a}.parquet", columns=["ESTANCIA_DIAS"])
             dias.append(des.filter(c["E"])["ESTANCIA_DIAS"].to_numpy())
@@ -222,14 +275,14 @@ def tablas_oro(capas: Path, salidas: Path, anios: list[int]) -> dict:
     d_ent = np.concatenate(dias)
     tope_indep = oro.percentil_estancia(d_ent, float(u["percentil_estancia"]))
     afect = int((d_ent > tope).sum())
-    escribir(pl.DataFrame([{"percentil": u["percentil_estancia"], "tope_dias": tope, "n_sobrevivientes_2019_2022": len(d_ent), "n_recortados": afect, "prop_recortados": afect / len(d_ent),
+    escribir(pl.DataFrame([{"percentil": u["percentil_estancia"], "anios_aprendizaje": "-".join(map(str, u.anios_aprendizaje)), "tope_dias": tope, "n_sobrevivientes_aprendizaje": len(d_ent), "n_recortados": afect, "prop_recortados": afect / len(d_ent),
                             "maximo_dias": int(d_ent.max())}]), tablas / "oro_estancia_percentil99.csv")
     voc_ok = True
-    # vocabularios: se recalculan desde los archivos finales solo con 2019–2022 y se comparan con la tabla guardada
+    # vocabularios: se recalculan desde los archivos finales solo con los años de aprendizaje y se comparan con la tabla guardada
     tv = pl.read_csv(tablas / "oro_vocabularios.csv", infer_schema=False)
     conservados = {v: set(tv.filter((pl.col("variable") == v) & (pl.col("conservado") == "true"))["nivel"].to_list()) for v in oro.CATEGORICAS}
     for a in anios:
-        if a in u.particion["anios_entrenamiento"]:
+        if a in u.anios_aprendizaje:
             p = pl.read_parquet(d_o / f"oro_predictores_{a}.parquet", columns=list(oro.CATEGORICAS))
             for v in oro.CATEGORICAS:
                 vistos = set(p[v].unique().to_list()) - {"RARO"}
@@ -251,7 +304,7 @@ def determinismo(capas_a: Path, capas_b: Path) -> dict:
 
 
 def main(argv=None) -> int:
-    ap = argparse.ArgumentParser(description="Fase 3: preparación de los datos")
+    ap = argparse.ArgumentParser(description="Fase 3 v1.0 (enfoque revisado; única versión vigente): preparación de los datos")
     ap.add_argument("--data-root", required=True, help="carpeta con los archivos GRD_PUBLICO_<año>.txt")
     ap.add_argument("--capas", help="carpeta de las capas (por defecto <data-root>/_fase3_capas)")
     ap.add_argument("--etapas", default=",".join(ETAPAS))

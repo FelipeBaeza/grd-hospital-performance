@@ -1,0 +1,25 @@
+secuencia,tarea,anio,proposito,n_columnas,columnas_resultado,reglas,decision,motivo
+1,V1,2019,resultado,11,FECHAALTA;TIPOALTA,"",PERMITIDO,año no expuesto
+2,V1,2019,estructura,34,"","",PERMITIDO,año no expuesto
+3,V1,2019,resultado,7,FECHAALTA,"",PERMITIDO,año no expuesto
+4,V1,2019,estructura,34,"","",PERMITIDO,año no expuesto
+5,V1,2020,resultado,11,FECHAALTA;TIPOALTA,"",PERMITIDO,año no expuesto
+6,V1,2020,estructura,34,"","",PERMITIDO,año no expuesto
+7,V1,2020,resultado,7,FECHAALTA,"",PERMITIDO,año no expuesto
+8,V1,2020,estructura,34,"","",PERMITIDO,año no expuesto
+9,V1,2021,resultado,11,FECHAALTA;TIPOALTA,"",PERMITIDO,año no expuesto
+10,V1,2021,estructura,34,"","",PERMITIDO,año no expuesto
+11,V1,2021,resultado,7,FECHAALTA,"",PERMITIDO,año no expuesto
+12,V1,2021,estructura,34,"","",PERMITIDO,año no expuesto
+13,V1,2022,resultado,11,FECHAALTA;TIPOALTA,"",PERMITIDO,año no expuesto
+14,V1,2022,estructura,34,"","",PERMITIDO,año no expuesto
+15,V1,2022,resultado,7,FECHAALTA,"",PERMITIDO,año no expuesto
+16,V1,2022,estructura,34,"","",PERMITIDO,año no expuesto
+17,V1,2023,resultado,11,FECHAALTA;TIPOALTA,"",PERMITIDO,año no expuesto
+18,V1,2023,estructura,34,"","",PERMITIDO,año no expuesto
+19,V1,2023,resultado,7,FECHAALTA,"",PERMITIDO,año no expuesto
+20,V1,2023,estructura,34,"","",PERMITIDO,año no expuesto
+21,V1,2024,estructura,9,"","",PERMITIDO,año expuesto sin columnas de resultado
+22,V1,2024,estructura,34,"","",PERMITIDO,año expuesto sin columnas de resultado
+23,V1,2024,estructura,3,"","",PERMITIDO,año expuesto sin columnas de resultado
+24,V1,2024,estructura,34,"","",PERMITIDO,año expuesto sin columnas de resultado

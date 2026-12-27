@@ -1,0 +1,344 @@
+{
+  "version": "Fase 1 v1.1, enfoque revisado (04-12-2026; enmienda de la v1.0 tras la revisión senior de la Fase 2)",
+  "documento": "Informe_Fase1_v1.1_enfoque_revisado.docx",
+  "reemplaza_a": "Fase 1 v1.0 (04-12-2026) y v6.1 del enfoque anterior",
+  "enfoque": {
+    "ajuste_2026_12_26": "la plataforma web es el producto (D17) y la estadia vuelve a ser indicador junto a la mortalidad (D2); no cambia datos, modelos ni limites",
+    "producto": "Plataforma web que integra los modelos y presenta los dos indicadores por hospital",
+    "problema": "Priorizar la revision clinica: senalar hospitales y periodos donde mueren mas pacientes, o las estadias duran mas, de lo esperado segun su casuistica",
+    "indicadores": [
+      "O/E de mortalidad intrahospitalaria",
+      "O/E de estadia de sobrevivientes"
+    ],
+    "medida_de_balance": "O/E de estadia de sobrevivientes, tasa de traslado saliente, tasa de hospitalizacion domiciliaria y reingreso a 30 dias (opcional, desde 2021)",
+    "usos_no_permitidos": [
+      "ranking",
+      "asignacion de recursos",
+      "premios o sanciones",
+      "eleccion de hospital por pacientes"
+    ],
+    "ajuste_modelos_2026_12_26": "se alinea con la Fase 4 v1.1, aceptada por el profesor guia el 23-12-2026 (D11, D18); decisiones posteriores a ver 2023"
+  },
+  "particion": {
+    "entrenamiento": [
+      2019,
+      2020,
+      2021,
+      2022
+    ],
+    "pliegues_validacion": [
+      {
+        "entrena": [
+          2019,
+          2020
+        ],
+        "valida": [
+          2021
+        ]
+      },
+      {
+        "entrena": [
+          2019,
+          2020,
+          2021
+        ],
+        "valida": [
+          2022
+        ]
+      }
+    ],
+    "calibracion": [
+      2023
+    ],
+    "prueba": [
+      2024
+    ],
+    "prueba_es_ciega": false,
+    "diseno_anidado": {
+      "entrena": [
+        2019,
+        2020,
+        2021,
+        2022
+      ],
+      "elige": [
+        2021,
+        2022
+      ],
+      "evalua": [
+        2023
+      ],
+      "aplica_a": "todo analisis nuevo exigido por la v1.0 (modelo sin nivel de cuidado, medida de balance, criterios V1-V4, sensibilidades S1-S10)",
+      "nota": "2024 se informa como dato secundario y no decide nada (incidente I-01 y aperturas del 19-10 y 04-11-2026); 2023 se mide recalibrado fuera de muestra en 5 bloques"
+    }
+  },
+  "variables_modelo_principal": {
+    "basales": [
+      "EDAD_ANIOS",
+      "SEXO",
+      "ES_FIN_SEMANA",
+      "TIPO_INGRESO",
+      "TIPO_PROCEDENCIA",
+      "PROCEDENCIA_AGR",
+      "CIE10_3C",
+      "GRUPO_CLINICO"
+    ],
+    "elixhauser": [
+      "ELIX_01",
+      "ELIX_02",
+      "ELIX_03",
+      "ELIX_05",
+      "ELIX_06",
+      "ELIX_07",
+      "ELIX_08",
+      "ELIX_09",
+      "ELIX_10",
+      "ELIX_11",
+      "ELIX_12",
+      "ELIX_13",
+      "ELIX_14",
+      "ELIX_15",
+      "ELIX_16",
+      "ELIX_17",
+      "ELIX_18",
+      "ELIX_19",
+      "ELIX_20",
+      "ELIX_21",
+      "ELIX_23",
+      "ELIX_27",
+      "ELIX_28",
+      "ELIX_29",
+      "ELIX_30",
+      "ELIX_31"
+    ],
+    "total": 34,
+    "cie10_raro_min_egresos_2019_2022": 100
+  },
+  "variables_solo_sensibilidad": {
+    "NIVEL_CUIDADO_INGRESO": "R9: depende de la capacidad o practica del hospital; solo en S2",
+    "ELIX_04": "D11: puede ser una complicacion de la hospitalizacion; solo en S1",
+    "ELIX_22": "D11: puede ser una complicacion de la hospitalizacion; solo en S1",
+    "ELIX_24": "D11: puede ser una complicacion de la hospitalizacion; solo en S1",
+    "ELIX_25": "D11: puede ser una complicacion de la hospitalizacion; solo en S1",
+    "ELIX_26": "D11: puede ser una complicacion de la hospitalizacion; solo en S1"
+  },
+  "codigos_desenlace": {
+    "diagnostico_principal_3c": [
+      "I46",
+      "R57",
+      "J96",
+      "R99"
+    ],
+    "diagnostico_principal_4c": [
+      "Z51.5"
+    ],
+    "tratamiento": "se mantienen en el modelo; tasa por hospital como condicion de lectura C2; S4 los excluye",
+    "estado": "lista por validar con la contraparte clinica (D4)"
+  },
+  "elixhauser": {
+    "categorias": 31,
+    "posibles_complicaciones": [
+      "ELIX_04",
+      "ELIX_22",
+      "ELIX_24",
+      "ELIX_25",
+      "ELIX_26"
+    ],
+    "nota": "Lista única (D11), verificada en elixhauser_categorias.csv de las Fases 2 y 3. Falta verificar el código de la enmienda 01 (análisis 2.1)."
+  },
+  "estadia": {
+    "tope_dias": 53,
+    "regla": "percentil 99 de sobrevivientes 2019-2022, aplicado a observados y esperados",
+    "objetivo": [
+      "poisson"
+    ]
+  },
+  "criterios_modelo": {
+    "mortalidad": {
+      "bss_minimo": 0.0,
+      "pendiente_calibracion": [
+        0.8,
+        1.2
+      ],
+      "oe_global": [
+        0.95,
+        1.05
+      ],
+      "reportar_tambien": [
+        "PR AUC",
+        "estadistico C"
+      ]
+    },
+    "estadia": {
+      "oe_global": [
+        0.95,
+        1.05
+      ],
+      "devianza": "menor que una prediccion constante",
+      "reportar_tambien": [
+        "error absoluto medio"
+      ]
+    },
+    "se_revisan_en": 2023,
+    "acciones_si_falla": {
+      "bss_pendiente_oe": "Se recalibra con 2023; si no alcanza, se reporta y se analiza.",
+      "oe_estadia": "Se revisan la recalibracion y la regla de estadias largas.",
+      "devianza_estadia": "Se reporta y se analiza."
+    },
+    "eleccion": {
+      "kappa_min": 0.8,
+      "spearman_min": 0.95,
+      "max_cambios_zona": 2,
+      "si_equivalentes": "menor perdida media en 2021 y 2022",
+      "si_no": "se consulta al profesor guia",
+      "registrada": "2026-12-21, despues de ver resultados de 2023"
+    }
+  },
+  "criterios_validez_indicador": {
+    "V1": {
+      "mide": "kappa de Cohen de la zona entre modelo final y LightGBM",
+      "minimo": 0.6
+    },
+    "V2": {
+      "mide": "robustez frente a cada sensibilidad S1-S10",
+      "kappa_minimo": 0.6,
+      "fraccion_marcados_que_siguen_marcados": 0.6667
+    },
+    "V3": {
+      "mide": "rho de Spearman del O/E entre anios consecutivos",
+      "minimo": 0.7
+    },
+    "V4": {
+      "mide": "O/E global por grupo de pares",
+      "rango": [
+        0.9,
+        1.1
+      ]
+    },
+    "se_evaluan_en": "diseno anidado (2023)",
+    "si_falla": "se reporta y la plataforma muestra la advertencia correspondiente",
+    "estado": "por ratificar (D6)"
+  },
+  "criterios_proyecto": {
+    "U1": {
+      "usuarios": 5,
+      "tareas": 6,
+      "aciertos_minimos_por_tarea": 4
+    },
+    "O1_latencia_maxima_s": 2.0,
+    "O2_celda_minima_publicable": 10,
+    "O2_prohibir_reconstruccion": true
+  },
+  "indicador": {
+    "z_95": 1.959964,
+    "z_998": 3.090232,
+    "winsor": 0.1,
+    "efectos_aleatorios": "aditivo DerSimonian-Laird",
+    "ic_hospital": "Poisson exacto 95 %",
+    "volumen_minimo": {
+      "egresos": 500,
+      "muertes_esperadas": 10,
+      "estado": "adoptado (D13)"
+    },
+    "rebase_anual_en_despliegue": true,
+    "grupos_de_pares": {
+      "embudo_principal": [
+        "general de alta complejidad",
+        "general de mediana complejidad"
+      ],
+      "institutos": "cada uno contra su propia historia: O/E por año con intervalo exacto de Poisson, sin embudo",
+      "fuera": [
+        "pediatrico"
+      ],
+      "estado": "por ratificar (D7)"
+    }
+  },
+  "balance_y_contexto": {
+    "B1": "O/E de estadia de sobrevivientes con tope 53 dias e IC 95 %",
+    "B2": "tasa de traslado saliente",
+    "B3": "tasa de hospitalizacion domiciliaria",
+    "B4": "reingreso de urgencia a 30 días (1 a 30 días tras el alta, siguiente hospitalización), dentro de cada régimen de identificador (2019-2020 y 2021-2024)",
+    "C1": "indice de exhaustividad de codificacion",
+    "C2": "tasa de codigos de desenlace",
+    "C3": "proporcion de traslados entrantes",
+    "umbral_percentil_dentro_de_pares": {
+      "alto": 0.9,
+      "bajo": 0.1,
+      "agrupacion": "por año y nivel de complejidad (alta y mediana por separado)",
+      "alternativa": "tasa esperada según la casuística, si las marcas no se repiten entre años en el ensayo de la Fase 2 v1.0"
+    },
+    "condiciones_de_lectura": [
+      {
+        "si": "mortalidad bajo lo esperado",
+        "y": "B1 <= p10 o B2/B3/B4 >= p90",
+        "etiqueta": "Mortalidad bajo lo esperado; revisar alta anticipada"
+      },
+      {
+        "si": "mortalidad bajo lo esperado",
+        "y": "C1 o C2 >= p90",
+        "etiqueta": "Mortalidad bajo lo esperado; revisar codificacion"
+      },
+      {
+        "si": "mortalidad sobre lo esperado",
+        "y": "C1 <= p10",
+        "etiqueta": "Mortalidad sobre lo esperado; posible subregistro de comorbilidades"
+      },
+      {
+        "si": "mortalidad sobre lo esperado",
+        "y": "C3 >= p90",
+        "etiqueta": "Mortalidad sobre lo esperado; hospital de derivacion, revisar casuistica"
+      }
+    ],
+    "estado": "por ratificar (D5)"
+  },
+  "sensibilidades": {
+    "S1": "con ELIX_04, 22, 24, 25 y 26",
+    "S2": "con NIVEL_CUIDADO_INGRESO",
+    "S3": "sin TIPO_INGRESO, TIPO_PROCEDENCIA ni PROCEDENCIA_AGR",
+    "S4": "sin episodios con codigos de desenlace",
+    "S5": "entrenamiento sin 2020 y 2021",
+    "S6": "la opción de D14 que no se elija como principal",
+    "S7": "con hospitalizacion domiciliaria: egreso vivo en mortalidad y agregada a estadia",
+    "S8": "embudo por nivel de complejidad",
+    "S9": "embudo sin winsorizar",
+    "S10": "LightGBM o la version simple en vez del modelo final",
+    "S11": "sin U07 en ninguna posición",
+    "S12": "Elixhauser solo con las 10 primeras posiciones de diagnóstico secundario",
+    "S13": "topes de estadía por GRD (no factible: sin puntos de corte)"
+  },
+  "plataforma": {
+    "mostrar_nombres_hospital": false,
+    "orden": "por codigo",
+    "ranking": false,
+    "acceso_vista_institucional": [
+      "profesor guia",
+      "comite evaluador"
+    ],
+    "hasta": "respuesta escrita de FONASA y revision del Comite de Etica Institucional",
+    "estado": "por ratificar (D9); revierte E2 del 08-11-2026"
+  },
+  "cohorte": {
+    "reglas": "enmienda 03 + v1.1",
+    "covid": {
+      "excluir_u07_principal": true,
+      "sensibilidad_S11": "sin U07 en ninguna posición"
+    },
+    "traslados_D14": {
+      "opcion_a": "salientes fuera de mortalidad; todos los entrantes dentro",
+      "opcion_b": "saliente enlazado (30 días, otro hospital, mismo régimen) recibe el desenlace del hospital que recibe; entrante enlazado fuera",
+      "principal_propuesto": "A",
+      "estado": "por ratificar (profesor)"
+    }
+  },
+  "modelos_principales": {
+    "mortalidad": "regresion logistica ampliada (10 combinaciones)",
+    "estadia": "regresion de Poisson ampliada (10 combinaciones)",
+    "comparacion": [
+      "version simple",
+      "LightGBM"
+    ],
+    "hospitalizacion_domiciliaria": "fuera de mortalidad y de estadia",
+    "reglas": "fase4_modelado/config/reglas_fase4.toml 3.0",
+    "estado": "D18; aceptados por el profesor guia el 23-12-2026"
+  }
+}

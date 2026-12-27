@@ -1,0 +1,57 @@
+esquema,indicador,lado,comparacion,sobre_umbral_primer_anio,repiten,prop_repiten
+v1.0 (todos los generales),B2 traslado saliente,alto,2019 con 2020,6,5,0.833333
+v1.0 (todos los generales),B2 traslado saliente,alto,2020 con 2021,6,4,0.666667
+v1.0 (todos los generales),B2 traslado saliente,alto,2021 con 2022,6,5,0.833333
+v1.0 (todos los generales),B2 traslado saliente,alto,2022 con 2023,6,5,0.833333
+v1.0 (todos los generales),B3 hospitalización domiciliaria,alto,2019 con 2020,6,5,0.833333
+v1.0 (todos los generales),B3 hospitalización domiciliaria,alto,2020 con 2021,6,4,0.666667
+v1.0 (todos los generales),B3 hospitalización domiciliaria,alto,2021 con 2022,6,4,0.666667
+v1.0 (todos los generales),B3 hospitalización domiciliaria,alto,2022 con 2023,6,4,0.666667
+v1.0 (todos los generales),B4 reingreso de urgencia a 30 días,alto,2019 con 2020,6,4,0.666667
+v1.0 (todos los generales),B4 reingreso de urgencia a 30 días,alto,2020 con 2021,6,2,0.333333
+v1.0 (todos los generales),B4 reingreso de urgencia a 30 días,alto,2021 con 2022,6,3,0.5
+v1.0 (todos los generales),B4 reingreso de urgencia a 30 días,alto,2022 con 2023,6,3,0.5
+v1.0 (todos los generales),C1 exhaustividad de codificación,alto,2019 con 2020,6,4,0.666667
+v1.0 (todos los generales),C1 exhaustividad de codificación,alto,2020 con 2021,6,2,0.333333
+v1.0 (todos los generales),C1 exhaustividad de codificación,alto,2021 con 2022,6,2,0.333333
+v1.0 (todos los generales),C1 exhaustividad de codificación,alto,2022 con 2023,6,4,0.666667
+v1.0 (todos los generales),C2 códigos de desenlace,alto,2019 con 2020,6,4,0.666667
+v1.0 (todos los generales),C2 códigos de desenlace,alto,2020 con 2021,6,3,0.5
+v1.0 (todos los generales),C2 códigos de desenlace,alto,2021 con 2022,6,3,0.5
+v1.0 (todos los generales),C2 códigos de desenlace,alto,2022 con 2023,6,4,0.666667
+v1.0 (todos los generales),C1 exhaustividad de codificación,bajo,2019 con 2020,6,4,0.666667
+v1.0 (todos los generales),C1 exhaustividad de codificación,bajo,2020 con 2021,6,3,0.5
+v1.0 (todos los generales),C1 exhaustividad de codificación,bajo,2021 con 2022,6,4,0.666667
+v1.0 (todos los generales),C1 exhaustividad de codificación,bajo,2022 con 2023,6,3,0.5
+v1.0 (todos los generales),C3 traslados entrantes,alto,2019 con 2020,6,5,0.833333
+v1.0 (todos los generales),C3 traslados entrantes,alto,2020 con 2021,6,6,1
+v1.0 (todos los generales),C3 traslados entrantes,alto,2021 con 2022,6,6,1
+v1.0 (todos los generales),C3 traslados entrantes,alto,2022 con 2023,6,6,1
+v1.1 (por nivel de complejidad),B2 traslado saliente,alto,2019 con 2020,6,3,0.5
+v1.1 (por nivel de complejidad),B2 traslado saliente,alto,2020 con 2021,6,5,0.833333
+v1.1 (por nivel de complejidad),B2 traslado saliente,alto,2021 con 2022,6,4,0.666667
+v1.1 (por nivel de complejidad),B2 traslado saliente,alto,2022 con 2023,6,4,0.666667
+v1.1 (por nivel de complejidad),B3 hospitalización domiciliaria,alto,2019 con 2020,6,5,0.833333
+v1.1 (por nivel de complejidad),B3 hospitalización domiciliaria,alto,2020 con 2021,6,2,0.333333
+v1.1 (por nivel de complejidad),B3 hospitalización domiciliaria,alto,2021 con 2022,6,3,0.5
+v1.1 (por nivel de complejidad),B3 hospitalización domiciliaria,alto,2022 con 2023,6,4,0.666667
+v1.1 (por nivel de complejidad),B4 reingreso de urgencia a 30 días,alto,2019 con 2020,6,4,0.666667
+v1.1 (por nivel de complejidad),B4 reingreso de urgencia a 30 días,alto,2020 con 2021,6,3,0.5
+v1.1 (por nivel de complejidad),B4 reingreso de urgencia a 30 días,alto,2021 con 2022,6,4,0.666667
+v1.1 (por nivel de complejidad),B4 reingreso de urgencia a 30 días,alto,2022 con 2023,6,3,0.5
+v1.1 (por nivel de complejidad),C1 exhaustividad de codificación,alto,2019 con 2020,6,4,0.666667
+v1.1 (por nivel de complejidad),C1 exhaustividad de codificación,alto,2020 con 2021,6,4,0.666667
+v1.1 (por nivel de complejidad),C1 exhaustividad de codificación,alto,2021 con 2022,6,3,0.5
+v1.1 (por nivel de complejidad),C1 exhaustividad de codificación,alto,2022 con 2023,6,4,0.666667
+v1.1 (por nivel de complejidad),C2 códigos de desenlace,alto,2019 con 2020,6,4,0.666667
+v1.1 (por nivel de complejidad),C2 códigos de desenlace,alto,2020 con 2021,6,5,0.833333
+v1.1 (por nivel de complejidad),C2 códigos de desenlace,alto,2021 con 2022,6,3,0.5
+v1.1 (por nivel de complejidad),C2 códigos de desenlace,alto,2022 con 2023,6,5,0.833333
+v1.1 (por nivel de complejidad),C1 exhaustividad de codificación,bajo,2019 con 2020,6,5,0.833333
+v1.1 (por nivel de complejidad),C1 exhaustividad de codificación,bajo,2020 con 2021,6,4,0.666667
+v1.1 (por nivel de complejidad),C1 exhaustividad de codificación,bajo,2021 con 2022,6,4,0.666667
+v1.1 (por nivel de complejidad),C1 exhaustividad de codificación,bajo,2022 con 2023,6,3,0.5
+v1.1 (por nivel de complejidad),C3 traslados entrantes,alto,2019 con 2020,6,5,0.833333
+v1.1 (por nivel de complejidad),C3 traslados entrantes,alto,2020 con 2021,6,5,0.833333
+v1.1 (por nivel de complejidad),C3 traslados entrantes,alto,2021 con 2022,6,5,0.833333
+v1.1 (por nivel de complejidad),C3 traslados entrantes,alto,2022 con 2023,6,5,0.833333

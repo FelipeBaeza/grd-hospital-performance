@@ -1,0 +1,37 @@
+periodo,destino,n_salientes,n_elegibles,n_enlazados,n_enlazados_fallecen,tasa_enlace,ic_bajo,ic_alto
+2019,Otro hospital del servicio,11514,11401,4428,348,0.388387,0.37948,0.39737
+2019,Otro hospital de la red nacional,4419,4373,2350,158,0.537389,0.522584,0.552127
+2019,"Otros centros (cárcel, hogar)",1796,1758,,,,,
+2019,Institución privada (compra),1853,1836,,,,,
+2019,Institución privada (voluntaria),915,895,,0,,,
+2019,Todos,20497,20263,6873,514,0.33919,0.332702,0.345738
+2020,Otro hospital del servicio,14964,13832,4917,469,0.35548,0.347544,0.363496
+2020,Otro hospital de la red nacional,4917,4520,2632,256,0.582301,0.567859,0.596603
+2020,"Otros centros (cárcel, hogar)",3562,3279,66,10,0.020128,0.015853,0.025526
+2020,Institución privada (compra),2117,1944,,,,,
+2020,Institución privada (voluntaria),1011,940,,,,,
+2020,Todos,26571,24515,7679,741,0.313237,0.307461,0.319072
+2021,Otro hospital del servicio,15726,15707,5610,482,0.357166,0.349708,0.364693
+2021,Otro hospital de la red nacional,5128,5118,3190,277,0.62329,0.609927,0.636469
+2021,"Otros centros (cárcel, hogar)",3254,3220,77,,,,
+2021,Institución privada (compra),3293,3289,79,13,0.024019,0.019316,0.029834
+2021,Institución privada (voluntaria),1229,1229,11,,,,
+2021,Todos,28630,28563,8967,785,0.313938,0.308581,0.319344
+2022,Otro hospital del servicio,13674,13652,5077,382,0.371887,0.363817,0.380029
+2022,Otro hospital de la red nacional,4419,4412,2838,222,0.643246,0.628991,0.657251
+2022,"Otros centros (cárcel, hogar)",2538,2527,58,,,,
+2022,Institución privada (compra),1982,1982,56,,,,
+2022,Institución privada (voluntaria),947,944,11,0,0.011653,0.006519,0.020745
+2022,Todos,23560,23517,8040,613,0.34188,0.335844,0.347968
+2023,Otro hospital del servicio,17101,15635,6427,477,0.411065,0.403375,0.418798
+2023,Otro hospital de la red nacional,5135,4702,3053,210,0.649298,0.635542,0.662811
+2023,"Otros centros (cárcel, hogar)",2525,2320,,,,,
+2023,Institución privada (compra),2421,2247,68,,,,
+2023,Institución privada (voluntaria),898,839,,,,,
+2023,Todos,28080,25743,9619,701,0.373655,0.367765,0.379583
+2019-2023,Otro hospital del servicio,72979,70227,26459,2158,0.376764,0.373187,0.380354
+2019-2023,Otro hospital de la red nacional,24018,23125,14063,1123,0.60813,0.60182,0.614403
+2019-2023,"Otros centros (cárcel, hogar)",13675,13104,300,35,0.022894,0.020469,0.025598
+2019-2023,Institución privada (compra),11666,11298,305,,,,
+2019-2023,Institución privada (voluntaria),5000,4847,51,,,,
+2019-2023,Todos,127338,122601,41178,3354,0.33587,0.333231,0.338519

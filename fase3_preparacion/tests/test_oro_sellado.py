@@ -47,22 +47,30 @@ def test_columnas_prohibidas_nunca_son_predictores():
     assert "ESPECIALIDAD_MEDICA" not in oro.PREDICTORES and "SERVICIOINGRESO" not in oro.PREDICTORES
     assert "MES_INGRESO" not in oro.PREDICTORES and "DIA_SEMANA" not in oro.PREDICTORES
     assert len([c for c in oro.PREDICTORES if c.startswith("ELIX_")]) == 31
+    assert len(oro.PREDICTORES) == 39 and "NIVEL_CUIDADO_INGRESO" not in oro.PREDICTORES        # R9 / D3
+    assert not set(oro.PREDICTORES) & set(oro.SOLO_SENSIBILIDAD)
 
 
-def test_predictores_crudos_calcula_fin_de_semana_y_cuidado_especial():
+def test_predictores_crudos_calcula_fin_de_semana_y_separa_las_sensibilidades():
     from prep import elixhauser, esquema
     n = 3
     df = pl.DataFrame({
         "ID_EPISODIO": ["a", "b", "c"], "ANIO_EGRESO": [2020] * n, "COD_HOSPITAL": ["1"] * n, "SEXO": ["HOMBRE"] * n,
         "FECHA_INGRESO": [dt.date(2020, 10, 17), dt.date(2020, 10, 19), dt.date(2020, 10, 18)], "EDAD_ANIOS": [50, 60, 70],
         "TIPO_INGRESO": ["URGENCIA"] * n, "TIPO_PROCEDENCIA": ["CONSULTA PRIVADA"] * n,
-        "SERVICIOINGRESO": ["UCI ADULTO", "MEDICINA", ""], "N_DX_SECUNDARIOS": [0, 0, 0],
-        **{c: ["J189", "I10", "E119"] if c == "DIAGNOSTICO1" else [""] * n for c in esquema.DIAG},
+        "SERVICIOINGRESO": ["UCI ADULTO", "MEDICINA", ""], "N_DX_SECUNDARIOS": [1, 0, 1], "N_DX_SEC_10": [1, 0, 0], "ES_TRASLADO_ENTRANTE": [0, 1, 0],
+        **{c: ["J189", "R570", "U071"] if c == "DIAGNOSTICO1" else (["I500", "", ""] if c == "DIAGNOSTICO2" else (["", "", "I500"] if c == "DIAGNOSTICO12" else [""] * n))
+           for c in esquema.DIAG},
     })
-    pred, base = oro.predictores_crudos(df, {"J18": "X", "I10": "IX", "E11": "IV"}, elixhauser.cargar())
+    pred, base, sens = oro.predictores_crudos(df, {"J18": "X", "R57": "XVIII", "U07": "XXII"}, elixhauser.cargar())
     assert pred["ES_FIN_SEMANA"].to_list() == [1, 0, 1]                    # sábado, lunes, domingo
-    assert pred["NIVEL_CUIDADO_INGRESO"].to_list() == [1, 0, None]
-    assert pred["GRUPO_CLINICO"].to_list() == ["X", "IX", "IV"] and pred["CIE10_3C"].to_list() == ["J18", "I10", "E11"]
+    assert "NIVEL_CUIDADO_INGRESO" not in pred.columns and sens["NIVEL_CUIDADO_INGRESO"].to_list() == [1, 0, None]
+    assert sens["CODIGO_DESENLACE"].to_list() == [None, "R57", None] and sens["U07_PRINCIPAL"].to_list() == [0, 0, 1]
+    assert sens["DX4"].to_list() == ["J189", "R570", "U071"]
+    # S12: la insuficiencia cardíaca de la posición 12 cuenta con todas las posiciones y no con las 10 primeras
+    ic = [i for i, nom in elixhauser.cargar().nombres_es.items() if "cardíaca" in nom.lower()][0]
+    assert pred[ic].to_list() == [1, 0, 1] and sens[ic.replace("ELIX_", "ELIX10_")].to_list() == [1, 0, 0]
+    assert pred["GRUPO_CLINICO"].to_list() == ["X", "XVIII", "XXII"] and pred["CIE10_3C"].to_list() == ["J18", "R57", "U07"]
     assert "N_COMORB_ELIX" not in pred.columns and "N_COMORB_ELIX" in base.columns        # los agregados no van junto a los 31 indicadores
 
 
@@ -114,9 +122,15 @@ def test_supresion_de_celdas_del_catalogo():
     assert d["n"].to_list() == ["0", "<10", "<10", "10", "500"]
 
 
+def test_conteos_de_cohorte_del_catalogo_van_a_la_decena():
+    # I-12: con la Fase 2 exacta, la resta revelaría lo que quitó cada regla de la cohorte en un hospital
+    d = pl.DataFrame({"n": [0, 3, 9, 10, 14, 15, 12013]}).select(catalogo.redondear(pl.col("n")).alias("n"))
+    assert d["n"].to_list() == ["0", "<10", "<10", "10", "10", "20", "12010"]
+
+
 def test_script_sql_no_lleva_nombres_ni_celdas_pequenas():
     cat = pl.DataFrame({"anio": [2023], "cod_hospital": ["101100"], "n_egresos": ["1000"], "n_cohorte_c": ["800"], "n_cohorte_d": ["700"], "n_fallecidos_d": ["<10"],
-                        "en_catalogo_oficial": [True], "cumple_volumen_observado": [False]})
+                        "en_catalogo_oficial": [True], "cumple_volumen_minimo": [False]})
     s = catalogo.script_sql(cat)
     assert "CREATE TABLE" in s and "(2023, '101100', 1000, 800, 700, NULL, TRUE, FALSE)" in s
 
@@ -124,4 +138,5 @@ def test_script_sql_no_lleva_nombres_ni_celdas_pequenas():
 def test_umbrales_heredados_de_la_fase_2():
     u = cargar_umbrales()
     assert u["edad_adulto"] == 18 and u["edad_maxima"] == 110 and u["id_largo_minimo"] == 5 and u["percentil_estancia"] == 99
-    assert u.particion["anios_entrenamiento"] == [2019, 2020, 2021, 2022] and u.particion["anio_prueba"] == 2024
+    assert u.anios_aprendizaje == [2019, 2020, 2021, 2022] and u.particion["anio_calibracion"] == 2023 and u.particion["anio_prueba"] == 2024
+    assert u["volumen_minimo"] == 500 and u.datos["version"] == "3.1"

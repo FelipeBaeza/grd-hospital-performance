@@ -1,14 +1,23 @@
-# Umbrales de la Fase 3 (preparación de los datos). Versión 1.0, 18 de octubre de 2026.
-# Regla: ningún valor nuevo sin fecha ni motivo. Los umbrales heredados de la Fase 2 (umbrales.toml v1.5) conservan su valor.
-version = "1.0"
+# Umbrales de la Fase 3 (preparación de los datos), versión 1.0 del enfoque revisado (5 de diciembre de 2026).
+# ÚNICA VERSIÓN VIGENTE de la Fase 3. Las versiones anteriores (código v5 y v7, umbrales 1.0 a 2.0) quedan como historial: ver
+# fase3_preparacion/VERSIONES.md y docs/historial/fase3/.
+# Regla: ningún valor nuevo sin fecha ni motivo.
+version = "3.1"
+version_fase = "1.0 (enfoque revisado)"
 historial = [
-  "1.0 (2026-10-18): se copian los umbrales de la Fase 2 que gobiernan la construcción de datos y se agregan los propios de la Fase 3, antes de ejecutar la fase.",
+  "1.0 (2026-10-18): umbrales copiados de la Fase 2 y propios de la Fase 3 (historial, enfoque anterior).",
+  "1.1 (2026-11-02): ventana_enlace_traslado_dias y regimenes_id (historial, enfoque anterior).",
+  "2.0 (2026-11-03): reglas de la segunda revisión del profesor en la cohorte oficial, con EX12 (historial, enfoque anterior).",
+  "3.1 (2026-12-06): partición original de la Fase 1 v1.1 (decisión DF4-7 del autor, revisión senior de la Fase 4): entrenamiento 2019–2022, calibración 2023, prueba 2024. Vocabularios y tope de estadía con 2019–2022. La cohorte no cambia.",
+  "3.0 (2026-12-05): Fase 3 v1.0, enfoque revisado. Cohorte de la Fase 1 v1.1 y de la Fase 2 v1.0: MDC 14 completo fuera, hospitalización domiciliaria como egreso vivo, filas repetidas (Q15) fuera, COVID-19 principal (U07) fuera, sin EX12 (los entrantes enlazados quedan en la cohorte principal; la opción B de D14 es la sensibilidad S6). Roles de TIPOALTA desde docs/fase1_comprension_dominio/tipoalta_roles_v1.0.csv. Numeración de pasos de la Fase 2 v1.0. Diseño anidado: vocabularios y tope de estadía se aprenden solo con 2019 a 2021.",
 ]
 
 [particion]
-anios_entrenamiento = [2019, 2020, 2021, 2022]
+# Partición de la Fase 1 v1.1 (DF4-7, 06-12-2026): se aprende con 2019–2022, se elige y recalibra con 2023 y se prueba con 2024.
+# 2024 no es una prueba ciega (exposición previa declarada; observación 6 del profesor, 17-11-2026).
+anios_aprendizaje = [2019, 2020, 2021, 2022]
 anio_calibracion = 2023
-anio_prueba = 2024            # sellado: su desenlace solo se lee en la Fase 5
+anio_prueba = 2024            # su desenlace sigue en la carpeta sellada; solo se lee con autorización (Fase 5)
 
 [umbral.edad_minima]
 valor = 0
@@ -24,16 +33,34 @@ valor = 5
 justificacion = "Heredado de la Fase 2: un identificador numérico con menos de 5 dígitos es atípico y no se usa para enlazar."
 [umbral.percentil_estancia]
 valor = 99
-justificacion = "Decisión 7 (Fase 1 v3, sección 10.4): se recorta la estadía en el percentil 99 de los sobrevivientes de 2019 a 2022; con la Fase 2 resultó 53 días."
+justificacion = "Decisión 7: se recorta la estadía en el percentil 99 de los sobrevivientes de la cohorte E de los años de aprendizaje (2019 a 2022)."
 [umbral.min_filas_nivel]
 valor = 100
-justificacion = "Propio de la Fase 3: un nivel de una categórica (por ejemplo un código CIE-10 de 3 caracteres) con menos de 100 egresos en 2019–2022 pasa al nivel RARO. Se fija sin mirar el desenlace y solo con los años de entrenamiento."
+justificacion = "Propio de la Fase 3: un nivel de una categórica (por ejemplo un código CIE-10 de 3 caracteres) con menos de 100 egresos de la cohorte C en los años de aprendizaje (2019–2022) pasa al nivel RARO. Se fija sin mirar el desenlace."
 [umbral.celda_minima]
 valor = 10
 justificacion = "Privacidad: toda celda de conteo de 1 a 9 casos se suprime en las salidas (criterio DT04 de la Fase 2)."
+[umbral.ventana_enlace_traslado_dias]
+valor = 30
+justificacion = "Fase 1 v1.1, D14 y Fase 2 v1.0: un traslado saliente se enlaza con el ingreso más cercano del mismo paciente en otro hospital entre 0 y 30 días después del alta, y un entrante con un saliente previo en la misma ventana, dentro del régimen de identificadores. Se usa en la sensibilidad S6 (opción B), en el enlace de salientes y en el reingreso de urgencia (B4)."
+[umbral.volumen_minimo]
+valor = 500
+justificacion = "Fase 1 v1.1 (D6) y Fase 2 v1.0: un hospital-año entra a la lectura del indicador con 500 egresos o más en la cohorte D (en 2024, en la cohorte C)."
 [umbral.tamano_lote_filas]
 valor = 200000
 justificacion = "Operativo: filas que se procesan a la vez para acotar la memoria (equipo de 16 GB; pico objetivo bajo 8 GB)."
+
+[cohorte]
+# Reglas de la cohorte de la Fase 3 v1.0 (Fase 1 v1.1 y Fase 2 v1.0). No hay opciones: es la única cohorte. Ver prep/cohortes.py.
+roles_tipoalta = "docs/fase1_comprension_dominio/tipoalta_roles_v1.0.csv"   # ruta desde la carpeta Tesis; config/tipoalta_roles.csv es copia idéntica
+mdc14_completo = true            # EX03: todo el MDC 14 (embarazo, parto y puerperio)
+deduplicar_q15 = true            # EX09: filas repetidas por clave natural (Q15), se conserva la primera
+excluir_u07_principal = true     # EX10: COVID-19 como diagnóstico principal (Fase 1 v1.1, D15)
+opcion_traslados_principal = "A" # D14: salientes fuera de la mortalidad y todos los entrantes dentro; la opción B es la sensibilidad S6 (por ratificar)
+
+[regimenes_id]
+# Fase 2, sección 6.2: ningún identificador de 2019–2020 aparece en 2021–2024. Los cruces de pacientes no atraviesan el quiebre.
+anios = [[2019, 2020], [2021, 2022, 2023, 2024]]
 
 [sensibles]
 # Columnas que la Fase 2 encontró con valores con forma de RUT (Fase 1, decisión 11). Se descartan en Bronce, en los seis años, sin guardar su contenido.

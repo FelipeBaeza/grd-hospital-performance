@@ -1,2 +1,2 @@
-percentil,tope_dias,n_sobrevivientes_2019_2022,n_recortados,prop_recortados,maximo_dias
-99,53,1876523,17995,0.009589544066339715,3146
+percentil,anios_aprendizaje,tope_dias,n_sobrevivientes_aprendizaje,n_recortados,prop_recortados,maximo_dias
+99,2019-2020-2021-2022,53,1689157,16184,0.009581110577643168,3146

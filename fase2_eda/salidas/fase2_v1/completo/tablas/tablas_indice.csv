@@ -1,0 +1,15 @@
+nombre,tarea,descripcion,filas,columnas_conteo,celdas_suprimidas,fuente,sha256
+v1_cascada.csv,V1,Cascada de la cohorte del enfoque revisado y cohortes de la versión anterior,102,n;n_version_anterior,0,completo,cfa297a529bb9d9b425cbafa01242c8f6475d65f03af654378bc5b68538a4974
+v1_codificacion.csv,V1,Crecimiento de la codificación y efecto de limitar a 10 posiciones,21,"",0,completo,bccbcd337ac49928f16b01200c431b3c5a2819b7e67068c9722f2e0a69cb02fc
+v1_codigos_desenlace.csv,V1,Códigos de desenlace como diagnóstico principal (cohorte C v1),36,n_c;n_desenlace_conocido;n_fallecidos,0,completo,08b642b7865f892e0c80c4cda1efefae0afdb7f3b863d818f37954e9df918c65
+v1_distribucion.csv,V1,Distribución de los indicadores entre hospitales por grupo de pares,264,"",0,completo,35356364ba0c16499ccfa462b7a6c5522fd906940c1145b9648cd126e9e58081
+v1_enlace_destino.csv,V1,Enlace a 30 días de los traslados salientes por tipo de destino,36,n_salientes;n_elegibles;n_enlazados;n_enlazados_fallecen,0,completo,77d424ad6cc486bbe2ee49b17aa85931222561bb344ee445f6e139d2a989d440
+v1_ensayo_lectura.csv,V1,Ensayo de las condiciones de lectura (cuenta hospitales),70,"",0,completo,e3888bc4d34a68606168d3136cc9b61325e49e394d2975b78b977baa92a6b4ea
+v1_estabilidad.csv,V1,Estabilidad entre años y correlación con la mortalidad estandarizada,115,"",0,completo,99f551d69e7f2c4c9ebc99726d3306ebe45df8d075ea4da671f439369fd737e1
+v1_hospital_indicador.csv,V1,USO INTERNO: indicadores de balance y contexto por hospital y año (sin nombres),4687,numerador,0,completo,3ad58c43326c5fbb1461d635791c64e9ba51310b671c38a7b91f510c7de53fee
+v1_mortalidad_anio.csv,V1,"Mortalidad de la cohorte D v1 y de la anterior, por año",5,n_d;n_fallecidos;n_d_anterior;n_fallecidos_anterior,0,completo,735e11bfaa6a79c10309e0c59329d574332f8c106a7c1e511c20fc4cd27e1b91
+v1_persistencia.csv,V1,Persistencia de las marcas de lectura entre años (cuenta hospitales),56,"",0,completo,f8f3ad1e18b7da0dafc5312e76a76218ad395494a1b1470f0c4aa7bba3119c00
+v1_reingreso.csv,V1,Factibilidad y tasa de reingreso a 30 días,5,n_vivos;n_elegibles;n_reingreso;n_reingreso_urgencia,0,completo,f817c4b7fe2704591e6705af0ac0499e41b3e1f8e9d836405f911f45774db04f
+v1_u07.csv,V1,COVID-19 (U07) en la cohorte C v1,6,n_c;n_u07_principal;n_u07_solo_secundario,0,completo,d4df0f9139b78cb0b4e1562d04fc11dbf32896761d8aababa56551d1fefff1bd
+v1_variante_traslados.csv,V1,Cohorte de mortalidad con la opción A y con la opción B de traslados,6,n_d_opcion_a;fallecidos_opcion_a;entrantes_enlazados;fallecidos_entrantes_enlazados;salientes;salientes_enlazados_con_desenlace;fallecidos_salientes_enlazados;n_d_opcion_b;fallecidos_opcion_b,0,completo,b5ce3e191ae95c9c0f2a63456e4c644b39398a1d65871e49e6e18dfe960f5716
+v1_volumen.csv,V1,Hospitales que cumplen el volumen mínimo con la cohorte nueva,25,"",0,completo,c9904f96c67e6bda11cb56dc37c0a4f72f0317b787602bac00f9bd1ff629e783

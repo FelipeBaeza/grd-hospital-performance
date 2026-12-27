@@ -43,7 +43,7 @@ def flujo(F):
     box(85, 22, 14, 15, "Oro", "variables finales\nmatrices de los\ndos modelos", fc="#FDF0E4", ec=OR, tc="#8A4208")
     for a, b in [(16.4, 20.6), (38.4, 42.6), (60.4, 64.6), (80.4, 84.6)]:
         arr(a, 29.5, b, 29.5)
-    box(50, 1, 22, 14, "Entrena y calibra", "2019–2022 entrena\n2023 calibra", fc="#E8F3E8", ec=GN, tc="#1E5A22")
+    box(50, 1, 22, 14, "Entrena y calibra", "2019–2022 entrena\n2023 elige y calibra", fc="#E8F3E8", ec=GN, tc="#1E5A22")
     box(76, 1, 23, 14, "2024 sellado", "variables sí; el desenlace\nvive en una carpeta cerrada", fc="#F8E9E8", ec=RD, tc="#7A2B29")
     arr(88, 21.4, 68, 15.8, GN); arr(93, 21.4, 91, 15.8, RD)
     box(1, 1, 40, 14, "Catálogo de hospitales", "un conteo por hospital y año\nningún registro de paciente", fc="#F2F2F2", ec=GR, tc="#404040")
@@ -53,7 +53,9 @@ def flujo(F):
 
 def cascada(F):
     c = pl.read_csv(T / "cascada_fase3.csv").filter(pl.col("periodo").cast(pl.String).str.contains(r"^20(19|2[0-3])$"))
-    g = c.group_by(["orden", "paso", "tipo", "descripcion"]).agg(pl.col("n").sum()).sort("orden")
+    secuencia = ["TOTAL", "EX01", "EX02", "EX03", "A", "EX04", "B", "EX05", "C", "EX06", "EX10", "D", "EX07", "EX07b", "EX08", "E"]
+    g = (c.filter(pl.col("paso").is_in(secuencia)).group_by(["paso", "tipo"]).agg(pl.col("n").sum(), pl.col("descripcion").first())
+         .with_columns(pl.col("paso").replace_strict({k: i for i, k in enumerate(secuencia)}, return_dtype=pl.Int32).alias("orden")).sort("orden"))
     filas = g.to_dicts()
     fig, ax = plt.subplots(figsize=(10, 5.2))
     y = len(filas)
@@ -68,7 +70,10 @@ def cascada(F):
             ax.barh(yy, r["n"], color=OR, height=0.42, alpha=0.9)
             ax.text(r["n"] + 30000, yy, "−" + fmt(r["n"]), va="center", fontsize=8.5, color="#8A4208")
             nombre = {"EX01": "GRD no agrupable", "EX02": "Recién nacidos", "EX03": "Obstétricos sin comorbilidad", "EX04": "Menores de 18 o edad desconocida",
-                      "EX05": "No es hospitalización", "EX06": "Censurados / sin desenlace", "EX07": "Fallecidos (salen de estadía)", "EX08": "Estadía 0 o desconocida"}[r["paso"]]
+                      "EX05": "No es hospitalización", "EX06": "Salientes, sin desenlace o repetidos (Q15)", "EX10": "COVID-19 principal (U07)",
+                      "EX07": "Fallecidos (salen de estadía)", "EX07b": "Hospitalización domiciliaria (sale de estadía)", "EX08": "Estadía 0 o desconocida"}[r["paso"]]
+            if r["paso"] == "EX03":
+                nombre = "Obstétricos (MDC 14 completo)"
             ax.text(-30000, yy, nombre, va="center", ha="right", fontsize=8.5, color="#404040")
     ax.set_yticks([]); ax.set_xlim(0, 5.3e6)
     ax.xaxis.set_major_formatter(matplotlib.ticker.FuncFormatter(lambda v, p: f"{v/1e6:.0f} M"))
@@ -165,7 +170,8 @@ def elixhauser(F):
 
 def particion(F):
     fig, ax = plt.subplots(figsize=(9, 2.2)); ax.set_xlim(2018.5, 2024.5); ax.set_ylim(0, 3); ax.axis("off")
-    for a0, a1, c, t, tc in [(2018.55, 2022.5, BLUE, "Entrenamiento 2019–2022", "white"), (2022.5, 2023.5, GN, "Calibración 2023", "white"), (2023.5, 2024.45, RD, "Prueba 2024\nSELLADO", "white")]:
+    for a0, a1, c, t, tc in [(2018.55, 2022.5, BLUE, "Entrenamiento 2019–2022", "white"), (2022.5, 2023.5, GN, "Calibración 2023", "white"),
+                             (2023.5, 2024.45, RD, "Prueba 2024\nSELLADO", "white")]:
         ax.add_patch(FancyBboxPatch((a0, 1.1), a1 - a0 - 0.04, 1.2, boxstyle="round,pad=0.02,rounding_size=0.08", fc=c, ec="none"))
         ax.text((a0 + a1) / 2, 1.7, t, ha="center", va="center", color=tc, fontsize=10, fontweight="bold")
     for a in range(2019, 2025):

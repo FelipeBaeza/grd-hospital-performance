@@ -7,5 +7,7 @@
   "2023": true,
   "2024": true
  },
- "todas_cuadran": true
+ "todas_cuadran": true,
+ "version_fase": "1.0",
+ "reglas": "Fase 1 v1.1 y Fase 2 v1.0 (\u00fanica cohorte)"
 }

@@ -1,0 +1,37 @@
+anio,codigo,n_c,prop_c,n_desenlace_conocido,n_fallecidos,mortalidad
+2019,Paro cardíaco (I46),474,0.000808,426,313,0.734742
+2019,Shock (R57),248,0.000423,232,144,0.62069
+2019,Insuficiencia respiratoria (J96),3143,0.005356,2935,1126,0.383646
+2019,Causas mal definidas de muerte (R99),,,,,
+2019,Cuidados paliativos (Z51.5),,,,,
+2019,Todos los códigos de desenlace,3889,0.006628,3616,1585,0.43833
+2020,Paro cardíaco (I46),301,0.000618,277,216,0.779783
+2020,Shock (R57),233,0.000479,218,156,0.715596
+2020,Insuficiencia respiratoria (J96),2791,0.005733,2586,1108,0.428461
+2020,Causas mal definidas de muerte (R99),,,,,
+2020,Cuidados paliativos (Z51.5),,,,,
+2020,Todos los códigos de desenlace,3342,0.006865,3098,1483,0.478696
+2021,Paro cardíaco (I46),210,0.000414,194,134,0.690722
+2021,Shock (R57),46,0.000091,46,38,0.826087
+2021,Insuficiencia respiratoria (J96),2076,0.004092,1942,722,0.371782
+2021,Causas mal definidas de muerte (R99),,,,,
+2021,Cuidados paliativos (Z51.5),,,,,
+2021,Todos los códigos de desenlace,2344,0.00462,2193,897,0.409029
+2022,Paro cardíaco (I46),266,0.000503,235,160,0.680851
+2022,Shock (R57),71,,65,,
+2022,Insuficiencia respiratoria (J96),2137,0.004043,1960,627,0.319898
+2022,Causas mal definidas de muerte (R99),,,,,
+2022,Cuidados paliativos (Z51.5),,,,0,
+2022,Todos los códigos de desenlace,2481,0.004693,2267,839,0.370093
+2023,Paro cardíaco (I46),223,0.000383,190,134,0.705263
+2023,Shock (R57),48,0.000082,47,26,0.553191
+2023,Insuficiencia respiratoria (J96),2621,0.004496,2370,695,0.293249
+2023,Causas mal definidas de muerte (R99),,,,,
+2023,Cuidados paliativos (Z51.5),,,,,
+2023,Todos los códigos de desenlace,2902,0.004978,2617,858,0.327856
+2024,Paro cardíaco (I46),258,,,,
+2024,Shock (R57),112,,,,
+2024,Insuficiencia respiratoria (J96),2929,,,,
+2024,Causas mal definidas de muerte (R99),,,,,
+2024,Cuidados paliativos (Z51.5),,,,,
+2024,Todos los códigos de desenlace,3314,,,,

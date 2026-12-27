@@ -1,6 +1,6 @@
 {
- "archivos": 41,
- "iguales": 41,
+ "archivos": 56,
+ "iguales": 56,
  "detalle": [
   {
    "archivo": "bronce/bronce_2019.parquet",
@@ -51,11 +51,43 @@
    "igual": true
   },
   {
+   "archivo": "cohortes/enlaces_2019.parquet",
+   "igual": true
+  },
+  {
+   "archivo": "cohortes/enlaces_2020.parquet",
+   "igual": true
+  },
+  {
+   "archivo": "cohortes/enlaces_2021.parquet",
+   "igual": true
+  },
+  {
+   "archivo": "cohortes/enlaces_2022.parquet",
+   "igual": true
+  },
+  {
+   "archivo": "cohortes/enlaces_2023.parquet",
+   "igual": true
+  },
+  {
    "archivo": "oro/desenlace_estadia.parquet",
    "igual": true
   },
   {
    "archivo": "oro/desenlace_mortalidad.parquet",
+   "igual": true
+  },
+  {
+   "archivo": "oro/desenlace_mortalidad_opcion_b.parquet",
+   "igual": true
+  },
+  {
+   "archivo": "oro/hospital_anio.parquet",
+   "igual": true
+  },
+  {
+   "archivo": "oro/hospital_anio_indicadores.parquet",
    "igual": true
   },
   {
@@ -91,6 +123,10 @@
    "igual": true
   },
   {
+   "archivo": "oro/matriz_sensibilidad.parquet",
+   "igual": true
+  },
+  {
    "archivo": "oro/oro_predictores_2019.parquet",
    "igual": true
   },
@@ -116,6 +152,30 @@
   },
   {
    "archivo": "oro/predictores_2024_cohorte_C.parquet",
+   "igual": true
+  },
+  {
+   "archivo": "oro/sensibilidad_2019.parquet",
+   "igual": true
+  },
+  {
+   "archivo": "oro/sensibilidad_2020.parquet",
+   "igual": true
+  },
+  {
+   "archivo": "oro/sensibilidad_2021.parquet",
+   "igual": true
+  },
+  {
+   "archivo": "oro/sensibilidad_2022.parquet",
+   "igual": true
+  },
+  {
+   "archivo": "oro/sensibilidad_2023.parquet",
+   "igual": true
+  },
+  {
+   "archivo": "oro/sensibilidad_2024.parquet",
    "igual": true
   },
   {
@@ -167,5 +227,5 @@
    "igual": true
   }
  ],
- "pico_ram_gb": 3.07
+ "pico_ram_gb": 4.2
 }

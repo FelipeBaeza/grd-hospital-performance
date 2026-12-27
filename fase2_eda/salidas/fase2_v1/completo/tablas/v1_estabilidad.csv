@@ -1,0 +1,116 @@
+indicador,comparacion,tipo,n_hospitales,rho_spearman
+B2 traslado saliente,2019 con 2020,entre años,60,0.85885
+B2 traslado saliente,2020 con 2021,entre años,60,0.886746
+B2 traslado saliente,2021 con 2022,entre años,60,0.849347
+B2 traslado saliente,2022 con 2023,entre años,60,0.946819
+B2 traslado saliente,2023 con 2024,entre años,0,
+B2 traslado saliente,"con la mortalidad estandarizada, 2019",con mortalidad,60,0.113087
+B2 traslado saliente,"con la mortalidad estandarizada, 2020",con mortalidad,60,0.062795
+B2 traslado saliente,"con la mortalidad estandarizada, 2021",con mortalidad,60,0.095971
+B2 traslado saliente,"con la mortalidad estandarizada, 2022",con mortalidad,60,0.192331
+B2 traslado saliente,"con la mortalidad estandarizada, 2023",con mortalidad,62,0.081061
+B3 hospitalización domiciliaria,2019 con 2020,entre años,60,0.761137
+B3 hospitalización domiciliaria,2020 con 2021,entre años,60,0.847624
+B3 hospitalización domiciliaria,2021 con 2022,entre años,60,0.896138
+B3 hospitalización domiciliaria,2022 con 2023,entre años,60,0.904974
+B3 hospitalización domiciliaria,2023 con 2024,entre años,0,
+B3 hospitalización domiciliaria,"con la mortalidad estandarizada, 2019",con mortalidad,60,0.182026
+B3 hospitalización domiciliaria,"con la mortalidad estandarizada, 2020",con mortalidad,60,0.21506
+B3 hospitalización domiciliaria,"con la mortalidad estandarizada, 2021",con mortalidad,60,0.144262
+B3 hospitalización domiciliaria,"con la mortalidad estandarizada, 2022",con mortalidad,60,0.204335
+B3 hospitalización domiciliaria,"con la mortalidad estandarizada, 2023",con mortalidad,62,0.150059
+B4 reingreso de urgencia a 30 días,2019 con 2020,entre años,60,0.766602
+B4 reingreso de urgencia a 30 días,2020 con 2021,entre años,60,0.783996
+B4 reingreso de urgencia a 30 días,2021 con 2022,entre años,60,0.820561
+B4 reingreso de urgencia a 30 días,2022 con 2023,entre años,60,0.783718
+B4 reingreso de urgencia a 30 días,2023 con 2024,entre años,0,
+B4 reingreso de urgencia a 30 días,"con la mortalidad estandarizada, 2019",con mortalidad,60,0.23162
+B4 reingreso de urgencia a 30 días,"con la mortalidad estandarizada, 2020",con mortalidad,60,0.179661
+B4 reingreso de urgencia a 30 días,"con la mortalidad estandarizada, 2021",con mortalidad,60,0.147041
+B4 reingreso de urgencia a 30 días,"con la mortalidad estandarizada, 2022",con mortalidad,60,0.232565
+B4 reingreso de urgencia a 30 días,"con la mortalidad estandarizada, 2023",con mortalidad,62,0.246254
+C1 exhaustividad (10 primeras posiciones),2019 con 2020,entre años,60,0.856182
+C1 exhaustividad (10 primeras posiciones),2020 con 2021,entre años,60,0.862017
+C1 exhaustividad (10 primeras posiciones),2021 con 2022,entre años,60,0.847291
+C1 exhaustividad (10 primeras posiciones),2022 con 2023,entre años,60,0.897638
+C1 exhaustividad (10 primeras posiciones),2023 con 2024,entre años,62,0.9239
+C1 exhaustividad (10 primeras posiciones),"con la mortalidad estandarizada, 2019",con mortalidad,60,-0.088302
+C1 exhaustividad (10 primeras posiciones),"con la mortalidad estandarizada, 2020",con mortalidad,60,-0.152209
+C1 exhaustividad (10 primeras posiciones),"con la mortalidad estandarizada, 2021",con mortalidad,60,-0.299861
+C1 exhaustividad (10 primeras posiciones),"con la mortalidad estandarizada, 2022",con mortalidad,60,-0.023395
+C1 exhaustividad (10 primeras posiciones),"con la mortalidad estandarizada, 2023",con mortalidad,62,0.073305
+C1 exhaustividad de codificación,2019 con 2020,entre años,60,0.842567
+C1 exhaustividad de codificación,2020 con 2021,entre años,60,0.858516
+C1 exhaustividad de codificación,2021 con 2022,entre años,60,0.854182
+C1 exhaustividad de codificación,2022 con 2023,entre años,60,0.893971
+C1 exhaustividad de codificación,2023 con 2024,entre años,62,0.908338
+C1 exhaustividad de codificación,"con la mortalidad estandarizada, 2019",con mortalidad,60,-0.090525
+C1 exhaustividad de codificación,"con la mortalidad estandarizada, 2020",con mortalidad,60,-0.154432
+C1 exhaustividad de codificación,"con la mortalidad estandarizada, 2021",con mortalidad,60,-0.269186
+C1 exhaustividad de codificación,"con la mortalidad estandarizada, 2022",con mortalidad,60,0.010503
+C1 exhaustividad de codificación,"con la mortalidad estandarizada, 2023",con mortalidad,62,0.130065
+C2 códigos de desenlace,2019 con 2020,entre años,60,0.778699
+C2 códigos de desenlace,2020 con 2021,entre años,60,0.78609
+C2 códigos de desenlace,2021 con 2022,entre años,60,0.69686
+C2 códigos de desenlace,2022 con 2023,entre años,60,0.813393
+C2 códigos de desenlace,2023 con 2024,entre años,62,0.838533
+C2 códigos de desenlace,"con la mortalidad estandarizada, 2019",con mortalidad,60,0.109364
+C2 códigos de desenlace,"con la mortalidad estandarizada, 2020",con mortalidad,60,0.282694
+C2 códigos de desenlace,"con la mortalidad estandarizada, 2021",con mortalidad,60,0.192276
+C2 códigos de desenlace,"con la mortalidad estandarizada, 2022",con mortalidad,60,0.188775
+C2 códigos de desenlace,"con la mortalidad estandarizada, 2023",con mortalidad,62,0.09481
+C3 traslados entrantes,2019 con 2020,entre años,60,0.93426
+C3 traslados entrantes,2020 con 2021,entre años,60,0.956877
+C3 traslados entrantes,2021 con 2022,entre años,60,0.965602
+C3 traslados entrantes,2022 con 2023,entre años,60,0.985718
+C3 traslados entrantes,2023 con 2024,entre años,62,0.984992
+C3 traslados entrantes,"con la mortalidad estandarizada, 2019",con mortalidad,60,-0.308641
+C3 traslados entrantes,"con la mortalidad estandarizada, 2020",con mortalidad,60,-0.401445
+C3 traslados entrantes,"con la mortalidad estandarizada, 2021",con mortalidad,60,-0.425118
+C3 traslados entrantes,"con la mortalidad estandarizada, 2022",con mortalidad,60,-0.298305
+C3 traslados entrantes,"con la mortalidad estandarizada, 2023",con mortalidad,62,-0.343104
+COVID-19 (U07 en cualquier posición),2019 con 2020,entre años,60,
+COVID-19 (U07 en cualquier posición),2020 con 2021,entre años,60,0.603779
+COVID-19 (U07 en cualquier posición),2021 con 2022,entre años,60,0.372604
+COVID-19 (U07 en cualquier posición),2022 con 2023,entre años,60,0.556988
+COVID-19 (U07 en cualquier posición),2023 con 2024,entre años,62,0.542948
+COVID-19 (U07 en cualquier posición),"con la mortalidad estandarizada, 2019",con mortalidad,60,
+COVID-19 (U07 en cualquier posición),"con la mortalidad estandarizada, 2020",con mortalidad,60,0.619339
+COVID-19 (U07 en cualquier posición),"con la mortalidad estandarizada, 2021",con mortalidad,60,0.571437
+COVID-19 (U07 en cualquier posición),"con la mortalidad estandarizada, 2022",con mortalidad,60,0.401667
+COVID-19 (U07 en cualquier posición),"con la mortalidad estandarizada, 2023",con mortalidad,62,-0.001486
+Diagnósticos secundarios por egreso,2019 con 2020,entre años,60,0.856571
+Diagnósticos secundarios por egreso,2020 con 2021,entre años,60,0.878855
+Diagnósticos secundarios por egreso,2021 con 2022,entre años,60,0.860795
+Diagnósticos secundarios por egreso,2022 con 2023,entre años,60,0.897249
+Diagnósticos secundarios por egreso,2023 con 2024,entre años,62,0.925411
+Diagnósticos secundarios por egreso,"con la mortalidad estandarizada, 2019",con mortalidad,60,0.032009
+Diagnósticos secundarios por egreso,"con la mortalidad estandarizada, 2020",con mortalidad,60,0.012503
+Diagnósticos secundarios por egreso,"con la mortalidad estandarizada, 2021",con mortalidad,60,-0.138038
+Diagnósticos secundarios por egreso,"con la mortalidad estandarizada, 2022",con mortalidad,60,0.143095
+Diagnósticos secundarios por egreso,"con la mortalidad estandarizada, 2023",con mortalidad,62,0.194631
+Enlace de traslados salientes a 30 días,2019 con 2020,entre años,60,0.824785
+Enlace de traslados salientes a 30 días,2020 con 2021,entre años,60,0.88419
+Enlace de traslados salientes a 30 días,2021 con 2022,entre años,60,0.861406
+Enlace de traslados salientes a 30 días,2022 con 2023,entre años,60,0.915088
+Enlace de traslados salientes a 30 días,2023 con 2024,entre años,0,
+Enlace de traslados salientes a 30 días,"con la mortalidad estandarizada, 2019",con mortalidad,60,0.021006
+Enlace de traslados salientes a 30 días,"con la mortalidad estandarizada, 2020",con mortalidad,60,-0.06474
+Enlace de traslados salientes a 30 días,"con la mortalidad estandarizada, 2021",con mortalidad,60,-0.094804
+Enlace de traslados salientes a 30 días,"con la mortalidad estandarizada, 2022",con mortalidad,60,-0.128036
+Enlace de traslados salientes a 30 días,"con la mortalidad estandarizada, 2023",con mortalidad,62,-0.093752
+Mortalidad estandarizada por edad y sexo (opción A),2019 con 2020,entre años,60,0.814282
+Mortalidad estandarizada por edad y sexo (opción A),2020 con 2021,entre años,60,0.779883
+Mortalidad estandarizada por edad y sexo (opción A),2021 con 2022,entre años,60,0.873854
+Mortalidad estandarizada por edad y sexo (opción A),2022 con 2023,entre años,60,0.889747
+Mortalidad estandarizada por edad y sexo (opción A),2023 con 2024,entre años,0,
+Mortalidad estandarizada por edad y sexo (opción B),2019 con 2020,entre años,60,0.776605
+Mortalidad estandarizada por edad y sexo (opción B),2020 con 2021,entre años,60,0.760489
+Mortalidad estandarizada por edad y sexo (opción B),2021 con 2022,entre años,60,0.870297
+Mortalidad estandarizada por edad y sexo (opción B),2022 con 2023,entre años,60,0.893859
+Mortalidad estandarizada por edad y sexo (opción B),2023 con 2024,entre años,0,
+Mortalidad estandarizada por edad y sexo (opción B),"con la mortalidad estandarizada, 2019",con mortalidad,60,0.974271
+Mortalidad estandarizada por edad y sexo (opción B),"con la mortalidad estandarizada, 2020",con mortalidad,60,0.985163
+Mortalidad estandarizada por edad y sexo (opción B),"con la mortalidad estandarizada, 2021",con mortalidad,60,0.989831
+Mortalidad estandarizada por edad y sexo (opción B),"con la mortalidad estandarizada, 2022",con mortalidad,60,0.99272
+Mortalidad estandarizada por edad y sexo (opción B),"con la mortalidad estandarizada, 2023",con mortalidad,62,0.990431

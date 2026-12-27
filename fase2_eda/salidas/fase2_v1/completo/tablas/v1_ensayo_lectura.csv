@@ -1,0 +1,71 @@
+esquema,anio,zona,indicador,lado,lectura,hospitales_evaluados,hospitales_en_zona,hospitales_sobre_umbral,de_mediana_sobre_umbral,hospitales_marcados,de_mediana_marcados
+v1.0 (todos los generales),2019,bajo,B2 traslado saliente,alto,alta anticipada,60,20,6,6,3,3
+v1.0 (todos los generales),2020,bajo,B2 traslado saliente,alto,alta anticipada,60,19,6,5,4,4
+v1.0 (todos los generales),2021,bajo,B2 traslado saliente,alto,alta anticipada,60,17,6,4,1,1
+v1.0 (todos los generales),2022,bajo,B2 traslado saliente,alto,alta anticipada,60,19,6,5,2,2
+v1.0 (todos los generales),2023,bajo,B2 traslado saliente,alto,alta anticipada,62,23,7,5,2,2
+v1.0 (todos los generales),2019,bajo,B3 hospitalización domiciliaria,alto,alta anticipada,60,20,6,0,2,0
+v1.0 (todos los generales),2020,bajo,B3 hospitalización domiciliaria,alto,alta anticipada,60,19,6,0,0,0
+v1.0 (todos los generales),2021,bajo,B3 hospitalización domiciliaria,alto,alta anticipada,60,17,6,0,1,0
+v1.0 (todos los generales),2022,bajo,B3 hospitalización domiciliaria,alto,alta anticipada,60,19,6,0,1,0
+v1.0 (todos los generales),2023,bajo,B3 hospitalización domiciliaria,alto,alta anticipada,62,23,7,0,1,0
+v1.0 (todos los generales),2019,bajo,B4 reingreso de urgencia a 30 días,alto,alta anticipada,60,20,6,2,2,1
+v1.0 (todos los generales),2020,bajo,B4 reingreso de urgencia a 30 días,alto,alta anticipada,60,19,6,3,1,0
+v1.0 (todos los generales),2021,bajo,B4 reingreso de urgencia a 30 días,alto,alta anticipada,60,17,6,1,1,0
+v1.0 (todos los generales),2022,bajo,B4 reingreso de urgencia a 30 días,alto,alta anticipada,60,19,6,3,2,2
+v1.0 (todos los generales),2023,bajo,B4 reingreso de urgencia a 30 días,alto,alta anticipada,62,23,7,1,3,1
+v1.0 (todos los generales),2019,bajo,C1 exhaustividad de codificación,alto,codificación,60,20,6,0,2,0
+v1.0 (todos los generales),2020,bajo,C1 exhaustividad de codificación,alto,codificación,60,19,6,2,2,2
+v1.0 (todos los generales),2021,bajo,C1 exhaustividad de codificación,alto,codificación,60,17,6,4,3,2
+v1.0 (todos los generales),2022,bajo,C1 exhaustividad de codificación,alto,codificación,60,19,6,1,1,0
+v1.0 (todos los generales),2023,bajo,C1 exhaustividad de codificación,alto,codificación,62,23,7,0,0,0
+v1.0 (todos los generales),2019,sobre,C1 exhaustividad de codificación,bajo,subregistro de comorbilidades,60,20,6,1,3,1
+v1.0 (todos los generales),2020,sobre,C1 exhaustividad de codificación,bajo,subregistro de comorbilidades,60,19,6,2,2,1
+v1.0 (todos los generales),2021,sobre,C1 exhaustividad de codificación,bajo,subregistro de comorbilidades,60,17,6,1,3,1
+v1.0 (todos los generales),2022,sobre,C1 exhaustividad de codificación,bajo,subregistro de comorbilidades,60,18,6,1,2,1
+v1.0 (todos los generales),2023,sobre,C1 exhaustividad de codificación,bajo,subregistro de comorbilidades,62,20,7,1,1,0
+v1.0 (todos los generales),2019,bajo,C2 códigos de desenlace,alto,codificación,60,20,6,1,2,1
+v1.0 (todos los generales),2020,bajo,C2 códigos de desenlace,alto,codificación,60,19,6,0,1,0
+v1.0 (todos los generales),2021,bajo,C2 códigos de desenlace,alto,codificación,60,17,6,2,2,0
+v1.0 (todos los generales),2022,bajo,C2 códigos de desenlace,alto,codificación,60,19,6,2,2,0
+v1.0 (todos los generales),2023,bajo,C2 códigos de desenlace,alto,codificación,62,23,7,3,3,1
+v1.0 (todos los generales),2019,sobre,C3 traslados entrantes,alto,hospital de derivación,60,20,6,3,1,0
+v1.0 (todos los generales),2020,sobre,C3 traslados entrantes,alto,hospital de derivación,60,19,6,4,0,0
+v1.0 (todos los generales),2021,sobre,C3 traslados entrantes,alto,hospital de derivación,60,17,6,4,0,0
+v1.0 (todos los generales),2022,sobre,C3 traslados entrantes,alto,hospital de derivación,60,18,6,4,1,1
+v1.0 (todos los generales),2023,sobre,C3 traslados entrantes,alto,hospital de derivación,62,20,7,5,2,1
+v1.1 (por nivel de complejidad),2019,bajo,B2 traslado saliente,alto,alta anticipada,60,20,6,1,3,1
+v1.1 (por nivel de complejidad),2020,bajo,B2 traslado saliente,alto,alta anticipada,60,19,6,1,0,0
+v1.1 (por nivel de complejidad),2021,bajo,B2 traslado saliente,alto,alta anticipada,60,17,6,1,0,0
+v1.1 (por nivel de complejidad),2022,bajo,B2 traslado saliente,alto,alta anticipada,60,19,6,1,0,0
+v1.1 (por nivel de complejidad),2023,bajo,B2 traslado saliente,alto,alta anticipada,62,23,7,1,0,0
+v1.1 (por nivel de complejidad),2019,bajo,B3 hospitalización domiciliaria,alto,alta anticipada,60,20,6,1,2,0
+v1.1 (por nivel de complejidad),2020,bajo,B3 hospitalización domiciliaria,alto,alta anticipada,60,19,6,1,0,0
+v1.1 (por nivel de complejidad),2021,bajo,B3 hospitalización domiciliaria,alto,alta anticipada,60,17,6,1,1,0
+v1.1 (por nivel de complejidad),2022,bajo,B3 hospitalización domiciliaria,alto,alta anticipada,60,19,6,1,2,1
+v1.1 (por nivel de complejidad),2023,bajo,B3 hospitalización domiciliaria,alto,alta anticipada,62,23,7,1,1,0
+v1.1 (por nivel de complejidad),2019,bajo,B4 reingreso de urgencia a 30 días,alto,alta anticipada,60,20,6,1,2,1
+v1.1 (por nivel de complejidad),2020,bajo,B4 reingreso de urgencia a 30 días,alto,alta anticipada,60,19,6,1,2,0
+v1.1 (por nivel de complejidad),2021,bajo,B4 reingreso de urgencia a 30 días,alto,alta anticipada,60,17,6,1,1,0
+v1.1 (por nivel de complejidad),2022,bajo,B4 reingreso de urgencia a 30 días,alto,alta anticipada,60,19,6,1,2,1
+v1.1 (por nivel de complejidad),2023,bajo,B4 reingreso de urgencia a 30 días,alto,alta anticipada,62,23,7,1,3,1
+v1.1 (por nivel de complejidad),2019,bajo,C1 exhaustividad de codificación,alto,codificación,60,20,6,1,2,1
+v1.1 (por nivel de complejidad),2020,bajo,C1 exhaustividad de codificación,alto,codificación,60,19,6,1,2,1
+v1.1 (por nivel de complejidad),2021,bajo,C1 exhaustividad de codificación,alto,codificación,60,17,6,1,2,0
+v1.1 (por nivel de complejidad),2022,bajo,C1 exhaustividad de codificación,alto,codificación,60,19,6,1,1,0
+v1.1 (por nivel de complejidad),2023,bajo,C1 exhaustividad de codificación,alto,codificación,62,23,7,1,1,1
+v1.1 (por nivel de complejidad),2019,sobre,C1 exhaustividad de codificación,bajo,subregistro de comorbilidades,60,20,6,1,3,1
+v1.1 (por nivel de complejidad),2020,sobre,C1 exhaustividad de codificación,bajo,subregistro de comorbilidades,60,19,6,1,3,1
+v1.1 (por nivel de complejidad),2021,sobre,C1 exhaustividad de codificación,bajo,subregistro de comorbilidades,60,17,6,1,3,1
+v1.1 (por nivel de complejidad),2022,sobre,C1 exhaustividad de codificación,bajo,subregistro de comorbilidades,60,18,6,1,2,1
+v1.1 (por nivel de complejidad),2023,sobre,C1 exhaustividad de codificación,bajo,subregistro de comorbilidades,62,20,7,1,1,0
+v1.1 (por nivel de complejidad),2019,bajo,C2 códigos de desenlace,alto,codificación,60,20,6,1,2,1
+v1.1 (por nivel de complejidad),2020,bajo,C2 códigos de desenlace,alto,codificación,60,19,6,1,0,0
+v1.1 (por nivel de complejidad),2021,bajo,C2 códigos de desenlace,alto,codificación,60,17,6,1,2,0
+v1.1 (por nivel de complejidad),2022,bajo,C2 códigos de desenlace,alto,codificación,60,19,6,1,2,0
+v1.1 (por nivel de complejidad),2023,bajo,C2 códigos de desenlace,alto,codificación,62,23,7,1,4,0
+v1.1 (por nivel de complejidad),2019,sobre,C3 traslados entrantes,alto,hospital de derivación,60,20,6,1,1,0
+v1.1 (por nivel de complejidad),2020,sobre,C3 traslados entrantes,alto,hospital de derivación,60,19,6,1,1,0
+v1.1 (por nivel de complejidad),2021,sobre,C3 traslados entrantes,alto,hospital de derivación,60,17,6,1,0,0
+v1.1 (por nivel de complejidad),2022,sobre,C3 traslados entrantes,alto,hospital de derivación,60,18,6,1,1,1
+v1.1 (por nivel de complejidad),2023,sobre,C3 traslados entrantes,alto,hospital de derivación,62,20,7,1,1,0

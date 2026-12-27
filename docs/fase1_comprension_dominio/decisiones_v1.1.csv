@@ -1,0 +1,19 @@
+n,tema,decision,estado,respecto_enfoque_anterior
+D1,Problema y usuario,El problema es priorizar la revision clinica; el usuario principal son los equipos de calidad y gestion,Adoptada por el autor (03-12-2026),"Cambia: antes, comparar el desempeno entre hospitales"
+D2,Indicadores,"Dos indicadores, mortalidad y estadia, que se leen juntos; la estadia tambien forma parte de la medida de balance",Adoptada por el autor (26-12-2026),"Se mantienen los dos, sin comparar ni ordenar hospitales; entre el 03 y el 26-12-2026 la estadia fue solo medida de balance"
+D3,Regla R9 y nivel de cuidado,NIVEL_CUIDADO_INGRESO sale de los dos modelos y queda en la sensibilidad S2,Por ratificar (profesor y contraparte clinica),Cambia: antes entraba al modelo
+D4,Codigos de desenlace,"I46, R57, J96, R99 y Z51.5 se mantienen en el modelo; su tasa por hospital es condicion de lectura y S4 los excluye","Por ratificar (contraparte clinica, para la lista)",Nueva
+D5,Medida de balance,"B1 a B4, C1 a C3 y condiciones de lectura con umbrales p10/p90 dentro de cada nivel de complejidad (v1.1)",Por ratificar,Nueva: antes eran solo contexto
+D6,Validez del indicador,Criterios V1 a V4,Por ratificar,Nueva: reemplaza la regla del 80 % de hospitales en la misma zona
+D7,Grupos de pares,Embudo principal con hospitales generales; cada instituto contra su propia historia (v1.1); pediatricos fuera,Por ratificar,"Cambia: antes, un solo embudo"
+D8,Re-basado,Recalibrar el esperado cada anio en el despliegue,Por ratificar,Nueva
+D9,Plataforma,Solo codigos y acceso restringido hasta la respuesta de FONASA y la revision etica,Por ratificar (autor y profesor),Revierte la decision del 08-11-2026 de mostrar nombres
+D10,Diseno anidado,"Todo analisis nuevo: entrenar 2019-2021, elegir 2022, evaluar 2023; 2024 es dato secundario",Adoptada,Igual que las enmiendas del enfoque anterior
+D11,Comorbilidades que pueden ser complicaciones,Una sola lista (ELIX_04; 22; 24; 25; 26); salen del modelo principal y pasan a la sensibilidad S1,Adoptada; el profesor guia definio los modelos sin ellas (16-12-2026),Cambia: antes entraban al modelo principal
+D12,Cohorte,Reglas de la enmienda 03,Adoptada,Sin cambio
+D14,Traslados,Opcion A: salientes fuera y todos los entrantes dentro. Opcion B (decision 13 aprobada el 02-11-2026): saliente enlazado con el desenlace del hospital que recibe y entrante enlazado fuera. La otra opcion es la sensibilidad S6,Por ratificar (profesor); la v1.1 propone A,"Corrige la v1.0, que perdia las muertes de los trasladados"
+D15,COVID-19,Egresos con U07 como diagnostico principal fuera del indicador; S11 sin U07 en ninguna posicion,Por ratificar,Nueva
+D16,Profundidad de codificacion,Sensibilidad S12 con Elixhauser limitado a las 10 primeras posiciones,Por ratificar,Nueva
+D13,Decisiones heredadas,Solo adultos; sin historial del paciente; sin servicio ni especialidad de ingreso; variables GRD prohibidas; tope de 53 dias; 500 egresos y 10 muertes esperadas; 2020-2021 en entrenamiento con sensibilidad; descarte de columnas con forma de RUT,Adoptadas,Sin cambio
+D17,Producto,La plataforma web es el producto del proyecto; los modelos y los indicadores son su nucleo,Adoptada por el autor (26-12-2026),Recupera el objetivo de desarrollo del informe de seminario
+D18,Modelos principales,Regresion logistica ampliada (mortalidad) y de Poisson ampliada (estadia) con 34 variables; hospitalizacion domiciliaria fuera tambien de mortalidad; LightGBM como comparacion,Definida por el profesor guia (16-12-2026); modelos aceptados el 23-12-2026,"Cambia: antes se comparaban la regresion, LightGBM y XGBoost con 39 variables"

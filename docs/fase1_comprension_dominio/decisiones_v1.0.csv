@@ -1,0 +1,14 @@
+n,tema,decision,estado,respecto_enfoque_anterior
+D1,Problema y usuario,El problema es priorizar la revision clinica; el usuario principal son los equipos de calidad y gestion,Adoptada por el autor (03-12-2026),"Cambia: antes, comparar el desempeno entre hospitales"
+D2,Indicadores,La mortalidad es el indicador principal; la estadia es medida de balance,Adoptada por el autor (03-12-2026),"Cambia: antes, dos indicadores de igual peso"
+D3,Regla R9 y nivel de cuidado,NIVEL_CUIDADO_INGRESO sale de los dos modelos y queda en la sensibilidad S2,Por ratificar (profesor y contraparte clinica),Cambia: antes entraba al modelo
+D4,Codigos de desenlace,"I46, R57, J96, R99 y Z51.5 se mantienen en el modelo; su tasa por hospital es condicion de lectura y S4 los excluye","Por ratificar (contraparte clinica, para la lista)",Nueva
+D5,Medida de balance,"B1 a B4, C1 a C3 y condiciones de lectura con umbrales p10/p90 dentro del grupo de pares",Por ratificar,Nueva: antes eran solo contexto
+D6,Validez del indicador,Criterios V1 a V4,Por ratificar,Nueva: reemplaza la regla del 80 % de hospitales en la misma zona
+D7,Grupos de pares,Embudo principal con hospitales generales; institutos aparte; pediatricos fuera,Por ratificar,"Cambia: antes, un solo embudo"
+D8,Re-basado,Recalibrar el esperado cada anio en el despliegue,Por ratificar,Nueva
+D9,Plataforma,Solo codigos y acceso restringido hasta la respuesta de FONASA y la revision etica,Por ratificar (autor y profesor),Revierte la decision del 08-11-2026 de mostrar nombres
+D10,Diseno anidado,"Todo analisis nuevo: entrenar 2019-2021, elegir 2022, evaluar 2023; 2024 es dato secundario",Adoptada,Igual que las enmiendas del enfoque anterior
+D11,Comorbilidades que pueden ser complicaciones,"Lista unica ELIX_04, 22, 24, 25 y 26",Adoptada; falta verificar el codigo,Aclara: habia dos listas en el repositorio
+D12,Cohorte,Reglas de la enmienda 03,Adoptada,Sin cambio
+D13,Decisiones heredadas,Solo adultos; sin historial del paciente; sin servicio ni especialidad de ingreso; variables GRD prohibidas; tope de 53 dias; 500 egresos y 10 muertes esperadas; 2020-2021 en entrenamiento con sensibilidad; descarte de columnas con forma de RUT,Adoptadas,Sin cambio

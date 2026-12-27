@@ -1,0 +1,14 @@
+indicador,celdas_comparadas,celdas_distintas
+B2 traslado saliente,314,0
+B3 hospitalización domiciliaria,310,0
+B4 reingreso de urgencia a 30 días,312,0
+C1 exhaustividad (10 primeras posiciones),400,0
+C1 exhaustividad de codificación,400,0
+C2 códigos de desenlace,297,0
+C3 traslados entrantes,384,0
+COVID-19 (U07 en cualquier posición),385,0
+Diagnósticos secundarios por egreso,394,0
+Enlace de traslados salientes a 30 días,310,0
+Mortalidad estandarizada por edad y sexo (opción A),320,0
+Mortalidad estandarizada por edad y sexo (opción B),320,0
+Volumen cohorte D,324,0

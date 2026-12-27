@@ -1,0 +1,265 @@
+anio,grupo,indicador,n_hospitales,p10,p25,mediana,p75,p90,minimo,maximo
+2019,Todos los generales,B2 traslado saliente,60,0.013623,0.02406,0.033382,0.049716,0.072943,0.008062,0.167256
+2019,Todos los generales,B3 hospitalización domiciliaria,60,0,0.002215,0.012285,0.020361,0.038245,0,0.062224
+2019,Todos los generales,B4 reingreso de urgencia a 30 días,60,0.041905,0.048084,0.058299,0.067267,0.074152,0.018182,0.108972
+2019,Todos los generales,C1 exhaustividad (10 primeras posiciones),60,0.746265,0.820367,0.984248,1.108066,1.275301,0.464626,1.551622
+2019,Todos los generales,C1 exhaustividad de codificación,60,0.711166,0.802315,0.976449,1.099807,1.310115,0.439701,1.645158
+2019,Todos los generales,C2 códigos de desenlace,60,0.001399,0.002821,0.005657,0.009934,0.013739,0.000098,0.023775
+2019,Todos los generales,C3 traslados entrantes,60,0.01535,0.03995,0.077407,0.122213,0.223185,0.000914,0.522495
+2019,Todos los generales,COVID-19 (U07 en cualquier posición),60,0,0,0,0,0,0,0
+2019,Todos los generales,Diagnósticos secundarios por egreso,60,2.720445,3.220104,3.903285,4.568071,5.620826,1.616201,7.717447
+2019,Todos los generales,Enlace de traslados salientes a 30 días,60,0.117528,0.236518,0.331366,0.531332,0.723222,0.080292,0.885714
+2019,Todos los generales,Mortalidad estandarizada por edad y sexo (opción A),60,0.707372,0.806621,0.978035,1.186544,1.296602,0.399413,1.607009
+2019,Todos los generales,Mortalidad estandarizada por edad y sexo (opción B),60,0.713188,0.837222,0.987028,1.182483,1.302156,0.334108,1.634236
+2019,General de alta complejidad,B2 traslado saliente,50,0.012259,0.021995,0.029582,0.040263,0.056444,0.008062,0.072728
+2019,General de alta complejidad,B3 hospitalización domiciliaria,50,0.000851,0.002894,0.012767,0.022001,0.039715,0,0.062224
+2019,General de alta complejidad,B4 reingreso de urgencia a 30 días,50,0.041905,0.047554,0.057144,0.066715,0.072538,0.018182,0.085619
+2019,General de alta complejidad,C1 exhaustividad (10 primeras posiciones),50,0.746265,0.8137,0.967146,1.101576,1.308579,0.464626,1.551622
+2019,General de alta complejidad,C1 exhaustividad de codificación,50,0.711166,0.800646,0.96645,1.092753,1.341639,0.439701,1.645158
+2019,General de alta complejidad,C2 códigos de desenlace,50,0.001194,0.002922,0.005657,0.009577,0.013739,0.000098,0.023775
+2019,General de alta complejidad,C3 traslados entrantes,50,0.014395,0.031431,0.077134,0.118781,0.166664,0.000914,0.522495
+2019,General de alta complejidad,COVID-19 (U07 en cualquier posición),50,0,0,0,0,0,0,0
+2019,General de alta complejidad,Diagnósticos secundarios por egreso,50,2.72786,3.191611,3.866898,4.570152,5.620826,1.616201,7.717447
+2019,General de alta complejidad,Enlace de traslados salientes a 30 días,50,0.111432,0.233068,0.310887,0.44596,0.588741,0.080292,0.773723
+2019,General de alta complejidad,Mortalidad estandarizada por edad y sexo (opción A),50,0.70558,0.791052,1.016096,1.192864,1.325553,0.399413,1.607009
+2019,General de alta complejidad,Mortalidad estandarizada por edad y sexo (opción B),50,0.682035,0.811629,1.024413,1.182983,1.325631,0.334108,1.634236
+2019,General de mediana complejidad,B2 traslado saliente,10,0.034946,0.043397,0.077665,0.093721,0.11743,0.030295,0.167256
+2019,General de mediana complejidad,B3 hospitalización domiciliaria,10,0,0.000135,0.008074,0.018186,0.021415,0,0.02653
+2019,General de mediana complejidad,B4 reingreso de urgencia a 30 días,10,0.043933,0.052829,0.065672,0.072092,0.087238,0.040033,0.108972
+2019,General de mediana complejidad,C1 exhaustividad (10 primeras posiciones),10,0.748819,0.921624,1.030247,1.117897,1.161672,0.691785,1.217851
+2019,General de mediana complejidad,C1 exhaustividad de codificación,10,0.726652,0.886053,1.024027,1.117518,1.206913,0.649436,1.251047
+2019,General de mediana complejidad,C2 códigos de desenlace,10,0.001476,0.002335,0.006224,0.011633,0.013892,0.001417,0.018074
+2019,General de mediana complejidad,C3 traslados entrantes,10,0.04294,0.049897,0.158765,0.236368,0.257156,0.027397,0.310718
+2019,General de mediana complejidad,COVID-19 (U07 en cualquier posición),10,0,0,0,0,0,0,0
+2019,General de mediana complejidad,Diagnósticos secundarios por egreso,10,2.692385,3.649092,4.085169,4.461053,5.571024,2.672713,5.691712
+2019,General de mediana complejidad,Enlace de traslados salientes a 30 días,10,0.269217,0.519616,0.700769,0.735817,0.775934,0.155807,0.885714
+2019,General de mediana complejidad,Mortalidad estandarizada por edad y sexo (opción A),10,0.782494,0.816621,0.894092,0.990276,1.08308,0.700921,1.235569
+2019,General de mediana complejidad,Mortalidad estandarizada por edad y sexo (opción B),10,0.827653,0.857327,0.936722,1.007601,1.09229,0.73112,1.258606
+2019,Instituto,B2 traslado saliente,2,0.030032,0.030504,0.031289,0.032075,0.032547,0.029718,0.032861
+2019,Instituto,B3 hospitalización domiciliaria,2,0,0,0,0,0,0,0
+2019,Instituto,B4 reingreso de urgencia a 30 días,2,0.037731,0.040299,0.044577,0.048856,0.051423,0.03602,0.053134
+2019,Instituto,C1 exhaustividad (10 primeras posiciones),2,0.996063,1.024213,1.071129,1.118045,1.146195,0.977297,1.164962
+2019,Instituto,C1 exhaustividad de codificación,2,0.976273,1.009826,1.065749,1.121671,1.155225,0.953904,1.177594
+2019,Instituto,C2 códigos de desenlace,2,0.000093,0.000232,0.000464,0.000697,0.000836,0,0.000929
+2019,Instituto,C3 traslados entrantes,2,0.158189,0.182159,0.222108,0.262057,0.286026,0.14221,0.302006
+2019,Instituto,COVID-19 (U07 en cualquier posición),2,0,0,0,0,0,0,0
+2019,Instituto,Diagnósticos secundarios por egreso,2,3.955541,4.354574,5.019629,5.684685,6.083718,3.689518,6.34974
+2019,Instituto,Enlace de traslados salientes a 30 días,2,0.47502,0.499651,0.540703,0.581755,0.606386,0.458599,0.622807
+2019,Instituto,Mortalidad estandarizada por edad y sexo (opción A),2,0.424264,0.469876,0.545896,0.621916,0.667528,0.393856,0.697936
+2019,Instituto,Mortalidad estandarizada por edad y sexo (opción B),2,0.377466,0.406538,0.454991,0.503444,0.532515,0.358085,0.551897
+2020,Todos los generales,B2 traslado saliente,60,0.02641,0.03778,0.054284,0.073979,0.11749,0.01413,0.262057
+2020,Todos los generales,B3 hospitalización domiciliaria,60,0.002361,0.008132,0.020402,0.033281,0.064808,0.000214,0.130745
+2020,Todos los generales,B4 reingreso de urgencia a 30 días,60,0.043828,0.050686,0.059415,0.069345,0.075774,0.027482,0.112027
+2020,Todos los generales,C1 exhaustividad (10 primeras posiciones),60,0.76285,0.877526,0.992531,1.084731,1.186925,0.71827,1.407087
+2020,Todos los generales,C1 exhaustividad de codificación,60,0.726599,0.835511,0.967839,1.142595,1.234033,0.650101,1.576229
+2020,Todos los generales,C2 códigos de desenlace,60,0.00145,0.003152,0.005831,0.009571,0.012908,0,0.030956
+2020,Todos los generales,C3 traslados entrantes,60,0.018182,0.043285,0.106069,0.165007,0.260698,0.002015,0.673024
+2020,Todos los generales,COVID-19 (U07 en cualquier posición),60,0.044154,0.050642,0.080441,0.118451,0.168131,0.003667,0.212742
+2020,Todos los generales,Diagnósticos secundarios por egreso,60,3.398905,4.061947,4.606243,5.63062,6.405938,3.073192,8.29215
+2020,Todos los generales,Enlace de traslados salientes a 30 días,60,0.142139,0.218036,0.328739,0.509006,0.580513,0.125392,0.820628
+2020,Todos los generales,Mortalidad estandarizada por edad y sexo (opción A),60,0.710298,0.82359,0.996953,1.139822,1.27819,0.478396,1.440067
+2020,Todos los generales,Mortalidad estandarizada por edad y sexo (opción B),60,0.741082,0.866511,0.98679,1.13422,1.266777,0.410629,1.459389
+2020,General de alta complejidad,B2 traslado saliente,50,0.024978,0.033737,0.047231,0.058951,0.086789,0.01413,0.131516
+2020,General de alta complejidad,B3 hospitalización domiciliaria,50,0.002361,0.007836,0.018426,0.032559,0.070802,0.000214,0.130745
+2020,General de alta complejidad,B4 reingreso de urgencia a 30 días,50,0.043828,0.050548,0.05924,0.068822,0.07492,0.027482,0.112027
+2020,General de alta complejidad,C1 exhaustividad (10 primeras posiciones),50,0.782685,0.873608,0.972894,1.076992,1.156182,0.719249,1.407087
+2020,General de alta complejidad,C1 exhaustividad de codificación,50,0.741287,0.83128,0.95317,1.088008,1.206919,0.684563,1.576229
+2020,General de alta complejidad,C2 códigos de desenlace,50,0.00145,0.003218,0.005831,0.009425,0.013555,0,0.030956
+2020,General de alta complejidad,C3 traslados entrantes,50,0.017265,0.030662,0.102796,0.140399,0.192646,0.002015,0.673024
+2020,General de alta complejidad,COVID-19 (U07 en cualquier posición),50,0.046993,0.055589,0.082949,0.11455,0.168131,0.020817,0.212742
+2020,General de alta complejidad,Diagnósticos secundarios por egreso,50,3.499501,4.08339,4.572717,5.54976,6.405938,3.08234,8.29215
+2020,General de alta complejidad,Enlace de traslados salientes a 30 días,50,0.142139,0.210025,0.306892,0.450131,0.541725,0.125392,0.654321
+2020,General de alta complejidad,Mortalidad estandarizada por edad y sexo (opción A),50,0.763188,0.850145,1.014283,1.166415,1.27819,0.478396,1.440067
+2020,General de alta complejidad,Mortalidad estandarizada por edad y sexo (opción B),50,0.760296,0.880084,1.014079,1.161499,1.266777,0.410629,1.459389
+2020,General de mediana complejidad,B2 traslado saliente,10,0.054096,0.065693,0.102129,0.126768,0.140998,0.038314,0.262057
+2020,General de mediana complejidad,B3 hospitalización domiciliaria,10,0.010666,0.015156,0.028464,0.033131,0.036889,0.000836,0.053382
+2020,General de mediana complejidad,B4 reingreso de urgencia a 30 días,10,0.049776,0.058642,0.060594,0.073036,0.079483,0.04013,0.108666
+2020,General de mediana complejidad,C1 exhaustividad (10 primeras posiciones),10,0.743188,0.964554,1.0984,1.165975,1.275902,0.71827,1.292887
+2020,General de mediana complejidad,C1 exhaustividad de codificación,10,0.698957,0.916567,1.111726,1.177453,1.328266,0.650101,1.444691
+2020,General de mediana complejidad,C2 códigos de desenlace,10,0.002237,0.002629,0.004891,0.009659,0.011347,0.001092,0.011464
+2020,General de mediana complejidad,C3 traslados entrantes,10,0.045044,0.055499,0.216236,0.352705,0.365448,0.023766,0.427098
+2020,General de mediana complejidad,COVID-19 (U07 en cualquier posición),10,0.010296,0.034091,0.053404,0.118294,0.161319,0.003667,0.175503
+2020,General de mediana complejidad,Diagnósticos secundarios por egreso,10,3.247868,4.18024,5.474447,5.862199,6.336832,3.073192,7.52771
+2020,General de mediana complejidad,Enlace de traslados salientes a 30 días,10,0.415222,0.48739,0.542281,0.622555,0.724063,0.125908,0.820628
+2020,General de mediana complejidad,Mortalidad estandarizada por edad y sexo (opción A),10,0.698196,0.781509,0.871603,0.962038,1.090042,0.528268,1.349216
+2020,General de mediana complejidad,Mortalidad estandarizada por edad y sexo (opción B),10,0.736596,0.804051,0.943073,0.985437,1.129009,0.615064,1.405996
+2020,Instituto,B2 traslado saliente,2,0.032779,0.033561,0.034864,0.036167,0.036948,0.032258,0.03747
+2020,Instituto,B3 hospitalización domiciliaria,2,0.000248,0.00062,0.001241,0.001861,0.002233,0,0.002481
+2020,Instituto,B4 reingreso de urgencia a 30 días,2,0.039344,0.044484,0.053051,0.061618,0.066759,0.035917,0.070186
+2020,Instituto,C1 exhaustividad (10 primeras posiciones),2,0.955559,0.969108,0.99169,1.014271,1.027821,0.946526,1.036853
+2020,Instituto,C1 exhaustividad de codificación,2,0.928865,0.944712,0.971124,0.997535,1.013382,0.918301,1.023947
+2020,Instituto,C2 códigos de desenlace,2,0.000461,0.001152,0.002304,0.003456,0.004147,0,0.004608
+2020,Instituto,C3 traslados entrantes,2,0.243355,0.254373,0.272737,0.291101,0.302119,0.23601,0.309465
+2020,Instituto,COVID-19 (U07 en cualquier posición),2,0.029887,0.047711,0.077418,0.107124,0.124948,0.018005,0.136831
+2020,Instituto,Diagnósticos secundarios por egreso,2,4.22115,4.553605,5.107697,5.661789,5.994244,3.999513,6.215881
+2020,Instituto,Enlace de traslados salientes a 30 días,2,0.478968,0.500992,0.537698,0.574405,0.596429,0.464286,0.611111
+2020,Instituto,Mortalidad estandarizada por edad y sexo (opción A),2,0.478014,0.541867,0.648288,0.754709,0.818562,0.435446,0.861131
+2020,Instituto,Mortalidad estandarizada por edad y sexo (opción B),2,0.500589,0.54254,0.612459,0.682377,0.724328,0.472622,0.752295
+2021,Todos los generales,B2 traslado saliente,60,0.029115,0.03694,0.05185,0.080851,0.109921,0.01126,0.275459
+2021,Todos los generales,B3 hospitalización domiciliaria,60,0.007294,0.014273,0.029196,0.054148,0.080487,0.000688,0.196273
+2021,Todos los generales,B4 reingreso de urgencia a 30 días,60,0.044589,0.052589,0.061157,0.067435,0.073915,0.035503,0.097325
+2021,Todos los generales,C1 exhaustividad (10 primeras posiciones),60,0.772143,0.885793,0.996996,1.076181,1.211061,0.637232,1.271259
+2021,Todos los generales,C1 exhaustividad de codificación,60,0.730745,0.842402,1.004587,1.115175,1.263086,0.559637,1.451854
+2021,Todos los generales,C2 códigos de desenlace,60,0.000343,0.001521,0.003647,0.006151,0.010989,0,0.051552
+2021,Todos los generales,C3 traslados entrantes,60,0.017269,0.0386,0.090173,0.175862,0.281209,0.001257,0.669206
+2021,Todos los generales,COVID-19 (U07 en cualquier posición),60,0.085391,0.107261,0.124725,0.151017,0.168728,0.010909,0.253607
+2021,Todos los generales,Diagnósticos secundarios por egreso,60,3.995755,4.593096,5.285174,6.15383,7.490759,3.090962,8.764156
+2021,Todos los generales,Enlace de traslados salientes a 30 días,60,0.158376,0.21308,0.368056,0.466614,0.594622,0.091667,0.865204
+2021,Todos los generales,Mortalidad estandarizada por edad y sexo (opción A),60,0.669411,0.83941,0.975985,1.170687,1.328415,0.441303,1.69524
+2021,Todos los generales,Mortalidad estandarizada por edad y sexo (opción B),60,0.684335,0.829529,0.996943,1.173592,1.340304,0.433448,1.683834
+2021,General de alta complejidad,B2 traslado saliente,50,0.025821,0.035033,0.047519,0.075369,0.098016,0.01126,0.142318
+2021,General de alta complejidad,B3 hospitalización domiciliaria,50,0.007294,0.013793,0.028368,0.058156,0.085792,0.000688,0.196273
+2021,General de alta complejidad,B4 reingreso de urgencia a 30 días,50,0.044481,0.05254,0.059751,0.066968,0.073915,0.035503,0.097325
+2021,General de alta complejidad,C1 exhaustividad (10 primeras posiciones),50,0.772143,0.868495,0.988826,1.058344,1.189879,0.681531,1.221894
+2021,General de alta complejidad,C1 exhaustividad de codificación,50,0.730745,0.813619,0.996031,1.098247,1.22448,0.626727,1.381834
+2021,General de alta complejidad,C2 códigos de desenlace,50,0.000364,0.001494,0.003554,0.006399,0.009259,0,0.01465
+2021,General de alta complejidad,C3 traslados entrantes,50,0.017269,0.036411,0.085145,0.161319,0.203214,0.001257,0.669206
+2021,General de alta complejidad,COVID-19 (U07 en cualquier posición),50,0.095985,0.109534,0.12437,0.151154,0.168728,0.048345,0.253607
+2021,General de alta complejidad,Diagnósticos secundarios por egreso,50,3.995755,4.526426,5.276227,5.959709,6.747357,3.199381,7.588925
+2021,General de alta complejidad,Enlace de traslados salientes a 30 días,50,0.143947,0.206454,0.334192,0.431186,0.548913,0.091667,0.634021
+2021,General de alta complejidad,Mortalidad estandarizada por edad y sexo (opción A),50,0.759748,0.854406,0.992338,1.172153,1.328415,0.441303,1.69524
+2021,General de alta complejidad,Mortalidad estandarizada por edad y sexo (opción B),50,0.764606,0.845011,1.00802,1.180234,1.340304,0.433448,1.683834
+2021,General de mediana complejidad,B2 traslado saliente,10,0.045168,0.06939,0.101634,0.131041,0.149572,0.040541,0.275459
+2021,General de mediana complejidad,B3 hospitalización domiciliaria,10,0.022037,0.024532,0.02993,0.045765,0.059915,0.002337,0.078537
+2021,General de mediana complejidad,B4 reingreso de urgencia a 30 días,10,0.044675,0.058847,0.063359,0.06723,0.070571,0.044271,0.095255
+2021,General de mediana complejidad,C1 exhaustividad (10 primeras posiciones),10,0.891901,0.966095,1.070342,1.225075,1.270183,0.637232,1.271259
+2021,General de mediana complejidad,C1 exhaustividad de codificación,10,0.869979,0.918272,1.048668,1.32327,1.347139,0.559637,1.451854
+2021,General de mediana complejidad,C2 códigos de desenlace,10,0.000343,0.002939,0.003805,0.005842,0.015421,0.000313,0.051552
+2021,General de mediana complejidad,C3 traslados entrantes,10,0.0272,0.054672,0.221651,0.321963,0.361461,0.008482,0.45409
+2021,General de mediana complejidad,COVID-19 (U07 en cualquier posición),10,0.022537,0.084188,0.129928,0.148272,0.172114,0.010909,0.220701
+2021,General de mediana complejidad,Diagnósticos secundarios por egreso,10,4.354807,4.853187,5.537488,7.453896,7.88544,3.090962,8.764156
+2021,General de mediana complejidad,Enlace de traslados salientes a 30 días,10,0.334271,0.452811,0.549808,0.614298,0.659006,0.196364,0.865204
+2021,General de mediana complejidad,Mortalidad estandarizada por edad y sexo (opción A),10,0.515458,0.635285,0.893511,0.995563,1.214947,0.505456,1.613924
+2021,General de mediana complejidad,Mortalidad estandarizada por edad y sexo (opción B),10,0.601743,0.662873,0.899245,1.049531,1.221173,0.519808,1.604337
+2021,Instituto,B2 traslado saliente,2,0.026105,0.027052,0.028631,0.030209,0.031157,0.025474,0.031788
+2021,Instituto,B3 hospitalización domiciliaria,2,0.001143,0.002858,0.005715,0.008573,0.010287,0,0.01143
+2021,Instituto,B4 reingreso de urgencia a 30 días,2,0.0506,0.052525,0.055734,0.058943,0.060869,0.049316,0.062152
+2021,Instituto,C1 exhaustividad (10 primeras posiciones),2,0.970014,1.005962,1.065876,1.125789,1.161737,0.946048,1.185703
+2021,Instituto,C1 exhaustividad de codificación,2,0.936003,0.974154,1.03774,1.101325,1.139476,0.910569,1.164911
+2021,Instituto,C2 códigos de desenlace,2,0.000033,0.000082,0.000163,0.000245,0.000294,0,0.000327
+2021,Instituto,C3 traslados entrantes,2,0.208756,0.23977,0.29146,0.34315,0.374164,0.188079,0.39484
+2021,Instituto,COVID-19 (U07 en cualquier posición),2,0.023155,0.045967,0.083987,0.122006,0.144818,0.007947,0.160026
+2021,Instituto,Diagnósticos secundarios por egreso,2,5.766755,5.813576,5.891611,5.969646,6.016467,5.735541,6.047681
+2021,Instituto,Enlace de traslados salientes a 30 días,2,0.398718,0.413462,0.438034,0.462607,0.47735,0.388889,0.487179
+2021,Instituto,Mortalidad estandarizada por edad y sexo (opción A),2,0.470016,0.541188,0.659809,0.77843,0.849602,0.422567,0.897051
+2021,Instituto,Mortalidad estandarizada por edad y sexo (opción B),2,0.424506,0.478453,0.568364,0.658275,0.712222,0.388541,0.748187
+2022,Todos los generales,B2 traslado saliente,60,0.019141,0.030862,0.039983,0.063698,0.09903,0.011087,0.153538
+2022,Todos los generales,B3 hospitalización domiciliaria,60,0.007504,0.012517,0.027302,0.05235,0.08066,0.000171,0.194804
+2022,Todos los generales,B4 reingreso de urgencia a 30 días,60,0.04358,0.048788,0.060346,0.066575,0.074826,0.035684,0.111002
+2022,Todos los generales,C1 exhaustividad (10 primeras posiciones),60,0.806029,0.881857,0.986064,1.11464,1.196469,0.663004,1.238838
+2022,Todos los generales,C1 exhaustividad de codificación,60,0.736928,0.810531,0.973016,1.142469,1.225089,0.608903,1.342214
+2022,Todos los generales,C2 códigos de desenlace,60,0.000446,0.000899,0.003638,0.007754,0.012804,0.000071,0.035046
+2022,Todos los generales,C3 traslados entrantes,60,0.015608,0.037608,0.08766,0.148398,0.243067,0.001186,0.600507
+2022,Todos los generales,COVID-19 (U07 en cualquier posición),60,0.045262,0.051513,0.063086,0.073957,0.083331,0.021904,0.11407
+2022,Todos los generales,Diagnósticos secundarios por egreso,60,3.95811,4.459211,5.122743,6.278743,6.966178,3.089559,8.305322
+2022,Todos los generales,Enlace de traslados salientes a 30 días,60,0.200281,0.249375,0.358576,0.520951,0.618561,0.089181,0.835196
+2022,Todos los generales,Mortalidad estandarizada por edad y sexo (opción A),60,0.721698,0.843817,0.98134,1.197778,1.278624,0.38239,1.563629
+2022,Todos los generales,Mortalidad estandarizada por edad y sexo (opción B),60,0.706449,0.863385,0.986947,1.21052,1.308672,0.329313,1.568549
+2022,General de alta complejidad,B2 traslado saliente,50,0.016469,0.030125,0.035594,0.058108,0.072074,0.011087,0.139367
+2022,General de alta complejidad,B3 hospitalización domiciliaria,50,0.007178,0.012212,0.027302,0.051109,0.094055,0.000171,0.194804
+2022,General de alta complejidad,B4 reingreso de urgencia a 30 días,50,0.042654,0.048709,0.058346,0.064839,0.073185,0.035684,0.105008
+2022,General de alta complejidad,C1 exhaustividad (10 primeras posiciones),50,0.803476,0.861606,0.973295,1.054915,1.196469,0.663004,1.238838
+2022,General de alta complejidad,C1 exhaustividad de codificación,50,0.736928,0.807016,0.961965,1.100031,1.225089,0.608903,1.342214
+2022,General de alta complejidad,C2 códigos de desenlace,50,0.000446,0.000953,0.00262,0.007592,0.011883,0.000071,0.018193
+2022,General de alta complejidad,C3 traslados entrantes,50,0.015608,0.03558,0.080417,0.13355,0.167795,0.001186,0.600507
+2022,General de alta complejidad,COVID-19 (U07 en cualquier posición),50,0.045812,0.051454,0.062208,0.072351,0.082256,0.021904,0.11407
+2022,General de alta complejidad,Diagnósticos secundarios por egreso,50,3.927939,4.423875,4.92383,5.953412,6.8415,3.089559,8.215953
+2022,General de alta complejidad,Enlace de traslados salientes a 30 días,50,0.190139,0.227498,0.328634,0.475791,0.58408,0.089181,0.698225
+2022,General de alta complejidad,Mortalidad estandarizada por edad y sexo (opción A),50,0.718343,0.865506,0.98134,1.194373,1.278775,0.38239,1.563629
+2022,General de alta complejidad,Mortalidad estandarizada por edad y sexo (opción B),50,0.6365,0.872144,0.986947,1.199449,1.308672,0.329313,1.568549
+2022,General de mediana complejidad,B2 traslado saliente,10,0.037994,0.044831,0.098868,0.10893,0.144766,0.03387,0.153538
+2022,General de mediana complejidad,B3 hospitalización domiciliaria,10,0.010051,0.015837,0.026881,0.05556,0.070451,0.008021,0.079257
+2022,General de mediana complejidad,B4 reingreso de urgencia a 30 días,10,0.044619,0.060527,0.06506,0.078994,0.084488,0.043635,0.111002
+2022,General de mediana complejidad,C1 exhaustividad (10 primeras posiciones),10,0.848542,0.941525,1.074418,1.167488,1.187739,0.788945,1.215359
+2022,General de mediana complejidad,C1 exhaustividad de codificación,10,0.783951,0.887163,1.112838,1.193383,1.217504,0.712937,1.257562
+2022,General de mediana complejidad,C2 códigos de desenlace,10,0.000452,0.001884,0.006248,0.008953,0.026132,0.000314,0.035046
+2022,General de mediana complejidad,C3 traslados entrantes,10,0.024264,0.04962,0.195272,0.268829,0.312743,0.00527,0.3721
+2022,General de mediana complejidad,COVID-19 (U07 en cualquier posición),10,0.039277,0.060986,0.069533,0.081358,0.088573,0.035627,0.091448
+2022,General de mediana complejidad,Diagnósticos secundarios por egreso,10,4.12775,4.976707,5.935023,6.453758,7.64534,3.894335,8.305322
+2022,General de mediana complejidad,Enlace de traslados salientes a 30 días,10,0.388457,0.51089,0.555911,0.642265,0.744024,0.261194,0.835196
+2022,General de mediana complejidad,Mortalidad estandarizada por edad y sexo (opción A),10,0.746143,0.78191,0.94424,1.178014,1.22438,0.666608,1.318149
+2022,General de mediana complejidad,Mortalidad estandarizada por edad y sexo (opción B),10,0.79748,0.830942,0.954386,1.203081,1.233838,0.71411,1.339527
+2022,Instituto,B2 traslado saliente,2,0.027579,0.027896,0.028426,0.028955,0.029272,0.027367,0.029484
+2022,Instituto,B3 hospitalización domiciliaria,2,0.000377,0.000944,0.001887,0.002831,0.003397,0,0.003775
+2022,Instituto,B4 reingreso de urgencia a 30 días,2,0.043409,0.045033,0.047739,0.050446,0.05207,0.042326,0.053152
+2022,Instituto,C1 exhaustividad (10 primeras posiciones),2,0.95747,0.970893,0.993264,1.015635,1.029058,0.948521,1.038007
+2022,Instituto,C1 exhaustividad de codificación,2,0.92191,0.933907,0.953902,0.973898,0.985895,0.913912,0.993893
+2022,Instituto,C2 códigos de desenlace,2,0.00041,0.000499,0.000647,0.000796,0.000884,0.000351,0.000944
+2022,Instituto,C3 traslados entrantes,2,0.179264,0.20281,0.242054,0.281297,0.304844,0.163566,0.320541
+2022,Instituto,COVID-19 (U07 en cualquier posición),2,0.018868,0.024531,0.03397,0.043408,0.049071,0.015093,0.052847
+2022,Instituto,Diagnósticos secundarios por egreso,2,4.912927,5.092952,5.392995,5.693037,5.873063,4.79291,5.99308
+2022,Instituto,Enlace de traslados salientes a 30 días,2,0.504023,0.510057,0.520115,0.530172,0.536207,0.5,0.54023
+2022,Instituto,Mortalidad estandarizada por edad y sexo (opción A),2,0.40221,0.480067,0.609829,0.739592,0.817449,0.350305,0.869354
+2022,Instituto,Mortalidad estandarizada por edad y sexo (opción B),2,0.33513,0.414264,0.546154,0.678045,0.757179,0.282374,0.809935
+2023,Todos los generales,B2 traslado saliente,62,0.020138,0.032424,0.045019,0.070232,0.106765,0.008965,0.164118
+2023,Todos los generales,B3 hospitalización domiciliaria,62,0.009775,0.021268,0.030462,0.062875,0.086894,0.001804,0.227738
+2023,Todos los generales,B4 reingreso de urgencia a 30 días,62,0.043699,0.051844,0.05965,0.068127,0.078385,0.034341,0.131951
+2023,Todos los generales,C1 exhaustividad (10 primeras posiciones),62,0.802487,0.886183,0.991902,1.109989,1.194035,0.68971,1.24849
+2023,Todos los generales,C1 exhaustividad de codificación,62,0.748239,0.834967,0.986576,1.095286,1.236227,0.629355,1.394474
+2023,Todos los generales,C2 códigos de desenlace,62,0.000336,0.00106,0.002171,0.008663,0.016643,0,0.049663
+2023,Todos los generales,C3 traslados entrantes,62,0.015762,0.049877,0.084223,0.156548,0.246747,0.002699,0.585296
+2023,Todos los generales,COVID-19 (U07 en cualquier posición),62,0.009191,0.011901,0.015703,0.021777,0.02566,0.006755,0.030256
+2023,Todos los generales,Diagnósticos secundarios por egreso,62,4.222238,4.679032,5.488625,6.398329,7.420168,3.334026,8.846588
+2023,Todos los generales,Enlace de traslados salientes a 30 días,62,0.174545,0.330772,0.424137,0.549561,0.676911,0.094096,0.888502
+2023,Todos los generales,Mortalidad estandarizada por edad y sexo (opción A),62,0.661445,0.810125,0.968927,1.230021,1.30251,0.494181,1.683682
+2023,Todos los generales,Mortalidad estandarizada por edad y sexo (opción B),62,0.662581,0.824181,0.967936,1.231057,1.316696,0.392612,1.7007
+2023,General de alta complejidad,B2 traslado saliente,52,0.019135,0.0288,0.041982,0.059622,0.086933,0.008965,0.164118
+2023,General de alta complejidad,B3 hospitalización domiciliaria,52,0.008923,0.0213,0.030462,0.065487,0.091949,0.001804,0.227738
+2023,General de alta complejidad,B4 reingreso de urgencia a 30 días,52,0.042292,0.050933,0.058932,0.067809,0.078385,0.034341,0.109714
+2023,General de alta complejidad,C1 exhaustividad (10 primeras posiciones),52,0.773165,0.87033,0.988798,1.098585,1.194035,0.68971,1.24849
+2023,General de alta complejidad,C1 exhaustividad de codificación,52,0.748239,0.828248,0.971682,1.090261,1.267925,0.629355,1.394474
+2023,General de alta complejidad,C2 códigos de desenlace,52,0.000331,0.000825,0.002027,0.006488,0.013113,0,0.041441
+2023,General de alta complejidad,C3 traslados entrantes,52,0.015762,0.048022,0.083463,0.135228,0.171883,0.003988,0.585296
+2023,General de alta complejidad,COVID-19 (U07 en cualquier posición),52,0.008421,0.011695,0.014927,0.020093,0.023006,0.006755,0.030256
+2023,General de alta complejidad,Diagnósticos secundarios por egreso,52,3.958538,4.529391,5.259408,6.380494,7.40561,3.334026,8.846588
+2023,General de alta complejidad,Enlace de traslados salientes a 30 días,52,0.17261,0.271049,0.393644,0.478374,0.637364,0.094096,0.888502
+2023,General de alta complejidad,Mortalidad estandarizada por edad y sexo (opción A),52,0.738304,0.848181,0.968927,1.244007,1.306012,0.494181,1.683682
+2023,General de alta complejidad,Mortalidad estandarizada por edad y sexo (opción B),52,0.742413,0.84997,0.967936,1.240483,1.335832,0.392612,1.7007
+2023,General de mediana complejidad,B2 traslado saliente,10,0.039404,0.053578,0.101837,0.126145,0.133591,0.036955,0.143311
+2023,General de mediana complejidad,B3 hospitalización domiciliaria,10,0.010242,0.014309,0.03099,0.048488,0.083242,0.009717,0.085485
+2023,General de mediana complejidad,B4 reingreso de urgencia a 30 días,10,0.056178,0.057611,0.065613,0.073079,0.082426,0.047736,0.131951
+2023,General de mediana complejidad,C1 exhaustividad (10 primeras posiciones),10,0.883455,0.924256,1.044127,1.121742,1.154195,0.805109,1.214634
+2023,General de mediana complejidad,C1 exhaustividad de codificación,10,0.825235,0.887861,1.034662,1.130532,1.196916,0.743877,1.215683
+2023,General de mediana complejidad,C2 códigos de desenlace,10,0.001003,0.001595,0.006938,0.024101,0.039628,0.000581,0.049663
+2023,General de mediana complejidad,C3 traslados entrantes,10,0.025715,0.05696,0.208324,0.284899,0.300682,0.002699,0.355932
+2023,General de mediana complejidad,COVID-19 (U07 en cualquier posición),10,0.014184,0.016102,0.021973,0.025236,0.026152,0.011066,0.027807
+2023,General de mediana complejidad,Diagnósticos secundarios por egreso,10,4.6392,5.007128,5.929829,6.675635,7.275517,4.21953,7.755166
+2023,General de mediana complejidad,Enlace de traslados salientes a 30 días,10,0.482992,0.548684,0.592219,0.715686,0.775914,0.329918,0.799517
+2023,General de mediana complejidad,Mortalidad estandarizada por edad y sexo (opción A),10,0.618045,0.646241,0.866216,1.092392,1.205333,0.52097,1.302843
+2023,General de mediana complejidad,Mortalidad estandarizada por edad y sexo (opción B),10,0.654714,0.696631,0.910736,1.119218,1.2339,0.599635,1.318603
+2023,Instituto,B2 traslado saliente,3,0.018831,0.022127,0.027621,0.03058,0.032356,0.016634,0.03354
+2023,Instituto,B3 hospitalización domiciliaria,3,0.000451,0.001127,0.002255,0.003411,0.004104,0,0.004566
+2023,Instituto,B4 reingreso de urgencia a 30 días,3,0.032911,0.038175,0.046948,0.050399,0.052469,0.029401,0.053849
+2023,Instituto,C1 exhaustividad (10 primeras posiciones),3,0.89426,0.923702,0.972773,0.980952,0.98586,0.874632,0.989131
+2023,Instituto,C1 exhaustividad de codificación,3,0.866364,0.889211,0.927289,0.933896,0.93786,0.851133,0.940503
+2023,Instituto,C2 códigos de desenlace,3,0.000056,0.000141,0.000282,0.001446,0.002144,0,0.002609
+2023,Instituto,C3 traslados entrantes,3,0.144222,0.151162,0.162729,0.299515,0.381587,0.139596,0.436302
+2023,Instituto,COVID-19 (U07 en cualquier posición),3,0.003962,0.005411,0.007828,0.011947,0.014418,0.002995,0.016065
+2023,Instituto,Diagnósticos secundarios por egreso,3,3.921114,4.293001,4.912812,5.718385,6.201728,3.67319,6.523957
+2023,Instituto,Enlace de traslados salientes a 30 días,3,0.535231,0.558077,0.596154,0.681056,0.731997,0.52,0.765957
+2023,Instituto,Mortalidad estandarizada por edad y sexo (opción A),3,0.116522,0.225991,0.40844,0.636684,0.77363,0.043543,0.864928
+2023,Instituto,Mortalidad estandarizada por edad y sexo (opción B),3,0.114811,0.210491,0.369957,0.58036,0.706602,0.051025,0.790764
+2024,Todos los generales,C1 exhaustividad (10 primeras posiciones),66,0.81187,0.904433,0.991059,1.078119,1.152199,0.691932,1.287084
+2024,Todos los generales,C1 exhaustividad de codificación,66,0.764021,0.850838,0.959695,1.078132,1.192458,0.626005,1.457552
+2024,Todos los generales,C2 códigos de desenlace,66,0.000274,0.000727,0.002493,0.008327,0.019522,0,0.047385
+2024,Todos los generales,C3 traslados entrantes,66,0.017838,0.055678,0.096208,0.156749,0.255845,0.005033,0.65007
+2024,Todos los generales,COVID-19 (U07 en cualquier posición),66,0.003787,0.005744,0.00754,0.010088,0.01252,0.001377,0.016955
+2024,Todos los generales,Diagnósticos secundarios por egreso,66,4.349939,5.10694,5.774356,6.648098,7.485021,3.460049,10.167105
+2024,General de alta complejidad,C1 exhaustividad (10 primeras posiciones),52,0.785245,0.863766,0.987983,1.081246,1.153322,0.691932,1.287084
+2024,General de alta complejidad,C1 exhaustividad de codificación,52,0.741402,0.811768,0.950879,1.08479,1.221249,0.626005,1.457552
+2024,General de alta complejidad,C2 códigos de desenlace,52,0.000207,0.000855,0.002366,0.006596,0.019873,0,0.047385
+2024,General de alta complejidad,C3 traslados entrantes,52,0.016987,0.052871,0.083303,0.135676,0.1976,0.005242,0.65007
+2024,General de alta complejidad,COVID-19 (U07 en cualquier posición),52,0.003818,0.005636,0.00763,0.010203,0.012745,0.001377,0.016955
+2024,General de alta complejidad,Diagnósticos secundarios por egreso,52,4.253574,4.745273,5.566623,6.799229,7.532803,3.460049,10.167105
+2024,General de mediana complejidad,C1 exhaustividad (10 primeras posiciones),14,0.949128,0.963291,1.002494,1.067527,1.088461,0.909485,1.154017
+2024,General de mediana complejidad,C1 exhaustividad de codificación,14,0.894372,0.928349,0.974457,1.062989,1.122206,0.873166,1.160338
+2024,General de mediana complejidad,C2 códigos de desenlace,14,0.00042,0.000874,0.006337,0.013317,0.018033,0.000268,0.035571
+2024,General de mediana complejidad,C3 traslados entrantes,14,0.038287,0.096773,0.162926,0.284729,0.334162,0.005033,0.379372
+2024,General de mediana complejidad,COVID-19 (U07 en cualquier posición),14,0.004165,0.006243,0.007371,0.009527,0.011,0.002649,0.012661
+2024,General de mediana complejidad,Diagnósticos secundarios por egreso,14,5.618831,5.776797,6.226576,6.525937,7.106443,5.227338,7.637848
+2024,Instituto,C1 exhaustividad (10 primeras posiciones),3,0.939503,0.940457,0.942047,1.032697,1.087086,0.938867,1.123346
+2024,Instituto,C1 exhaustividad de codificación,3,0.892475,0.899297,0.910667,1.013772,1.075635,0.887927,1.116877
+2024,Instituto,C2 códigos de desenlace,3,0.000051,0.000128,0.000256,0.001448,0.002163,0,0.002639
+2024,Instituto,C3 traslados entrantes,3,0.14069,0.147832,0.159736,0.22997,0.272111,0.135929,0.300205
+2024,Instituto,COVID-19 (U07 en cualquier posición),3,0.00099,0.001485,0.00231,0.006022,0.008249,0.00066,0.009734
+2024,Instituto,Diagnósticos secundarios por egreso,3,4.520791,5.211412,6.362449,6.396406,6.41678,4.060376,6.430363

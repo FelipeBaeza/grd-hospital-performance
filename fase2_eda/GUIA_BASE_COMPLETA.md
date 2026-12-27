@@ -94,3 +94,20 @@ año, el total de la fila, un período que suma sus años), se oculta también l
 mismas celdas (por ejemplo la distribución de TIPOALTA de las Tareas 4 y 7) heredan las celdas que ocultó la primera.
 
 Informe explicado: `docs/fase2_comprension_datos/Informe_Fase2_v7.docx`.
+
+## Fase 2 versión 1.0 (enfoque revisado, 04-12-2026)
+
+Después de la corrida principal (reutiliza la caché Parquet), desde la carpeta `fase2_eda` con el entorno activado:
+
+```bash
+python run_fase2_v1.py --fuente completo --data-root ~/Documentos/"Proyecto final"/Seminario/"data seminario_full"
+```
+
+- Calcula la cohorte del enfoque revisado (Fase 1 v1.1), las tasas de la medida de balance y de contexto por hospital y año, el enlace de
+  traslados por destino, las opciones A y B de traslados (D14), el reingreso a 30 días y el ensayo de las condiciones de lectura.
+- Salidas en `salidas/fase2_v1/completo/tablas/` (tablas `v1_*`). Termina con el escaneo de privacidad: debe decir `0 violaciones` y
+  `0 accesos bloqueados`. El desenlace de 2024 no se lee.
+- `v1_hospital_indicador.csv` lleva códigos DEIS de hospital y es de **uso interno** (Fase 1 v1.1, D9): está en `.gitignore` y no se sube
+  a GitHub.
+- Pruebas con datos sintéticos: `python -m pytest -q tests/test_fase2_v1.py`.
+- Si la memoria se pone justa: `POLARS_MAX_THREADS=4 python run_fase2_v1.py ...`.
