@@ -1,0 +1,10 @@
+tarea,criterio,detalle,valor,limite,cumple,declaracion
+estadia,O/E nacional antes del ajuste anual,nacional,0.9561,0.90 a 1.10,si,Cumple el límite
+estadia,Concordancia con otro algoritmo (V1),lightgbm,kappa=1.0000,Kappa >= 0.60,si,Cumple el límite
+estadia,Sensibilidades (V2),simple,kappa=1.0000; marcados=12/12 (1.0000),Kappa >= 0.60 y >= 2/3 de los marcados siguen marcados,si,Cumple el límite
+estadia,Sensibilidades (V2),S2_con_nivel_cuidado,kappa=0.9527; marcados=12/12 (1.0000),Kappa >= 0.60 y >= 2/3 de los marcados siguen marcados,si,Cumple el límite
+estadia,Sensibilidades (V2),S3_sin_condicionales,kappa=0.9529; marcados=12/12 (1.0000),Kappa >= 0.60 y >= 2/3 de los marcados siguen marcados,si,Cumple el límite
+estadia,Estabilidad entre años (V3),2023 frente a 2024,Spearman=0.8824,Spearman >= 0.70,si,Cumple el límite
+estadia,O/E por grupo de hospitales (V4),General de alta complejidad,1.0107,0.90 a 1.10,si,Cumple el límite
+estadia,O/E por grupo de hospitales (V4),General de mediana complejidad,0.8962,0.90 a 1.10,no,Se declara y se informa la lectura por grupo
+estadia,O/E por grupo de hospitales (V4) — global,todos los grupos del embudo,General de alta complejidad=1.0107; General de mediana complejidad=0.8962,0.90 a 1.10,no,Se declara y se informa la lectura por grupo

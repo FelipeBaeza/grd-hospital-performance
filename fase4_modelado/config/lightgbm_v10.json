@@ -1,0 +1,28 @@
+{
+  "mortalidad": {
+    "n_arboles_final": 3357,
+    "params": {
+      "learning_rate": 0.005196068682040698,
+      "subsample": 0.7660060681573355,
+      "colsample": 0.5462893660275582,
+      "reg_alpha": 0.0032227127280294227,
+      "reg_lambda": 0.05630191885365797,
+      "num_leaves": 102,
+      "min_child_samples": 506
+    }
+  },
+  "estadia": {
+    "n_arboles_final": 3924,
+    "params": {
+      "learning_rate": 0.009166719019068828,
+      "subsample": 0.9082345989181472,
+      "colsample": 0.542542203105109,
+      "reg_alpha": 0.008119647738275313,
+      "reg_lambda": 0.2846291735516206,
+      "num_leaves": 174,
+      "min_child_samples": 106,
+      "objetivo": "poisson",
+      "potencia": null
+    }
+  }
+}

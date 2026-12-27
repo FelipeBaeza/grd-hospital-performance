@@ -1,0 +1,102 @@
+{
+  "momento_utc": "2026-12-27T19:01:47Z",
+  "anio": 2024,
+  "estado": "matrices_listas",
+  "carpeta_trabajo": "/home/felipe/tesis_trabajo/fase5_v1.0/oficial_2024",
+  "lecturas_sellado": 1,
+  "columnas_desenlace": [
+    "ID_EPISODIO",
+    "ROL",
+    "ROL_ESTANCIA",
+    "ESTANCIA_DIAS",
+    "FECHAALTA",
+    "ETIQUETA_TIPOALTA"
+  ],
+  "constancia_profesor": {
+    "firmante": "Manuel Villalobos Cid, profesor guía",
+    "fecha": "2026-12-27",
+    "alcance": "lectura de los datos de 2024 para la evaluación de la Fase 5, después de agregar a la Parte 2 del informe las cuatro reglas de la sección 2 de la revisión, con la fecha en que se fijaron",
+    "sha256": "7a70b662034c9748e47ae7f451a04cb3d1268f7d45a388722e5d08afa9f5795d"
+  },
+  "huellas_protocolo": {
+    "docs/fase5_evaluacion/PROTOCOLO_Fase5_v1.0_enfoque_revisado.md": "c71e6bb40abf81b1ff644bff093497f787252650d118fd45debcf9821c4769ba",
+    "fase4_modelado/config/reglas_fase4.toml": "d41c757fb779ad70d37bcaa80de198ffb9c25047fd355224d4b3657992578c55",
+    "fase4_modelado/modelos/factores_pares.json": "5f32b86a1bc6728a1fb680afbc66ec44b4a4794ad6b5cf2499ba52438b2b466b",
+    "fase4_modelado/modelos/mortalidad/modelo_completo.joblib": "3f92d79e39eee4d0f4de1199ebcf86c570e5d61c269464fc0a2a532ae09ecbbd",
+    "fase4_modelado/modelos/mortalidad/recalibrador.joblib": "9c92c897dbe7ebc3a877de329baf352b63c10fce38d3b8bada9a96e251c96cfe",
+    "fase4_modelado/modelos/estadia/modelo_completo.joblib": "d190e718a65f11195dd19090269ab777196ecebbbb339cc9d5f99b6e6d292bf5",
+    "fase4_modelado/modelos/estadia/recalibrador.joblib": "2f5b1388d7a43dcf095072389a15f3a39b84a89e00bbaaf49dd6d8ce4aa32d31",
+    "recalibrador_mortalidad_sin_edad.joblib": "c276f4307d57fd82c30c0248195ba1e1d5ffb9a9e3255a9c8081b07b2be905d8"
+  },
+  "huella_comparadores_json": "4141b1f221f66067cfb25c5598631f2673267b0c5dd3f4b0223ceeaf3dde9968",
+  "huellas_codigo": {
+    "fase3_preparacion/config/tipoalta_roles.csv": "2aa197fc2557c97b07c1c709b9892ef38320734b97625a94ae55e16d59c98857",
+    "fase3_preparacion/config/umbrales_fase3.toml": "f938f4a0b71ccf7926d586efca71b2faaed580afb4280fc9912656bf9a5767f2",
+    "fase3_preparacion/prep/__init__.py": "d122a85f3c895dddd33857825846d2df32112c40ab1075ae2ee92e36eaac6954",
+    "fase3_preparacion/prep/bronce.py": "db88936951a4e4cc21fd9d9c3c2c15a7a8d9a9973bc9730f82369597e86eaf1e",
+    "fase3_preparacion/prep/catalogo.py": "8a43b663da26573bb9eccb98de868962e871b6c0469c6767c984916808900ce2",
+    "fase3_preparacion/prep/cohortes.py": "1f47427a2e90bf41b329fe31aaf0d6274d6a60deb3bebad74f071d7774eeca7f",
+    "fase3_preparacion/prep/config.py": "4a75a33fa784bd0d0b2f7deb39ca75361d730fe7263f5cda8251cf15876efdea",
+    "fase3_preparacion/prep/definiciones.py": "18bce27a4d1c3812f8748d68480b9867316e7488978afb8a64f2d439069daded",
+    "fase3_preparacion/prep/elixhauser.py": "b69ce7daec3ddad8979f5a7ed3659fdd89e78168b306fdba27f634942931c2df",
+    "fase3_preparacion/prep/enlaces.py": "642fa417f8228fa353ec2622977adab7b4b312d8d4433513e20d5dd1dffe8da1",
+    "fase3_preparacion/prep/esquema.py": "7b5ab4db2dc2f7046d0ec043a49d160263aa29cc6425ca44e4e68d48800444a8",
+    "fase3_preparacion/prep/hospital_anio.py": "56fe82acbdf878f1b05f22f9472b9b02b6571486c07ff649735b6f38f479b320",
+    "fase3_preparacion/prep/oro.py": "284852ef68b70fa5c10455c380215c0bd6a6b88ad65022ad222877b9b8dd1c81",
+    "fase3_preparacion/prep/orquestador.py": "93ae658fa4a2fb41ffa07c055a93f49529b9411467177ca7420a9a39dbf5ea53",
+    "fase3_preparacion/prep/plata.py": "115b15136f40d21f5d1f661189ee8b606d6c47fa477d2873b84ca821e4151ef0",
+    "fase3_preparacion/prep/privacidad.py": "45363d4eb58e9473d9c4522280ba5b56d801fd79ded751a6c94403e73306be95",
+    "fase3_preparacion/prep/sellado.py": "978f72b3988e8e2be5b91aef7f01ea023ba623b862b41f99d5848e07d86d7051",
+    "fase3_preparacion/prep/sello_cripto.py": "6d40f0dd1ce0dc614c9580dc5469e2fabc46285268c9c53370f34473a3548e72",
+    "fase3_preparacion/prep/transformaciones.py": "13959daca2c4a1b75204e3502e4bd9ab29e6395727099cb074dd8218de188f6d",
+    "fase3_preparacion/prep/verificacion.py": "1c569455f0acec344645f261bbb2187921d2d681da00868e3dc4c062170869a3",
+    "fase4_modelado/modelado/__init__.py": "dbb0d9c6b375f217e9e742bbfd506d1be75b6fe98829d7ed0f959e0c8154e831",
+    "fase4_modelado/modelado/calibracion.py": "da1cf1de7a646b7ef00b361e1662afbc3b91976b1effa7529308197b6ff1503f",
+    "fase4_modelado/modelado/candidatos.py": "bd3994ab57252201f0c1a93e623c312114c998e4aed869ac0fff2fb646329423",
+    "fase4_modelado/modelado/config.py": "288692ea9e89bdd88b6cb041e56809e44b3fc63f04f49c73ff95a584c66ee117",
+    "fase4_modelado/modelado/congelar.py": "8ee571bdd7d6a6988e8829bd5f73ddb15870d51f348c4dc1f096c9657c64e7b7",
+    "fase4_modelado/modelado/datos.py": "b848b7f2abf363960c3723ed3882285a8f9cbbae37556dd50a8b962122a77850",
+    "fase4_modelado/modelado/eleccion.py": "70c8a930f959262dd8d64778221db1e4d123db27037f7bc9b642ddcb81a533d1",
+    "fase4_modelado/modelado/indicador.py": "2ed031dc9e285cef73fb57ae63f2c9d78a413a2526eb1377eb0f4f02cdbfbc33",
+    "fase4_modelado/modelado/integridad.py": "aa9be770ea09ebbfa6e83b8f177251c4012b72ed4b4c72823717d9d1ea699505",
+    "fase4_modelado/modelado/metricas.py": "104c9303aae4d63ef40dc6c635af99eeeb42dd0f83e88e2a0356b98f9e25e9da",
+    "fase4_modelado/modelado/orquestador.py": "70b03aaffc245ee3aee6584abe3e0c639f18a56774010795cc91bae9b669f155",
+    "fase4_modelado/modelado/pares.py": "95ead49b3327c7fc885374df864e8ea9eade89ee51e557009c667c93ed9a1b2b",
+    "fase4_modelado/modelado/privacidad.py": "26ec901c313e7b89bdbe91ce50e38f4eca1bfeb768071a5263de0fc0c99ec52c",
+    "fase4_modelado/modelado/sensibilidades.py": "947c9dc9cb594b7451d8039cefcd0819732ba050e34f3c693d3bd4443f174fde",
+    "fase4_modelado/modelado/validacion.py": "9c230a9d941cc08bdc1afaecc790cb8aae82b709f14bb373db2152a22d04080e",
+    "fase4_modelado/modelado/verificacion.py": "6275eb94ed74dd4db358ff1847e8cf50092a55caf36a9208ca9d3676d3b86518",
+    "fase5_evaluacion/revisado/__init__.py": "7f78ecd6b5c0bcc6a560fcc6aa33ae235e38bc074cd89a001e09eccce6688f75",
+    "fase5_evaluacion/revisado/bloqueos.py": "0b3e5a67d422497648205ce09365585445479a5e93dd1a2533fa116beb8fb18f",
+    "fase5_evaluacion/revisado/cohorte.py": "24b5a954abd558d5e49f45b969148995a54c086f80376b82fb4bc228eeb9dc3e",
+    "fase5_evaluacion/revisado/congelar_comparadores.py": "08d345297f7b3932c06374733c117016dc3adbae34ed199fb09a965cad92b7d5",
+    "fase5_evaluacion/revisado/pares_fijos.py": "eda2735bc1ae8806303b7e9065dbc9d287636376e5ca7716821d4ad65eb7b225",
+    "fase5_evaluacion/revisado/recalibrador_sin_edad.py": "45e04d54f2089d0e23cc077ab9fde8e0fb8f3cce5d363cb8a5c043c0c640e01a",
+    "fase5_evaluacion/revisado/registrar_codigo.py": "706188ac8ec42ca68eb72aafc06559834cc513557f824527503a1201143e5519",
+    "fase5_evaluacion/revisado/resultados.py": "d5803bb2e47685cc25852b9731de65b5d45c5c2d43cc565e1b4dd577c5e66444",
+    "fase5_evaluacion/run_fase5_revisado.py": "9eb4d0e2fbc277706ae9766a2fdf06fca4ca4c0ec4b0f1196ff00c0227b7c546"
+  },
+  "desenlace_leido": {
+    "archivo": "desenlace_2024_leido.parquet",
+    "sha256": "d5de71d22f80e727a518e49a6324a1741d4737ec6487e7f6fe9559e998ff5f9f",
+    "filas": 1085813
+  },
+  "filas": {
+    "mortalidad": 557613,
+    "estadia": 505151
+  },
+  "matrices_guardadas": {
+    "mortalidad": {
+      "archivo": "matriz_eval_2024_mortalidad.parquet",
+      "sha256": "1f3617720d9e0ed53da31f0746127e325e2b47b4bbb6d542aff76e3b9046e708"
+    },
+    "estadia": {
+      "archivo": "matriz_eval_2024_estadia.parquet",
+      "sha256": "8baa37d15dc2d04a42be0f24136bc8c1e636d7c16d3c1359f103b6cc1d79ec9b"
+    },
+    "cascada": {
+      "archivo": "cascada_2024.parquet",
+      "sha256": "679758d1b5d81fa93fafb18abcc362e48f8c64a62d8816f78f84c7a83f7ffb3f"
+    }
+  }
+}

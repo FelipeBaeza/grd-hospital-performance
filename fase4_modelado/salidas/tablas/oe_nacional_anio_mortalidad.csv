@@ -1,0 +1,7 @@
+anio,uso,n_egresos,observado,esperado_sin_recalibrar,oe_sin_recalibrar
+2019,entrenamiento (dentro de muestra),556487,23890.0,25694.47378517301,0.9297719112576541
+2020,entrenamiento (dentro de muestra),417405,21314.0,21109.833303486295,1.0096716394477632
+2021,entrenamiento (dentro de muestra),414696,21155.0,20065.07798626169,1.0543193509880482
+2022,entrenamiento (dentro de muestra),473744,23231.0,22755.207190076188,1.0209091838166744
+2023,calibración (fuera de muestra),526994,23775.0,25452.925024529617,0.9340773202721275
+2023,"calibración, recalibrada fuera de muestra (curva_riesgo_edad)",526994,23775.0,23770.23149644427,1.000200608208483

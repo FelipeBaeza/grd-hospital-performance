@@ -1,56 +1,110 @@
-# Reglas de la Fase 4 (Modelado). Se congelan ANTES de entrenar; la huella SHA-256 de este archivo queda en el manifiesto.
-version = "1.0"
+# Reglas de la Fase 4 v1.1 (única versión vigente; la v1.0 está en archivo/fase4_v1.0). Se escriben ANTES de entrenar la v1.1: la huella
+# SHA-256 de este archivo queda en el contrato y en el manifiesto, y la puerta G5 la comprueba. Un cambio posterior es una enmienda declarada.
+# DECLARACIÓN: son posteriores a ver 2023. Los modelos, las diez combinaciones y las recalibraciones se probaron con 2019-2023 en las rondas
+# exploratorias 1 a 8 (fase4_exploratorio/logistica_mejorada). La v1.1 confirma y deja oficial lo decidido; no es una prueba nueva sobre 2023.
+# Sustento: docs/fase4_modelado/DECISIONES_revision_2026-12-16.md (revisión del profesor guía del 16-12-2026 y reglas de la ronda 8).
+version = "3.0"
+version_fase = "1.1"
+fecha_registro = "2026-12-21"
+reemplaza = "reglas_fase4.toml 2.0 (archivo/fase4_v1.0/config)"
 
 [semilla]
-maestra = 20261018
+maestra = 20261206
 
-[validacion]
-# cada pliegue: años de entrenamiento y año de validación (siempre hacia adelante)
+[particion]
+# DF4-7, sin cambios. 2024 no se lee en esta fase y no es una prueba ciega: tuvo exposición previa (se informa en la Fase 5).
 pliegue1_entrenamiento = [2019, 2020]
 pliegue1_validacion = 2021
 pliegue2_entrenamiento = [2019, 2020, 2021]
 pliegue2_validacion = 2022
-anios_entrenamiento_final = [2019, 2020, 2021, 2022]
+anios_entrenamiento = [2019, 2020, 2021, 2022]
 anio_calibracion = 2023
-anio_sellado = 2024
+anio_prueba = 2024
 
-[seleccion]
-orden = ["linea_base", "lightgbm", "xgboost"]          # de más simple a más complejo
-mortalidad_metrica = "pr_auc"                            # mayor es mejor
-mortalidad_mejora_minima_abs = 0.010
-estadia_metrica = "devianza_poisson"                     # menor es mejor
-estadia_mejora_minima_rel = 0.01
-tolerancia_ln_oe_2023 = 0.02                             # la calibración en 2023 (antes de recalibrar) no puede ser peor por más de esto
-tolerancia_pendiente_2023 = 0.05                         # idem para la pendiente (solo mortalidad)
+[contrato]
+# Filas de las matrices de la Fase 3 v1.0 y filas que usa el modelo principal de mortalidad (sin hospitalización domiciliaria, HD).
+filas_mortalidad = 2472702
+filas_estadia = 2167748
+filas_mortalidad_principal = 2389326      # 1.862.332 de 2019-2022 y 526.994 de 2023
+n_predictores = 34                        # los 39 de la Fase 1 v1.1 menos las cinco comorbilidades dudosas
 
-[ajuste]
-pruebas_mortalidad = 40
-pruebas_estadia = 30
-submuestra_ajuste = 0.30                                 # fracción de las filas de entrenamiento de cada pliegue usada en las pruebas
-rondas_detencion_temprana = 50
-max_arboles = 1500
-n_hilos = 2
-c_logistica = [0.003, 0.01, 0.03, 0.1, 0.3, 1.0, 3.0, 10.0]  # enmienda unica: se agregan 3.0 y 10.0 porque el optimo estaba en el borde (1.0)
-alpha_poisson = [1e-6, 1e-5, 1e-4, 1e-3, 1e-2]
-alpha_lineal = [1.0, 10.0, 100.0]
+[cohorte]
+# Revisión del 16-12: los egresos a HD salen del indicador principal de mortalidad, al entrenar y en 2023 (el paciente sigue en tratamiento
+# y su desenlace no se conoce). En estadía ya estaban fuera desde la Fase 3 (EX07b).
+excluir_hd_mortalidad = true
+sospechosas = ["ELIX_04", "ELIX_22", "ELIX_24", "ELIX_25", "ELIX_26"]
 
-[calibracion]
+[candidatos]
+# simple y ampliada compiten por ser el modelo principal; LightGBM es solo sensibilidad.
+mortalidad = ["logistica_simple", "logistica_ampliada"]
+estadia = ["poisson_simple", "poisson_ampliada"]
+sensibilidad = "lightgbm"
+
+[modelos]
+# Valores fijados en las rondas 3 y 6 con los pliegues 2021 y 2022. No se vuelven a buscar.
+c_logistica = 1.0
+alpha_poisson = 1e-4
+frecuencia_minima_combinacion = 200
+# LightGBM usa los hiperparámetros y el número de árboles de la Fase 4 v1.0 (Optuna, 40 y 30 pruebas), con los 34 predictores.
+n_hilos = 6
+
+[combinaciones]
+# Las diez combinaciones de cada versión ampliada, elegidas con datos de 2019-2020 (rondas 3 y 6).
+mortalidad = [["EDAD_ANIOS", "GRUPO_CLINICO"], ["GRUPO_CLINICO", "TIPO_INGRESO"], ["EDAD_ANIOS", "TIPO_PROCEDENCIA"],
+              ["GRUPO_CLINICO", "TIPO_PROCEDENCIA"], ["EDAD_ANIOS", "ELIX_15"], ["GRUPO_CLINICO", "PROCEDENCIA_AGR"],
+              ["ELIX_02", "GRUPO_CLINICO"], ["ELIX_14", "GRUPO_CLINICO"], ["ELIX_15", "GRUPO_CLINICO"], ["ELIX_09", "GRUPO_CLINICO"]]
+estadia = [["GRUPO_CLINICO", "TIPO_INGRESO"], ["GRUPO_CLINICO", "TIPO_PROCEDENCIA"], ["EDAD_ANIOS", "TIPO_PROCEDENCIA"],
+           ["EDAD_ANIOS", "GRUPO_CLINICO"], ["GRUPO_CLINICO", "PROCEDENCIA_AGR"], ["EDAD_ANIOS", "PROCEDENCIA_AGR"],
+           ["EDAD_ANIOS", "ELIX_05"], ["ELIX_14", "GRUPO_CLINICO"], ["ELIX_05", "GRUPO_CLINICO"], ["TIPO_INGRESO", "TIPO_PROCEDENCIA"]]
+
+[eleccion]
+# Regla única para las dos tareas. 1) Las versiones son equivalentes para el indicador de 2023 si se cumplen las tres condiciones.
+kappa_min = 0.80
+rho_min = 0.95
+max_cambios_zona = 2
+# 2) Si son equivalentes, gana la de menor pérdida media fuera de muestra en 2021 y 2022 (log loss o devianza de Poisson).
+# 3) Si no son equivalentes, no se elige en forma automática: el programa se detiene y se consulta.
+# V4 (O/E por grupo de pares) se informa para las dos versiones y no decide.
+v4_min = 0.90
+v4_max = 1.10
+replicas_bootstrap = 1000
+semilla_bootstrap = 20261206
+
+[recalibracion]
+# Fuera de muestra: 5 bloques contiguos por fecha de ingreso; cada bloque se recalibra con los otros cuatro. Nunca recibe el hospital.
 bloques = 5
-empate_relativo = 0.005                                  # diferencia relativa por debajo de la cual se prefiere el método más simple
+mortalidad = "curva_riesgo_edad"          # E1 (ronda 8): curva del logit más un término para 18-29 años y otro para 30-39
+estadia = "curva_media"                   # R2 (ronda 6): curva de log(mu)
+# DF4-2. El esperado de cada año se reescala para que el O/E nacional sea 1 (ajuste nacional).
+reescalado_anual = true
+
+[indicador]
+min_egresos = 500
+min_esperado = 10
+winsor = 0.10
+z_alerta = 1.959964
+z_senal = 3.090232
+grupos_embudo = ["General de alta complejidad", "General de mediana complejidad"]
 
 [umbrales]
 pendiente_min = 0.8
 pendiente_max = 1.2
-oe_min = 0.95
-oe_max = 1.05
+v1_kappa_min = 0.60                       # V1: kappa entre el modelo principal y LightGBM
+v2_kappa_min = 0.60
+v2_marcados_min = 0.6667
+v3_rho_min = 0.70
+celda_minima = 10
+
+[sensibilidades]
+# Cada una cambia una sola cosa respecto del modelo principal. 2019-2022 para entrenar, 2023 recalibrado fuera de muestra.
+variantes = ["simple", "lightgbm", "hospitalizacion_domiciliaria", "con_sospechosas", "sin_comorbilidades", "S2_con_nivel_cuidado",
+             "S3_sin_condicionales", "S4_sin_codigos_desenlace", "S5_sin_pandemia", "S6_opcion_b", "S11_sin_u07", "S12_elixhauser_10"]
+solo_mortalidad = ["S6_opcion_b"]
+condicionales = ["TIPO_INGRESO", "TIPO_PROCEDENCIA", "PROCEDENCIA_AGR"]
+anios_pandemia = [2020, 2021]
 
 [integridad]
-max_dif_exactitud_pp = 5.0                               # propuesta D5
 muestra_entrenamiento = 200000
 muestra_evaluacion = 100000
 iteraciones = 60
-muestra_contribuciones = 100000
-
-[exhaustividad]
-excluir_prefijos = ["Z55", "Z56", "Z57", "Z58", "Z59", "Z60", "Z61", "Z62", "Z63", "Z64", "Z65", "Z34", "Z35", "Z36", "Z37", "Z38", "Z39", "O80"]
-bandas_edad = [18, 30, 40, 50, 60, 70, 80, 90, 200]
+muestra_contribuciones = 20000

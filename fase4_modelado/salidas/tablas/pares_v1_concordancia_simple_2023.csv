@@ -1,0 +1,3 @@
+tarea,modelo_principal,modelo_comparado,establecimientos,kappa_original,kappa_pares,rho_original,rho_pares,cambian_zona_original,cambian_zona_pares,umbral_v1,cumple_v1_original,cumple_v1_pares
+mortalidad,logistica_ampliada,lightgbm,62,0.901743264659271,1.0,0.9962227090730528,0.9952154314925334,1,0,0.6,True,True
+estadia,poisson_ampliada,lightgbm,62,0.9399806389157793,0.9018987341772151,0.9975321699277279,0.9971796227745461,1,2,0.6,True,True

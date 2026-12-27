@@ -1,0 +1,17 @@
+periodo,orden,paso,tipo,descripcion,n,prop_del_total,usa_desenlace,alcance
+2023,0,TOTAL,total,Egresos leídos,1039587,1.0,no,estructura
+2023,1,EX01,exclusion,"GRD no agrupable: sin código, centinela, formato inválido o MDC 99",1712,0.0016468078188742262,no,estructura
+2023,2,EX02,exclusion,Recién nacidos (MDC 15),24031,0.02311591045290101,no,estructura
+2023,3,EX03,exclusion,"Embarazo, parto y puerperio (todo el MDC 14)",105898,0.10186545233828435,no,estructura
+2023,4,A,cohorte,Cohorte A: cohorte dura,907946,0.8733718293899405,no,estructura
+2023,5,EX04,exclusion,Menores de 18 años o con edad desconocida,157046,0.15106575976806175,no,estructura
+2023,6,B,cohorte,Cohorte B: adultos,750900,0.7223060696218787,no,estructura
+2023,7,EX05,exclusion,Actividad distinta de hospitalización,167932,0.16153722584064634,no,estructura
+2023,8,C,cohorte,Cohorte C: adultos hospitalizados,582968,0.5607688437812324,no,estructura
+2023,9,EX06,exclusion,"Traslados salientes, altas sin desenlace conocido o filas repetidas (Q15)",28085,0.0270155359772679,si,resultado
+2023,11,EX10,exclusion,COVID-19 como diagnóstico principal (U07),2066,0.0019873276599264903,si,resultado
+2023,12,D,cohorte,Cohorte D: modelo de mortalidad,552817,0.531765980144038,si,resultado
+2023,13,EX07,exclusion,Fallecidos,23775,0.022869658816433835,si,resultado
+2023,14,EX07b,exclusion,Hospitalización domiciliaria,25823,0.024839671908171226,si,resultado
+2023,15,EX08,exclusion,Sobrevivientes con estadía de 0 días o desconocida,24628,0.0236901769645061,si,resultado
+2023,16,E,cohorte,Cohorte E: modelo de estadía,478591,0.46036647245492684,si,resultado

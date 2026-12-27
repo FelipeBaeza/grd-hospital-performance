@@ -1,0 +1,11 @@
+orden,tarea,variable_1,nombre_clinico_1,variable_2,nombre_clinico_2,combinacion
+1,mortalidad,EDAD_ANIOS,"Edad al ingreso, en años cumplidos (vacía si es imposible)",GRUPO_CLINICO,Capítulo CIE-10 del diagnóstico principal,EDAD_ANIOS x GRUPO_CLINICO
+2,mortalidad,GRUPO_CLINICO,Capítulo CIE-10 del diagnóstico principal,TIPO_INGRESO,Forma de ingreso (urgencia o programado),GRUPO_CLINICO x TIPO_INGRESO
+3,mortalidad,EDAD_ANIOS,"Edad al ingreso, en años cumplidos (vacía si es imposible)",TIPO_PROCEDENCIA,De dónde viene el paciente,EDAD_ANIOS x TIPO_PROCEDENCIA
+4,mortalidad,GRUPO_CLINICO,Capítulo CIE-10 del diagnóstico principal,TIPO_PROCEDENCIA,De dónde viene el paciente,GRUPO_CLINICO x TIPO_PROCEDENCIA
+5,mortalidad,EDAD_ANIOS,"Edad al ingreso, en años cumplidos (vacía si es imposible)",ELIX_15,Enfermedad hepática,EDAD_ANIOS x ELIX_15
+6,mortalidad,GRUPO_CLINICO,Capítulo CIE-10 del diagnóstico principal,PROCEDENCIA_AGR,"Procedencia agrupada: URGENCIA, PROGRAMADO o DERIVADO_OTRO_HOSPITAL (pendiente de revisión clínica)",GRUPO_CLINICO x PROCEDENCIA_AGR
+7,mortalidad,ELIX_02,Arritmias cardíacas,GRUPO_CLINICO,Capítulo CIE-10 del diagnóstico principal,ELIX_02 x GRUPO_CLINICO
+8,mortalidad,ELIX_14,Insuficiencia renal,GRUPO_CLINICO,Capítulo CIE-10 del diagnóstico principal,ELIX_14 x GRUPO_CLINICO
+9,mortalidad,ELIX_15,Enfermedad hepática,GRUPO_CLINICO,Capítulo CIE-10 del diagnóstico principal,ELIX_15 x GRUPO_CLINICO
+10,mortalidad,ELIX_09,Otros trastornos neurológicos,GRUPO_CLINICO,Capítulo CIE-10 del diagnóstico principal,ELIX_09 x GRUPO_CLINICO

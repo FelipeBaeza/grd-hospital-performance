@@ -1,0 +1,11 @@
+orden,tarea,variable_1,nombre_clinico_1,variable_2,nombre_clinico_2,combinacion
+1,estadia,GRUPO_CLINICO,Capítulo CIE-10 del diagnóstico principal,TIPO_INGRESO,Forma de ingreso (urgencia o programado),GRUPO_CLINICO x TIPO_INGRESO
+2,estadia,GRUPO_CLINICO,Capítulo CIE-10 del diagnóstico principal,TIPO_PROCEDENCIA,De dónde viene el paciente,GRUPO_CLINICO x TIPO_PROCEDENCIA
+3,estadia,EDAD_ANIOS,"Edad al ingreso, en años cumplidos (vacía si es imposible)",TIPO_PROCEDENCIA,De dónde viene el paciente,EDAD_ANIOS x TIPO_PROCEDENCIA
+4,estadia,EDAD_ANIOS,"Edad al ingreso, en años cumplidos (vacía si es imposible)",GRUPO_CLINICO,Capítulo CIE-10 del diagnóstico principal,EDAD_ANIOS x GRUPO_CLINICO
+5,estadia,GRUPO_CLINICO,Capítulo CIE-10 del diagnóstico principal,PROCEDENCIA_AGR,"Procedencia agrupada: URGENCIA, PROGRAMADO o DERIVADO_OTRO_HOSPITAL (pendiente de revisión clínica)",GRUPO_CLINICO x PROCEDENCIA_AGR
+6,estadia,EDAD_ANIOS,"Edad al ingreso, en años cumplidos (vacía si es imposible)",PROCEDENCIA_AGR,"Procedencia agrupada: URGENCIA, PROGRAMADO o DERIVADO_OTRO_HOSPITAL (pendiente de revisión clínica)",EDAD_ANIOS x PROCEDENCIA_AGR
+7,estadia,EDAD_ANIOS,"Edad al ingreso, en años cumplidos (vacía si es imposible)",ELIX_05,Enfermedad vascular periférica,EDAD_ANIOS x ELIX_05
+8,estadia,ELIX_14,Insuficiencia renal,GRUPO_CLINICO,Capítulo CIE-10 del diagnóstico principal,ELIX_14 x GRUPO_CLINICO
+9,estadia,ELIX_05,Enfermedad vascular periférica,GRUPO_CLINICO,Capítulo CIE-10 del diagnóstico principal,ELIX_05 x GRUPO_CLINICO
+10,estadia,TIPO_INGRESO,Forma de ingreso (urgencia o programado),TIPO_PROCEDENCIA,De dónde viene el paciente,TIPO_INGRESO x TIPO_PROCEDENCIA

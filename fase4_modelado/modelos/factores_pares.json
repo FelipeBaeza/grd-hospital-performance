@@ -1,0 +1,52 @@
+{
+  "version_fase": "1.1",
+  "anio_calibracion": 2023,
+  "huella_reglas": "d41c757fb779ad70d37bcaa80de198ffb9c25047fd355224d4b3657992578c55",
+  "uso": "Aplicar estos factores fijos al esperado de cada grupo de pares en el año de prueba.",
+  "tareas": {
+    "mortalidad": {
+      "modelo": "logistica_ampliada",
+      "recalibrador": "curva_riesgo_edad",
+      "factores": {
+        "General de alta complejidad": {
+          "factor": 1.0213800572929381,
+          "ic95_inf": 0.9673668162701039,
+          "ic95_sup": 1.0756713430476337,
+          "establecimientos": 52,
+          "remuestreos": 2000,
+          "semilla": 20261213
+        },
+        "General de mediana complejidad": {
+          "factor": 0.7310647508356181,
+          "ic95_inf": 0.6471988966222573,
+          "ic95_sup": 0.8105074335215126,
+          "establecimientos": 10,
+          "remuestreos": 2000,
+          "semilla": 20261213
+        }
+      }
+    },
+    "estadia": {
+      "modelo": "poisson_ampliada",
+      "recalibrador": "curva_media",
+      "factores": {
+        "General de alta complejidad": {
+          "factor": 1.0129881420407676,
+          "ic95_inf": 0.9826385205042996,
+          "ic95_sup": 1.0424323615083757,
+          "establecimientos": 52,
+          "remuestreos": 2000,
+          "semilla": 20261213
+        },
+        "General de mediana complejidad": {
+          "factor": 0.8316623601419478,
+          "ic95_inf": 0.7290157854527896,
+          "ic95_sup": 0.9368397238724375,
+          "establecimientos": 10,
+          "remuestreos": 2000,
+          "semilla": 20261213
+        }
+      }
+    }
+  }
+}

@@ -1,10 +1,10 @@
-etapa,segundos,pico_ram_gb
-contrato,0.5,0.35
-ajuste,209.3,2.21
-comparacion,3104.6,2.99
-seleccion,0.0,2.99
-calibracion,9.3,2.99
-integridad,3976.3,2.49
-exhaustividad,69.2,2.51
-congelar,1289.7,2.87
-verificacion,6.5,0.25
+etapa,tareas,segundos,pico_ram_gb
+contrato,mortalidad estadia,0.3,1.01
+pliegues,mortalidad estadia,298.1,3.03
+finales,mortalidad estadia,266.3,4.01
+eleccion,mortalidad estadia,54.4,0.62
+calibracion,mortalidad estadia,27.4,4.52
+sensibilidades,mortalidad estadia,2133.9,4.69
+integridad,mortalidad estadia,759.0,2.8
+congelar,mortalidad estadia,145.5,3.91
+verificacion,mortalidad estadia,21.5,0.25

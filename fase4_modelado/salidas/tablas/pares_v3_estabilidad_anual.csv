@@ -1,0 +1,3 @@
+tarea,establecimientos_comunes,factor_anual_2022,rho_original,rho_pares,kappa_original,kappa_pares,cambian_zona_original,cambian_zona_pares,fraccion_siguen_marcados_original,fraccion_siguen_marcados_pares,umbral_v3,cumple_v3_original,cumple_v3_pares
+mortalidad,60,1.0304980030955015,0.8772436787996667,0.8291191997777162,0.7849462365591398,0.6396396396396395,2,4,0.8,0.8,0.7,True,True
+estadia,60,0.9952443021704539,0.936871353153654,0.9196443456515702,0.8738170347003155,0.8941798941798942,2,2,0.8888888888888888,0.9090909090909091,0.7,True,True

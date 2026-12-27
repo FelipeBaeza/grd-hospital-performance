@@ -1,0 +1,10 @@
+{
+ "fecha_utc": "2026-12-27T18:45:04Z",
+ "aprobada_por": "autor",
+ "lee_2024": false,
+ "sha256": {
+  "docs/fase5_evaluacion/ENMIENDA_PROTOCOLO_2026-12-27.md": "4140506490a7c087c5a08aa7621e9a553cecd18df8aa7813cf0333c6d6a3d332",
+  "docs/fase5_evaluacion/PROTOCOLO_Fase5_v1.0_enfoque_revisado.md": "c71e6bb40abf81b1ff644bff093497f787252650d118fd45debcf9821c4769ba",
+  "fase5_evaluacion/revisado/constancia_profesor.txt": "7a70b662034c9748e47ae7f451a04cb3d1268f7d45a388722e5d08afa9f5795d"
+ }
+}

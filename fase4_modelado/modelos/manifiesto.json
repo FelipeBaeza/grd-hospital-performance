@@ -1,70 +1,269 @@
 {
  "fase": 4,
- "version_reglas": "1.0",
- "huella_reglas": "24ed78fcd90b5ee5ca2f93d61225fc8f6e936256d7c88f231720bbfb29391e59",
+ "version_fase": "1.1",
+ "version_reglas": "3.0",
+ "huella_reglas": "d41c757fb779ad70d37bcaa80de198ffb9c25047fd355224d4b3657992578c55",
  "versiones": {
-  "python": "3.13.16",
+  "python": "3.12.3",
   "polars": "2.0.0",
-  "pandas": "3.0.6",
+  "pandas": "3.1.2",
   "numpy": "2.5.3",
   "scikit-learn": "1.9.1",
-  "lightgbm": "4.7.0",
-  "xgboost": "3.4.1",
-  "optuna": "5.0.0"
+  "lightgbm": "4.7.0"
  },
  "extra": {
   "mortalidad": {
-   "modelo": "lightgbm",
-   "recalibrador": "platt",
-   "n_arboles": 1229
+   "modelo": "logistica_ampliada",
+   "recalibrador": "curva_riesgo_edad",
+   "n_arboles": null,
+   "params": {
+    "C": 1.0,
+    "combinaciones": [
+     [
+      "EDAD_ANIOS",
+      "GRUPO_CLINICO"
+     ],
+     [
+      "GRUPO_CLINICO",
+      "TIPO_INGRESO"
+     ],
+     [
+      "EDAD_ANIOS",
+      "TIPO_PROCEDENCIA"
+     ],
+     [
+      "GRUPO_CLINICO",
+      "TIPO_PROCEDENCIA"
+     ],
+     [
+      "EDAD_ANIOS",
+      "ELIX_15"
+     ],
+     [
+      "GRUPO_CLINICO",
+      "PROCEDENCIA_AGR"
+     ],
+     [
+      "ELIX_02",
+      "GRUPO_CLINICO"
+     ],
+     [
+      "ELIX_14",
+      "GRUPO_CLINICO"
+     ],
+     [
+      "ELIX_15",
+      "GRUPO_CLINICO"
+     ],
+     [
+      "ELIX_09",
+      "GRUPO_CLINICO"
+     ]
+    ],
+    "frecuencia_minima": 200
+   },
+   "extra": {
+    "n_iter": 110,
+    "max_iter": 3000,
+    "convergio": true,
+    "n_columnas": 1691,
+    "terminos_omitidos": [],
+    "combinaciones_usadas": [
+     [
+      "EDAD_ANIOS",
+      "GRUPO_CLINICO"
+     ],
+     [
+      "GRUPO_CLINICO",
+      "TIPO_INGRESO"
+     ],
+     [
+      "EDAD_ANIOS",
+      "TIPO_PROCEDENCIA"
+     ],
+     [
+      "GRUPO_CLINICO",
+      "TIPO_PROCEDENCIA"
+     ],
+     [
+      "EDAD_ANIOS",
+      "ELIX_15"
+     ],
+     [
+      "GRUPO_CLINICO",
+      "PROCEDENCIA_AGR"
+     ],
+     [
+      "ELIX_02",
+      "GRUPO_CLINICO"
+     ],
+     [
+      "ELIX_14",
+      "GRUPO_CLINICO"
+     ],
+     [
+      "ELIX_15",
+      "GRUPO_CLINICO"
+     ],
+     [
+      "ELIX_09",
+      "GRUPO_CLINICO"
+     ]
+    ],
+    "combinaciones_omitidas": []
+   },
+   "huellas_entrada": {
+    "matriz_mortalidad": "851f791d7d1f76caef58f0045716d9777793fb1642d2625446f5f2dcd4eafed8",
+    "matriz_estadia": "4bf3979151c69d2b9450f468fde05d194aaedec5decb1708d386f42149846079",
+    "desenlace_mortalidad": "384382adb7a0d868d85e4779ba85de4c2ca7b63aeb2950194cb3c5655a97d75b",
+    "desenlace_estadia": "8656d27b61d9a230a943b885db61ae3a3eb4539ef92f77e7c9b0484a22316112",
+    "desenlace_mortalidad_opcion_b": "e7f852630621910110a218c4e1cf9ce246461de116593e996b37ca2b72e76aec",
+    "matriz_sensibilidad": "0c7044056c7de3e22d5408202b6fd23d21beb9776751b8cca225217f29629da5"
+   }
   },
   "estadia": {
-   "modelo": "lightgbm",
-   "recalibrador": "factor",
-   "n_arboles": 872
+   "modelo": "poisson_ampliada",
+   "recalibrador": "curva_media",
+   "n_arboles": null,
+   "params": {
+    "alpha": 0.0001,
+    "combinaciones": [
+     [
+      "GRUPO_CLINICO",
+      "TIPO_INGRESO"
+     ],
+     [
+      "GRUPO_CLINICO",
+      "TIPO_PROCEDENCIA"
+     ],
+     [
+      "EDAD_ANIOS",
+      "TIPO_PROCEDENCIA"
+     ],
+     [
+      "EDAD_ANIOS",
+      "GRUPO_CLINICO"
+     ],
+     [
+      "GRUPO_CLINICO",
+      "PROCEDENCIA_AGR"
+     ],
+     [
+      "EDAD_ANIOS",
+      "PROCEDENCIA_AGR"
+     ],
+     [
+      "EDAD_ANIOS",
+      "ELIX_05"
+     ],
+     [
+      "ELIX_14",
+      "GRUPO_CLINICO"
+     ],
+     [
+      "ELIX_05",
+      "GRUPO_CLINICO"
+     ],
+     [
+      "TIPO_INGRESO",
+      "TIPO_PROCEDENCIA"
+     ]
+    ],
+    "frecuencia_minima": 200
+   },
+   "extra": {
+    "n_iter": 707,
+    "max_iter": 2000,
+    "convergio": true,
+    "n_columnas": 1674,
+    "terminos_omitidos": [],
+    "combinaciones_usadas": [
+     [
+      "GRUPO_CLINICO",
+      "TIPO_INGRESO"
+     ],
+     [
+      "GRUPO_CLINICO",
+      "TIPO_PROCEDENCIA"
+     ],
+     [
+      "EDAD_ANIOS",
+      "TIPO_PROCEDENCIA"
+     ],
+     [
+      "EDAD_ANIOS",
+      "GRUPO_CLINICO"
+     ],
+     [
+      "GRUPO_CLINICO",
+      "PROCEDENCIA_AGR"
+     ],
+     [
+      "EDAD_ANIOS",
+      "PROCEDENCIA_AGR"
+     ],
+     [
+      "EDAD_ANIOS",
+      "ELIX_05"
+     ],
+     [
+      "ELIX_14",
+      "GRUPO_CLINICO"
+     ],
+     [
+      "ELIX_05",
+      "GRUPO_CLINICO"
+     ],
+     [
+      "TIPO_INGRESO",
+      "TIPO_PROCEDENCIA"
+     ]
+    ],
+    "combinaciones_omitidas": []
+   },
+   "huellas_entrada": {
+    "matriz_mortalidad": "851f791d7d1f76caef58f0045716d9777793fb1642d2625446f5f2dcd4eafed8",
+    "matriz_estadia": "4bf3979151c69d2b9450f468fde05d194aaedec5decb1708d386f42149846079",
+    "desenlace_mortalidad": "384382adb7a0d868d85e4779ba85de4c2ca7b63aeb2950194cb3c5655a97d75b",
+    "desenlace_estadia": "8656d27b61d9a230a943b885db61ae3a3eb4539ef92f77e7c9b0484a22316112",
+    "desenlace_mortalidad_opcion_b": "e7f852630621910110a218c4e1cf9ce246461de116593e996b37ca2b72e76aec",
+    "matriz_sensibilidad": "0c7044056c7de3e22d5408202b6fd23d21beb9776751b8cca225217f29629da5"
+   }
   }
  },
  "archivos": {
   "mortalidad": {
-   "modelo": {
-    "ruta": "mortalidad/modelo_lightgbm.txt",
-    "sha256": "e33fb2dd9b245ad2958771018c8467d284b73eaca9af8f33ecf01dfffcdbec13"
-   },
    "modelo_completo": {
     "ruta": "mortalidad/modelo_completo.joblib",
-    "sha256": "cd41ae9f2ad52242a7f170eec5819c0a731cbce090cc0cc7f5bebafa42530407"
+    "sha256": "3f92d79e39eee4d0f4de1199ebcf86c570e5d61c269464fc0a2a532ae09ecbbd"
    },
    "recalibrador": {
     "ruta": "mortalidad/recalibrador.joblib",
-    "sha256": "bcb7a04d8249c6fa6099693ac375700a520763c7851b02aa57d1ea2298ac8275"
+    "sha256": "9c92c897dbe7ebc3a877de329baf352b63c10fce38d3b8bada9a96e251c96cfe"
    },
    "ficha": {
     "ruta": "mortalidad/ficha_modelo.md",
-    "sha256": "03fd48dafdd56176896547acb2c1a236a423a5de1d7dfbe166cfca8691253a7e"
+    "sha256": "e81a7ec9921a3d1ab8c0945701ae56dec1ca9fd358e2624fe595bb494ca67ab9"
    }
   },
   "estadia": {
-   "modelo": {
-    "ruta": "estadia/modelo_lightgbm.txt",
-    "sha256": "8e9fe8d6ddd6f53f2f5490f22f3333239cb86db705c43218feb843a16a75b4e0"
-   },
    "modelo_completo": {
     "ruta": "estadia/modelo_completo.joblib",
-    "sha256": "944c4ccc3c395e9aadaa6f5dc512216e90ffabf1a56b95d6acd3b21b792ed514"
+    "sha256": "d190e718a65f11195dd19090269ab777196ecebbbb339cc9d5f99b6e6d292bf5"
    },
    "recalibrador": {
     "ruta": "estadia/recalibrador.joblib",
-    "sha256": "9b8972ec55ab528b888fa9e75e0691778f5353678391c1ecad76fab696ee777d"
+    "sha256": "2f5b1388d7a43dcf095072389a15f3a39b84a89e00bbaaf49dd6d8ce4aa32d31"
    },
    "ficha": {
     "ruta": "estadia/ficha_modelo.md",
-    "sha256": "50667e9174ab8103e8f4c39bf1b0e6b7c2ffda0257e4f83be88abde02e69a564"
+    "sha256": "99e8b97b488e4933060d41ac2da8d699b2759eeb23648bf105c8877adce09962"
    }
   },
-  "exhaustividad": {
-   "modelo": {
-    "ruta": "exhaustividad/modelo_exhaustividad.joblib",
-    "sha256": "ff6cd80e4046003b498996e66feedf869ca91c9fc5ff46b4623bbeba690bc344"
+  "pares": {
+   "factores_pares": {
+    "ruta": "factores_pares.json",
+    "sha256": "5f32b86a1bc6728a1fb680afbc66ec44b4a4794ad6b5cf2499ba52438b2b466b"
    }
   }
  }

@@ -1,0 +1,63 @@
+establecimiento,grupo_pares,oe_con_edad,zona_con_edad,zona3_con_edad,oe_sin_edad,zona_sin_edad,zona3_sin_edad,delta_oe,cambia_situacion
+H01,General de mediana complejidad,0.45777626902631513,alerta baja,bajo,0.45678441260609964,alerta baja,bajo,-0.0009918564202154867,False
+H02,General de mediana complejidad,0.6157583263939808,alerta baja,bajo,0.6140180032982782,alerta baja,bajo,-0.0017403230957026006,False
+H03,General de alta complejidad,0.6387397165452683,alerta baja,bajo,0.6383717770164712,alerta baja,bajo,-0.000367939528797101,False
+H04,General de alta complejidad,0.6414849794600818,alerta baja,bajo,0.6411814802100808,alerta baja,bajo,-0.00030349925000094924,False
+H05,General de mediana complejidad,0.6478420861312268,dentro de lo esperado,dentro,0.6476037231555829,dentro de lo esperado,dentro,-0.00023836297564394648,False
+H06,General de alta complejidad,0.6497886116027924,dentro de lo esperado,dentro,0.6479474328436631,dentro de lo esperado,dentro,-0.0018411787591293693,False
+H07,General de mediana complejidad,0.6678532502709982,dentro de lo esperado,dentro,0.6659614526996962,dentro de lo esperado,dentro,-0.0018917975713019786,False
+H08,General de mediana complejidad,0.6708238607700461,dentro de lo esperado,dentro,0.6693708189927475,dentro de lo esperado,dentro,-0.0014530417772985471,False
+H09,General de alta complejidad,0.6730506910087551,dentro de lo esperado,dentro,0.6707935374758451,dentro de lo esperado,dentro,-0.0022571535329100056,False
+H10,General de alta complejidad,0.6800948729283897,dentro de lo esperado,dentro,0.6795270389023813,dentro de lo esperado,dentro,-0.0005678340260083514,False
+H11,General de alta complejidad,0.7379074855151192,dentro de lo esperado,dentro,0.737071578148304,dentro de lo esperado,dentro,-0.0008359073668151584,False
+H12,General de mediana complejidad,0.7550065512439132,dentro de lo esperado,dentro,0.7534319848076624,dentro de lo esperado,dentro,-0.0015745664362508682,False
+H13,General de mediana complejidad,0.7749360694472437,dentro de lo esperado,dentro,0.774565438689928,dentro de lo esperado,dentro,-0.00037063075731569306,False
+H14,General de mediana complejidad,0.781268653580926,dentro de lo esperado,dentro,0.781373259463882,dentro de lo esperado,dentro,0.00010460588295602147,False
+H15,General de alta complejidad,0.7848088013321968,dentro de lo esperado,dentro,0.7851536016433031,dentro de lo esperado,dentro,0.00034480031110628584,False
+H16,General de alta complejidad,0.7919512125099958,dentro de lo esperado,dentro,0.7902381792105946,dentro de lo esperado,dentro,-0.001713033299401201,False
+H17,General de alta complejidad,0.828129281361567,dentro de lo esperado,dentro,0.8284362003625385,dentro de lo esperado,dentro,0.00030691900097146174,False
+H18,General de alta complejidad,0.833342335327654,dentro de lo esperado,dentro,0.8327765393513336,dentro de lo esperado,dentro,-0.000565795976320449,False
+H19,General de alta complejidad,0.8410431095655114,dentro de lo esperado,dentro,0.8380450940863282,dentro de lo esperado,dentro,-0.0029980154791832136,False
+H20,General de alta complejidad,0.8490066493173271,dentro de lo esperado,dentro,0.8493400243863338,dentro de lo esperado,dentro,0.0003333750690067694,False
+H21,General de alta complejidad,0.8735866190842967,dentro de lo esperado,dentro,0.8737129186042162,dentro de lo esperado,dentro,0.00012629951991949273,False
+H22,General de alta complejidad,0.8809824631040597,dentro de lo esperado,dentro,0.8807501364883343,dentro de lo esperado,dentro,-0.0002323266157253645,False
+H23,General de alta complejidad,0.8920060963095205,dentro de lo esperado,dentro,0.8898598216692225,dentro de lo esperado,dentro,-0.0021462746402980404,False
+H24,General de mediana complejidad,0.9051031285906946,dentro de lo esperado,dentro,0.9046828016107333,dentro de lo esperado,dentro,-0.0004203269799613052,False
+H25,General de alta complejidad,0.9125350608754627,dentro de lo esperado,dentro,0.91263715425277,dentro de lo esperado,dentro,0.00010209337730737733,False
+H26,General de alta complejidad,0.9152679786934648,dentro de lo esperado,dentro,0.9136631940380612,dentro de lo esperado,dentro,-0.0016047846554035905,False
+H27,General de alta complejidad,0.9187127491688509,dentro de lo esperado,dentro,0.9154893745168974,dentro de lo esperado,dentro,-0.0032233746519535478,False
+H28,General de alta complejidad,0.9308695938701423,dentro de lo esperado,dentro,0.9315864592411904,dentro de lo esperado,dentro,0.0007168653710480921,False
+H29,General de alta complejidad,0.9403676766410223,dentro de lo esperado,dentro,0.9375316454572405,dentro de lo esperado,dentro,-0.0028360311837817287,False
+H30,General de alta complejidad,0.9477498182183574,dentro de lo esperado,dentro,0.9448507191041046,dentro de lo esperado,dentro,-0.00289909911425279,False
+H31,General de alta complejidad,0.9660515945315029,dentro de lo esperado,dentro,0.9646331886855651,dentro de lo esperado,dentro,-0.0014184058459377757,False
+H32,General de alta complejidad,0.9784176730487593,dentro de lo esperado,dentro,0.9831749032574206,dentro de lo esperado,dentro,0.004757230208661367,False
+H33,General de alta complejidad,0.9916682925081193,dentro de lo esperado,dentro,0.9921822246225143,dentro de lo esperado,dentro,0.0005139321143949882,False
+H34,General de mediana complejidad,1.0124763880439447,dentro de lo esperado,dentro,1.0113554946699743,dentro de lo esperado,dentro,-0.0011208933739703664,False
+H35,General de alta complejidad,1.0232222373645012,dentro de lo esperado,dentro,1.022213409156622,dentro de lo esperado,dentro,-0.0010088282078792865,False
+H36,General de alta complejidad,1.034131773525451,dentro de lo esperado,dentro,1.03320131538781,dentro de lo esperado,dentro,-0.0009304581376410326,False
+H37,General de alta complejidad,1.0385824210664218,dentro de lo esperado,dentro,1.0401603887287616,dentro de lo esperado,dentro,0.001577967662339752,False
+H38,General de alta complejidad,1.0469494635483951,dentro de lo esperado,dentro,1.0485542389667855,dentro de lo esperado,dentro,0.0016047754183903251,False
+H39,General de alta complejidad,1.0480749968213046,dentro de lo esperado,dentro,1.0483993639557931,dentro de lo esperado,dentro,0.000324367134488579,False
+H40,General de alta complejidad,1.0509919683545978,dentro de lo esperado,dentro,1.0506259720140307,dentro de lo esperado,dentro,-0.0003659963405671096,False
+H41,General de alta complejidad,1.065099759609979,dentro de lo esperado,dentro,1.0637613341637355,dentro de lo esperado,dentro,-0.0013384254462434075,False
+H42,General de alta complejidad,1.092412216212323,dentro de lo esperado,dentro,1.0920736247447893,dentro de lo esperado,dentro,-0.00033859146753378866,False
+H43,General de alta complejidad,1.0943828266783664,dentro de lo esperado,dentro,1.0925792595302364,dentro de lo esperado,dentro,-0.0018035671481300142,False
+H44,General de alta complejidad,1.1053723317087898,dentro de lo esperado,dentro,1.109725222504947,dentro de lo esperado,dentro,0.004352890796157194,False
+H45,General de alta complejidad,1.1086974329199168,dentro de lo esperado,dentro,1.106898065137165,dentro de lo esperado,dentro,-0.001799367782751915,False
+H46,General de alta complejidad,1.1204044382772396,dentro de lo esperado,dentro,1.1182570791131405,dentro de lo esperado,dentro,-0.0021473591640990275,False
+H47,General de alta complejidad,1.1323991222150847,dentro de lo esperado,dentro,1.132873042057468,dentro de lo esperado,dentro,0.0004739198423833191,False
+H48,General de alta complejidad,1.1601467493171433,dentro de lo esperado,dentro,1.1643390574794186,dentro de lo esperado,dentro,0.004192308162275227,False
+H49,General de alta complejidad,1.167662367219545,dentro de lo esperado,dentro,1.1687778903339219,dentro de lo esperado,dentro,0.001115523114376904,False
+H50,General de alta complejidad,1.1713819646618866,dentro de lo esperado,dentro,1.1701620121823502,dentro de lo esperado,dentro,-0.0012199524795364347,False
+H51,General de alta complejidad,1.1741431161382396,dentro de lo esperado,dentro,1.1772753850156228,dentro de lo esperado,dentro,0.0031322688773831597,False
+H52,General de alta complejidad,1.208521023501238,dentro de lo esperado,dentro,1.209645004881353,dentro de lo esperado,dentro,0.0011239813801149356,False
+H53,General de alta complejidad,1.208954401389608,dentro de lo esperado,dentro,1.2199905223227332,dentro de lo esperado,dentro,0.011036120933125115,False
+H54,General de alta complejidad,1.2114449721226617,dentro de lo esperado,dentro,1.2120019681663328,dentro de lo esperado,dentro,0.0005569960436710986,False
+H55,General de alta complejidad,1.2275772749245861,dentro de lo esperado,dentro,1.2283423743704225,dentro de lo esperado,dentro,0.0007650994458363591,False
+H56,General de alta complejidad,1.2283568138483996,dentro de lo esperado,dentro,1.228629108191143,dentro de lo esperado,dentro,0.00027229434274333997,False
+H57,General de alta complejidad,1.2302450644396152,dentro de lo esperado,dentro,1.2312122249063935,dentro de lo esperado,dentro,0.0009671604667782496,False
+H58,General de alta complejidad,1.2402064641970216,dentro de lo esperado,dentro,1.2363243765253955,dentro de lo esperado,dentro,-0.003882087671626122,False
+H59,General de alta complejidad,1.284632140566733,dentro de lo esperado,dentro,1.2808327959678387,dentro de lo esperado,dentro,-0.0037993445988941943,False
+H60,General de alta complejidad,1.2932145928221603,dentro de lo esperado,dentro,1.2950551018043779,dentro de lo esperado,dentro,0.001840508982217548,False
+H61,General de alta complejidad,1.293530897041274,dentro de lo esperado,dentro,1.2955607877171817,dentro de lo esperado,dentro,0.002029890675907753,False
+H62,General de alta complejidad,1.5633649291488256,señal alta,sobre,1.5645669953253158,señal alta,sobre,0.001202066176490213,False

@@ -1,139 +1,213 @@
-"""Gráficos del informe de la Fase 4, a partir de las tablas de salidas/tablas."""
+"""Figuras de la Fase 4 v1.1, solo a partir de las tablas agregadas de salidas/tablas (nunca de la carpeta de trabajo).
+
+python generar_figuras.py            # escribe 6 figuras en salidas/figuras/*.png
+"""
+from __future__ import annotations
+
 import argparse
-import json
 from pathlib import Path
 
 import matplotlib
+
 matplotlib.use("Agg")
-import matplotlib.pyplot as plt
-import numpy as np
-import pandas as pd
-from matplotlib.patches import FancyArrowPatch, FancyBboxPatch, Patch
+import matplotlib.pyplot as plt  # noqa: E402
+import numpy as np  # noqa: E402
+import pandas as pd  # noqa: E402
 
-plt.rcParams["font.family"] = ["Liberation Sans", "DejaVu Sans"]
-NAVY, BLUE, LB, GR, OR, GN, RD = "#1F3864", "#2E5597", "#EAF1FB", "#7F7F7F", "#DD690A", "#2E7D32", "#9F3B38"
+plt.rcParams.update({"font.family": ["Liberation Sans", "DejaVu Sans"], "font.size": 9, "axes.titlesize": 10, "axes.titleweight": "bold"})
+AZUL, NARANJO, AQUA = "#257de0", "#f47230", "#00b894"
+TINTA, GRIS, GRILLA = "#1f1f1f", "#8a8a8a", "#ececec"
 RAIZ = Path(__file__).resolve().parent
-T = RAIZ / "salidas" / "tablas"
-NOMBRES = {"constante": "Solo la media", "linea_base": "Línea base", "lineal": "Regresión lineal", "lightgbm": "LightGBM", "xgboost": "XGBoost", "van_walraven_referencia": "van Walraven + edad"}
-COLORES = {"constante": "#BFBFBF", "linea_base": GR, "lineal": "#A6A6A6", "lightgbm": BLUE, "xgboost": OR, "van_walraven_referencia": "#D9D9D9"}
+TAREAS = {"mortalidad": "Mortalidad", "estadia": "Estadía"}
+NOMBRE = {
+    "constante": "Solo el promedio",
+    "logistica_simple": "Logística simple",
+    "logistica_ampliada": "Logística ampliada",
+    "poisson_simple": "Poisson simple",
+    "poisson_ampliada": "Poisson ampliada",
+    "lightgbm": "LightGBM",
+}
+COLOR = {
+    "constante": GRIS,
+    "logistica_simple": AQUA,
+    "logistica_ampliada": AZUL,
+    "poisson_simple": AQUA,
+    "poisson_ampliada": AZUL,
+    "lightgbm": NARANJO,
+}
+PERDIDA = {"mortalidad": ("log_loss", "log loss"), "estadia": ("devianza_poisson", "devianza de Poisson")}
+ORDEN_EDAD = ["18-29", "30-39", "40-49", "50-59", "60-69", "70-79", "80-89", "90+"]
 
 
-def limpiar(ax):
+def limpiar(ax, eje="y"):
     for s in ("top", "right"):
         ax.spines[s].set_visible(False)
-    ax.grid(axis="y", color="#EEEEEE")
+    for s in ("left", "bottom"):
+        ax.spines[s].set_color(GRIS)
+    ax.tick_params(colors=TINTA, length=0)
+    ax.grid(axis=eje, color=GRILLA, linewidth=0.8)
     ax.set_axisbelow(True)
 
 
-def nombre_linea_base(tarea):
-    return "Regresión logística" if tarea == "mortalidad" else "Regresión Poisson"
+def ganador(T: Path, tarea: str) -> str:
+    e = pd.read_csv(T / f"eleccion_{tarea}.csv")
+    return str(e.loc[e["paso"].astype(str) == "resultado", "valor"].iloc[0])
 
 
-def comparacion(F):
-    fig, axs = plt.subplots(1, 2, figsize=(10.4, 3.9))
-    for ax, tarea, col, titulo, mejor in ((axs[0], "mortalidad", "media_pliegues", "Mortalidad: PR AUC en los pliegues (mayor es mejor)", "max"),
-                                          (axs[1], "estadia", "media_pliegues", "Estadía: devianza de Poisson en los pliegues (menor es mejor)", "min")):
-        t = pd.read_csv(T / f"comparacion_{tarea}.csv")
-        t = t[t["candidato"].isin(["constante", "linea_base", "lightgbm", "xgboost"])]
-        etiquetas = [nombre_linea_base(tarea) if c == "linea_base" else NOMBRES[c] for c in t["candidato"]]
-        ax.bar(etiquetas, t[col], color=[COLORES[c] for c in t["candidato"]], width=0.6)
-        for i, v in enumerate(t[col]):
-            ax.text(i, v, f"{v:.3f}", ha="center", va="bottom", fontsize=8.5, color=NAVY)
-        ax.set_title(titulo, fontsize=9.5, color=NAVY, loc="left"); ax.tick_params(axis="x", labelsize=8); limpiar(ax)
-        if mejor == "max":
-            ax.set_ylim(0, t[col].max() * 1.15)
-        else:
-            ax.set_ylim(0, t[col].max() * 1.12)
-    fig.tight_layout(); fig.savefig(F / "f4_comparacion.png", dpi=170); plt.close(fig)
+def guardar(fig, F: Path, nombre: str) -> None:
+    fig.tight_layout()
+    fig.savefig(F / nombre, dpi=200)
+    plt.close(fig)
 
 
-def ajuste(F):
-    fig, axs = plt.subplots(1, 2, figsize=(10.4, 3.5))
-    for ax, tarea, ylab, mejor in ((axs[0], "mortalidad", "mejor PR AUC acumulado", "max"), (axs[1], "estadia", "mejor devianza acumulada", "min")):
-        for tipo in ("lightgbm", "xgboost"):
-            ruta = T / f"ajuste_pruebas_{tarea}_{tipo}.csv"
-            if not ruta.exists():
-                continue
-            d = pd.read_csv(ruta).sort_values("number")
-            v = d["value"].fillna(np.nan)
-            acum = v.cummax() if mejor == "max" else v.cummin()
-            ax.plot(d["number"] + 1, acum, color=COLORES[tipo], lw=2, label=NOMBRES[tipo])
-            ax.scatter(d["number"] + 1, v, color=COLORES[tipo], s=12, alpha=0.35)
-        ax.set_xlabel("prueba de hiperparámetros", fontsize=9); ax.set_ylabel(ylab, fontsize=9); limpiar(ax); ax.legend(frameon=False, fontsize=8.5)
-        ax.set_title("Mortalidad" if tarea == "mortalidad" else "Estadía", fontsize=10, color=NAVY, loc="left")
-    fig.tight_layout(); fig.savefig(F / "f4_ajuste.png", dpi=170); plt.close(fig)
+def comparacion(T: Path, F: Path) -> None:
+    """Pérdida en 2023 (recalibrada fuera de muestra) con su intervalo por remuestreo de hospitales."""
+    fig, axs = plt.subplots(1, 2, figsize=(10, 3.6))
+    for ax, tarea in zip(axs, TAREAS):
+        clave, rotulo = PERDIDA[tarea]
+        c = pd.read_csv(T / f"comparacion_2023_{tarea}.csv")
+        ic = pd.read_csv(T / f"comparacion_2023_ic_hospitales_{tarea}.csv")
+        ic = ic[ic["metrica"] == clave].set_index("candidato")
+        filas = [("constante", float(c.loc[c["candidato"] == "constante", clave].iloc[0]), None)]
+        for cand in [x for x in c["candidato"].unique() if x != "constante"]:
+            r = c[(c["candidato"] == cand) & (c["metodo_elegido"] == True)]  # noqa: E712
+            filas.append((cand, float(r[clave].iloc[0]), ic.loc[cand, ["ic95_inf", "ic95_sup"]].to_numpy(float)))
+        g = ganador(T, tarea)
+        for i, (cand, v, b) in enumerate(filas):
+            ax.bar(i, v, width=0.55, color=COLOR.get(cand, AZUL), edgecolor="white", linewidth=2)
+            if b is not None:
+                ax.errorbar(i, v, yerr=[[max(0.0, v - b[0])], [max(0.0, b[1] - v)]], color=TINTA, capsize=4, linewidth=1)
+            tope = v if b is None else max(v, b[1])
+            ax.text(i, tope, f"{v:.4f}" + (" (elegido)" if cand == g else ""), ha="center", va="bottom", color=TINTA, fontsize=8)
+        ax.set_xticks(range(len(filas)), [NOMBRE.get(f[0], f[0]) for f in filas])
+        base = min(v for _, v, _ in filas)
+        alto = max(max(v, b[1] if b is not None else v) for _, v, b in filas)
+        ax.set_ylim(base * 0.9, alto * 1.05)
+        ax.set_ylabel(f"{rotulo} en 2023 (menor es mejor)")
+        ax.set_title(f"{TAREAS[tarea]}: pérdida fuera de muestra")
+        limpiar(ax)
+    fig.text(0.01, 0.01, "Barras: 2023 recalibrado por bloques de tiempo. Líneas: IC 95 % remuestreando hospitales completos. El eje no parte en 0.",
+             fontsize=7, color=GRIS)
+    guardar(fig, F, "comparacion_candidatos_2023.png")
 
 
-def calibracion(F):
-    fig, axs = plt.subplots(1, 2, figsize=(10.4, 4.1))
-    for ax, tarea in zip(axs, ("mortalidad", "estadia")):
-        t = pd.read_csv(T / f"calibracion_deciles_{tarea}.csv")
-        mx = max(t["predicho"].max(), t["observado"].max()) * 1.05
-        ax.plot([0, mx], [0, mx], color="#BFBFBF", lw=1.2, ls="--", label="calibración perfecta")
-        for version, color, et in (("sin_calibrar", OR, "antes de recalibrar"), ("recalibrada_fuera_de_muestra", GN, "recalibrada")):
-            d = t[t["version"] == version]
-            ax.plot(d["predicho"], d["observado"], marker="o", color=color, lw=1.8, label=et)
-        ax.set_xlabel("predicho (probabilidad)" if tarea == "mortalidad" else "predicho (días)", fontsize=9)
-        ax.set_ylabel("observado", fontsize=9); limpiar(ax); ax.legend(frameon=False, fontsize=8.5)
-        ax.set_title(("Mortalidad" if tarea == "mortalidad" else "Estadía") + " en 2023, por decil de predicción", fontsize=9.5, color=NAVY, loc="left")
-        if tarea == "mortalidad":
-            ax.set_xscale("symlog", linthresh=0.01); ax.set_yscale("symlog", linthresh=0.01)
-    fig.tight_layout(); fig.savefig(F / "f4_calibracion.png", dpi=170); plt.close(fig)
+def deciles(T: Path, F: Path) -> None:
+    fig, axs = plt.subplots(1, 2, figsize=(9, 4))
+    for ax, tarea in zip(axs, TAREAS):
+        d = pd.read_csv(T / f"calibracion_deciles_2023_{tarea}.csv")
+        d = d[d["observado"].notna()].reset_index(drop=True)
+        o, e = d["observado"] / d["n"], d["esperado"] / d["n"]
+        lim = [0, max(o.max(), e.max()) * 1.08]
+        ax.plot(lim, lim, color=GRIS, linewidth=1, linestyle="--")
+        ax.plot(e, o, marker="o", markersize=6, color=AZUL, linewidth=2, markeredgecolor="white", markeredgewidth=1.5)
+        for k in (0, len(d) - 1):
+            ax.annotate(f"decil {int(d['decil'].iloc[k])}", (e.iloc[k], o.iloc[k]), textcoords="offset points", xytext=(6, -10), fontsize=7, color=TINTA)
+        u = "probabilidad" if tarea == "mortalidad" else "días"
+        g = ganador(T, tarea)
+        ax.set_xlabel(f"esperado promedio ({u})")
+        ax.set_ylabel(f"observado promedio ({u})")
+        ax.set_title(f"{TAREAS[tarea]} ({NOMBRE.get(g, g)}): calibración por decil, 2023")
+        ax.set_xlim(lim)
+        ax.set_ylim(lim)
+        limpiar(ax, "both")
+    guardar(fig, F, "calibracion_deciles_2023.png")
 
 
-def contribuciones(F):
-    fig, axs = plt.subplots(1, 2, figsize=(10.4, 4.2))
-    for ax, tarea in zip(axs, ("mortalidad", "estadia")):
-        t = pd.read_csv(T / f"contribuciones_{tarea}.csv").head(10)[::-1]
-        ax.barh(t["variable"], t["proporcion"] * 100, color=BLUE if tarea == "mortalidad" else OR, height=0.6)
-        for i, v in enumerate(t["proporcion"] * 100):
-            ax.text(v + 0.3, i, f"{v:.1f} %", va="center", fontsize=8, color=NAVY)
-        ax.set_title(("Mortalidad" if tarea == "mortalidad" else "Estadía") + ": peso de cada variable", fontsize=9.5, color=NAVY, loc="left")
-        ax.tick_params(axis="y", labelsize=8); limpiar(ax); ax.grid(axis="x", color="#EEEEEE"); ax.grid(axis="y", visible=False)
-        ax.set_xlabel("% de la contribución total", fontsize=8.5)
-    fig.tight_layout(); fig.savefig(F / "f4_contribuciones.png", dpi=170); plt.close(fig)
+def calibracion_edad(T: Path, F: Path) -> None:
+    """O/E por tramo de edad e IC 95 % antes (cruda) y después de recalibrar fuera de muestra (con edad en mortalidad)."""
+    fig, axs = plt.subplots(1, 2, figsize=(10.5, 4.0))
+    for ax, tarea in zip(axs, TAREAS):
+        df = pd.read_csv(T / f"subgrupos_2023_{tarea}.csv")
+        sub = df[(df["rol"] == "principal") & (df["dimension"] == "edad") & df["oe"].notna()].copy()
+        tramos = [t for t in ORDEN_EDAD if t in set(sub["grupo"].astype(str))]
+        x = np.arange(len(tramos))
+        ax.axhline(1.0, color=GRIS, linestyle="--", linewidth=1)
+        series = [
+            ("cruda", "Antes de recalibrar (cruda)", NARANJO, -0.14),
+            ("antes_ajuste_nacional", "Recalibrada (con edad)" if tarea == "mortalidad" else "Recalibrada (curva media)", AZUL, 0.14),
+        ]
+        for mom, etq, col, dx in series:
+            s = sub[sub["momento"] == mom].set_index("grupo").reindex(tramos)
+            oe = s["oe"].to_numpy(float)
+            lo = np.clip(oe - s["ic95_inf"].to_numpy(float), 0.0, None)
+            hi = np.clip(s["ic95_sup"].to_numpy(float) - oe, 0.0, None)
+            ax.errorbar(x + dx, oe, yerr=[lo, hi], fmt="o", color=col, markersize=6, markeredgecolor="white",
+                        markeredgewidth=1.2, capsize=3, linewidth=1.2, label=etq)
+        ax.set_xticks(x, tramos)
+        ax.set_xlabel("tramo de edad (años)")
+        ax.set_ylabel("O/E (IC 95 %)")
+        g = ganador(T, tarea)
+        ax.set_title(f"{TAREAS[tarea]} ({NOMBRE.get(g, g)}): O/E por edad, 2023")
+        ax.legend(frameon=False, fontsize=7.5, loc="best")
+        limpiar(ax)
+    guardar(fig, F, "calibracion_edad_2023.png")
 
 
-def coherencia(F):
-    fig, axs = plt.subplots(1, 2, figsize=(10.4, 3.6))
-    for ax, nombre, titulo in ((axs[0], "edad", "por tramo de edad"), (axs[1], "comorbilidad", "por número de condiciones de Elixhauser")):
-        t = pd.read_csv(T / f"coherencia_mortalidad_{nombre}.csv")
-        x = np.arange(len(t))
-        ax.bar(x - 0.19, t["observado"] * 100, 0.38, color=GR, label="observado"); ax.bar(x + 0.19, t["predicho"] * 100, 0.38, color=BLUE, label="predicho")
-        ax.set_xticks(x); ax.set_xticklabels(t["grupo"].astype(str), fontsize=8.5); ax.set_ylabel("mortalidad (%)", fontsize=9)
-        ax.set_title("Mortalidad en 2023 " + titulo, fontsize=9.5, color=NAVY, loc="left"); limpiar(ax); ax.legend(frameon=False, fontsize=8.5)
-    fig.tight_layout(); fig.savefig(F / "f4_coherencia.png", dpi=170); plt.close(fig)
+def sensibilidades(T: Path, F: Path, v2: float = 0.60) -> None:
+    fig, axs = plt.subplots(1, 2, figsize=(10, 4.8), sharex=True)
+    for ax, tarea in zip(axs, TAREAS):
+        s = pd.read_csv(T / f"sensibilidades_{tarea}.csv").iloc[::-1]
+        y = np.arange(len(s))
+        ax.axvline(v2, color=GRIS, linestyle="--", linewidth=1)
+        ax.text(v2, -0.9, " V2: kappa 0,60", fontsize=7, color=GRIS)
+        ax.plot(s["kappa"], y + 0.15, "o", color=AZUL, markersize=7, markeredgecolor="white", markeredgewidth=1.5, label="kappa de las zonas")
+        ax.plot(s["rho"], y - 0.15, "D", color=NARANJO, markersize=6, markeredgecolor="white", markeredgewidth=1.5, label="Spearman del O/E")
+        for yy, k in zip(y, s["kappa"]):
+            if pd.isna(k):
+                ax.text(0.01, yy + 0.15, "kappa no definido (una sola zona)", fontsize=6.5, color=GRIS, va="center")
+        ax.set_yticks(y, s["variante"])
+        ax.set_xlim(min(0.0, float(s["kappa"].min(skipna=True)) - 0.05 if s["kappa"].notna().any() else 0.0), 1.05)
+        ax.set_ylim(-1.2, len(s) - 0.5)
+        ax.set_title(f"{TAREAS[tarea]}: el indicador frente a cada sensibilidad")
+        limpiar(ax, "x")
+    axs[0].legend(loc="lower left", frameon=False, fontsize=8)
+    guardar(fig, F, "sensibilidades_concordancia.png")
 
 
-def hospital(F):
-    t = pd.read_csv(T / "integridad_identificacion_hospital.csv")
-    fig, ax = plt.subplots(figsize=(7.6, 3.3))
-    etiquetas = ["Con las 40 variables", "Sin las 4 condicionales"]
-    vals = [t.loc[t["con_condicionales"], "exactitud_top1"].iloc[0] * 100, t.loc[~t["con_condicionales"], "exactitud_top1"].iloc[0] * 100]
-    ax.bar(etiquetas, vals, color=[BLUE, GN], width=0.5)
-    may = t["clase_mayoritaria"].iloc[0] * 100
-    ax.axhline(may, color=RD, ls="--", lw=1.3); ax.text(1.28, may + 0.4, f"adivinar siempre el hospital más grande: {may:.1f} %", ha="right", fontsize=8.5, color=RD)
-    for i, v in enumerate(vals):
-        ax.text(i, v + 0.4, f"{v:.1f} %", ha="center", fontsize=9, color=NAVY)
-    ax.set_ylabel("exactitud al adivinar el hospital (%)", fontsize=9); ax.set_ylim(0, max(vals + [may]) * 1.25); limpiar(ax)
-    fig.tight_layout(); fig.savefig(F / "f4_hospital.png", dpi=170); plt.close(fig)
+def oe_anio(T: Path, F: Path) -> None:
+    fig, axs = plt.subplots(1, 2, figsize=(9, 3.2), sharey=True)
+    for ax, tarea in zip(axs, TAREAS):
+        o = pd.read_csv(T / f"oe_nacional_anio_{tarea}.csv")
+        crudo = o[~o["uso"].str.contains("recalibrada")]
+        ax.axhline(1, color=GRIS, linewidth=1)
+        ax.plot(crudo["anio"], crudo["oe_sin_recalibrar"], marker="o", color=AZUL, linewidth=2, markersize=7, markeredgecolor="white", label="modelo sin recalibrar")
+        r = o[o["uso"].str.contains("recalibrada")]
+        ax.plot(r["anio"], r["oe_sin_recalibrar"], "D", color=NARANJO, markersize=7, markeredgecolor="white", label="2023 recalibrado fuera de muestra")
+        for _, f in crudo.iterrows():
+            ax.text(f["anio"], f["oe_sin_recalibrar"], f" {f['oe_sin_recalibrar']:.3f}", fontsize=7, color=TINTA, va="bottom")
+        ax.set_xticks(crudo["anio"])
+        ax.set_title(f"{TAREAS[tarea]}: O/E nacional por año")
+        limpiar(ax)
+    axs[0].set_ylabel("observado / esperado")
+    axs[1].legend(frameon=False, fontsize=7, loc="upper right")
+    guardar(fig, F, "oe_nacional_anio.png")
 
 
-def tiempos(F):
-    t = pd.read_csv(T / "tiempos_etapas_fase4.csv")
-    fig, ax = plt.subplots(figsize=(8.6, 3.5))
-    ax.bar(t["etapa"], t["segundos"] / 60, color=BLUE, width=0.55)
-    for i, v in enumerate(t["segundos"] / 60):
-        ax.text(i, v, f"{v:.0f} min" if v >= 1 else f"{v*60:.0f} s", ha="center", va="bottom", fontsize=8.5, color=NAVY)
-    ax.set_ylabel("minutos", fontsize=9); ax.tick_params(axis="x", labelsize=8); limpiar(ax)
-    ax2 = ax.twinx(); ax2.plot(t["etapa"], t["pico_ram_gb"], color=OR, marker="o", lw=2); ax2.set_ylim(0, 8); ax2.set_ylabel("pico de memoria (GB)", fontsize=9, color=OR); ax2.spines["top"].set_visible(False)
-    ax2.axhline(7, color=RD, ls="--", lw=1)
-    fig.tight_layout(); fig.savefig(F / "f4_tiempos.png", dpi=170); plt.close(fig)
+def contribuciones(T: Path, F: Path, k: int = 12) -> None:
+    fig, axs = plt.subplots(1, 2, figsize=(10, 4))
+    for ax, tarea in zip(axs, TAREAS):
+        g = ganador(T, tarea)
+        c = pd.read_csv(T / f"contribuciones_{tarea}_{g}.csv").head(k).iloc[::-1]
+        ax.barh(c["variable"], c["proporcion"] * 100, color=AZUL, height=0.6, edgecolor="white", linewidth=2)
+        for i, v in enumerate(c["proporcion"] * 100):
+            ax.text(v, i, f" {v:.1f} %", va="center", fontsize=7, color=TINTA)
+        ax.set_xlabel("parte de la contribución total (%)")
+        ax.set_title(f"{TAREAS[tarea]} ({NOMBRE.get(g, g)}): {k} variables que más pesan")
+        limpiar(ax, "x")
+    guardar(fig, F, "contribuciones.png")
+
+
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser(description="Genera las 6 figuras agregadas de la Fase 4 v1.1.")
+    ap.add_argument("--salidas", default=str(RAIZ / "salidas"))
+    a = ap.parse_args(argv)
+    T, F = Path(a.salidas) / "tablas", Path(a.salidas) / "figuras"
+    F.mkdir(parents=True, exist_ok=True)
+    for fn in (comparacion, deciles, calibracion_edad, sensibilidades, oe_anio, contribuciones):
+        fn(T, F)
+        print("figura:", fn.__name__, flush=True)
+    return 0
 
 
 if __name__ == "__main__":
-    ap = argparse.ArgumentParser(); ap.add_argument("--salida", default=str(RAIZ / "salidas" / "figuras")); a = ap.parse_args()
-    F = Path(a.salida); F.mkdir(parents=True, exist_ok=True)
-    for fn in (comparacion, ajuste, calibracion, contribuciones, coherencia, hospital, tiempos):
-        fn(F)
-    print("figuras listas en", F)
+    raise SystemExit(main())

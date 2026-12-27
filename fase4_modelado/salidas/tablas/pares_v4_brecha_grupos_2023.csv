@@ -1,0 +1,5 @@
+tarea,grupo_pares,establecimientos,egresos,observado,esperado_original,esperado_pares,oe_original_brecha,factor_grupo,oe_pares,cumple_v4_original
+mortalidad,General de alta complejidad,52,487411,22362.0,21893.90701368123,22362.0,1.0213800572929383,1.0213800572929383,1.0,True
+mortalidad,General de mediana complejidad,10,30160,1209.0,1653.7522820216602,1209.0,0.7310647508356182,0.7310647508356182,1.0,False
+estadia,General de alta complejidad,52,442337,3154892.0,3114441.195376828,3154892.0,1.0129881420407676,1.0129881420407676,1.0,True
+estadia,General de mediana complejidad,10,27913,163103.0,196116.84719284592,163103.0,0.8316623601419479,0.8316623601419479,1.0,False

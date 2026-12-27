@@ -1,0 +1,3 @@
+tarea,anio,grupo_pares,establecimientos_grupo,factor_fijo_2023,oe_grupo_antes_factor,oe_grupo_despues_factor,dispersion,tau2_nacional,tau2_pares_fijos,establecimientos_elegibles,establecimientos_fuera_95_nacional,establecimientos_fuera_95_pares_fijos
+mortalidad,2023,General de alta complejidad,52,1.0213800572929381,1.0213800572929383,1.0000000000000002,1.0,0.028409123655395038,0.022948186180139378,62,5,8
+mortalidad,2023,General de mediana complejidad,10,0.7310647508356181,0.7310647508356182,1.0000000000000002,1.0,0.028409123655395038,0.022948186180139378,62,5,8

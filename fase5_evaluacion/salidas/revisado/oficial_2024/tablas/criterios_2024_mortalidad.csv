@@ -1,0 +1,14 @@
+tarea,criterio,detalle,valor,limite,cumple,declaracion
+mortalidad,O/E nacional antes del ajuste anual,nacional,0.9804,0.90 a 1.10,si,Cumple el límite
+mortalidad,Pendiente de calibración (mortalidad),principal,1.0187,0.80 a 1.20,si,Cumple el límite
+mortalidad,Concordancia con otro algoritmo (V1),lightgbm,kappa=1.0000,Kappa >= 0.60,si,Cumple el límite
+mortalidad,Sensibilidades (V2),simple,kappa=0.9349; marcados=8/8 (1.0000),Kappa >= 0.60 y >= 2/3 de los marcados siguen marcados,si,Cumple el límite
+mortalidad,Sensibilidades (V2),S2_con_nivel_cuidado,kappa=0.7250; marcados=6/8 (0.7500),Kappa >= 0.60 y >= 2/3 de los marcados siguen marcados,si,Cumple el límite
+mortalidad,Sensibilidades (V2),S3_sin_condicionales,kappa=0.8047; marcados=7/8 (0.8750),Kappa >= 0.60 y >= 2/3 de los marcados siguen marcados,si,Cumple el límite
+mortalidad,Estabilidad entre años (V3),2023 frente a 2024,Spearman=0.8529,Spearman >= 0.70,si,Cumple el límite
+mortalidad,O/E por grupo de hospitales (V4),General de alta complejidad,1.0207,0.90 a 1.10,si,Cumple el límite
+mortalidad,O/E por grupo de hospitales (V4),General de mediana complejidad,0.8092,0.90 a 1.10,no,Se declara y se informa la lectura por grupo
+mortalidad,O/E por grupo de hospitales (V4) — global,todos los grupos del embudo,General de alta complejidad=1.0207; General de mediana complejidad=0.8092,0.90 a 1.10,no,Se declara y se informa la lectura por grupo
+mortalidad,Corrección de menores de 40 años,18-29,"0.8211 [0.7454, 0.9024]",IC 95 % del O/E incluye el 1,no,Se declara que no se confirmó en 2024
+mortalidad,Corrección de menores de 40 años,30-39,"0.9797 [0.9101, 1.0533]",IC 95 % del O/E incluye el 1,si,Cumple el límite
+mortalidad,Corrección de menores de 40 años — global,18-29 y 30-39,"18-29=0.821 [0.745, 0.902]; 30-39=0.980 [0.910, 1.053]",El IC 95 % del O/E de cada tramo incluye el 1,no,Se declara que no se confirmó en 2024

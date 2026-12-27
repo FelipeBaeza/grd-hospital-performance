@@ -1,0 +1,12 @@
+tarea,zona_original,zona_pares,establecimientos,proporcion
+mortalidad,bajo,bajo,3,0.04838709677419355
+mortalidad,bajo,dentro,1,0.016129032258064516
+mortalidad,dentro,bajo,3,0.04838709677419355
+mortalidad,dentro,dentro,53,0.8548387096774194
+mortalidad,dentro,sobre,1,0.016129032258064516
+mortalidad,sobre,sobre,1,0.016129032258064516
+estadia,bajo,bajo,7,0.11290322580645161
+estadia,dentro,bajo,1,0.016129032258064516
+estadia,dentro,dentro,50,0.8064516129032258
+estadia,dentro,sobre,1,0.016129032258064516
+estadia,sobre,sobre,3,0.04838709677419355

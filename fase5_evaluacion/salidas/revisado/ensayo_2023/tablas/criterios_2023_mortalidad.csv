@@ -1,0 +1,13 @@
+tarea,criterio,detalle,valor,limite,cumple,declaracion
+mortalidad,O/E nacional antes del ajuste anual,nacional,1.0002,0.90 a 1.10,si,Cumple el límite
+mortalidad,Pendiente de calibración (mortalidad),principal,0.9998,0.80 a 1.20,si,Cumple el límite
+mortalidad,Concordancia con otro algoritmo (V1),lightgbm,kappa=0.9017,Kappa >= 0.60,si,Cumple el límite
+mortalidad,Sensibilidades (V2),simple,kappa=0.8819; marcados=4/5 (0.8000),Kappa >= 0.60 y >= 2/3 de los marcados siguen marcados,si,Cumple el límite
+mortalidad,Sensibilidades (V2),S2_con_nivel_cuidado,kappa=0.4159; marcados=3/5 (0.6000),Kappa >= 0.60 y >= 2/3 de los marcados siguen marcados,no,Se declara y se marcan los hospitales
+mortalidad,Sensibilidades (V2),S3_sin_condicionales,kappa=0.4746; marcados=2/5 (0.4000),Kappa >= 0.60 y >= 2/3 de los marcados siguen marcados,no,Se declara y se marcan los hospitales
+mortalidad,O/E por grupo de hospitales (V4),General de alta complejidad,1.0214,0.90 a 1.10,si,Cumple el límite
+mortalidad,O/E por grupo de hospitales (V4),General de mediana complejidad,0.7311,0.90 a 1.10,no,Se declara y se informa la lectura por grupo
+mortalidad,O/E por grupo de hospitales (V4) — global,todos los grupos del embudo,General de alta complejidad=1.0214; General de mediana complejidad=0.7311,0.90 a 1.10,no,Se declara y se informa la lectura por grupo
+mortalidad,Corrección de menores de 40 años,18-29,"0.9448 [0.8599, 1.0359]",IC 95 % del O/E incluye el 1,si,Cumple el límite
+mortalidad,Corrección de menores de 40 años,30-39,"1.0243 [0.9516, 1.1010]",IC 95 % del O/E incluye el 1,si,Cumple el límite
+mortalidad,Corrección de menores de 40 años — global,18-29 y 30-39,"18-29=0.945 [0.860, 1.036]; 30-39=1.024 [0.952, 1.101]",El IC 95 % del O/E de cada tramo incluye el 1,si,Cumple el límite

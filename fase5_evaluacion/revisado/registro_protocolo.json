@@ -1,0 +1,16 @@
+{
+ "fecha": "2026-12-23",
+ "aprobado_por": "autor",
+ "profesor_guia": "constancia escrita pendiente; exigida antes de leer 2024",
+ "lee_2024": false,
+ "sha256": {
+  "docs/fase5_evaluacion/PROTOCOLO_Fase5_v1.0_enfoque_revisado.md": "c71e6bb40abf81b1ff644bff093497f787252650d118fd45debcf9821c4769ba",
+  "fase4_modelado/config/reglas_fase4.toml": "d41c757fb779ad70d37bcaa80de198ffb9c25047fd355224d4b3657992578c55",
+  "fase4_modelado/modelos/factores_pares.json": "5f32b86a1bc6728a1fb680afbc66ec44b4a4794ad6b5cf2499ba52438b2b466b",
+  "fase4_modelado/modelos/mortalidad/modelo_completo.joblib": "3f92d79e39eee4d0f4de1199ebcf86c570e5d61c269464fc0a2a532ae09ecbbd",
+  "fase4_modelado/modelos/mortalidad/recalibrador.joblib": "9c92c897dbe7ebc3a877de329baf352b63c10fce38d3b8bada9a96e251c96cfe",
+  "fase4_modelado/modelos/estadia/modelo_completo.joblib": "d190e718a65f11195dd19090269ab777196ecebbbb339cc9d5f99b6e6d292bf5",
+  "fase4_modelado/modelos/estadia/recalibrador.joblib": "2f5b1388d7a43dcf095072389a15f3a39b84a89e00bbaaf49dd6d8ce4aa32d31",
+  "recalibrador_mortalidad_sin_edad.joblib": "c276f4307d57fd82c30c0248195ba1e1d5ffb9a9e3255a9c8081b07b2be905d8"
+ }
+}

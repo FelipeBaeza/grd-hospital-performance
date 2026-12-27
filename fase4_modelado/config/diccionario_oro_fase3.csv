@@ -1,7 +1,7 @@
 columna,descripcion,tipo,estado,origen
 ID_EPISODIO,"Identificador del egreso: año, línea del archivo y huella del contenido",clave,no es predictor,Bronce
 ANIO_EGRESO,Año del archivo de egresos,clave,no es predictor,nombre del archivo
-SPLIT,"Conjunto: entrenamiento (2019–2022), calibración (2023) o prueba (2024); se decide solo por el año",clave,no es predictor,ANIO_EGRESO
+SPLIT,"Conjunto: entrenamiento (2019–2022), calibracion (2023) o prueba (2024); solo por el año",clave,no es predictor,ANIO_EGRESO
 COD_HOSPITAL,"Código del hospital; sirve para agrupar resultados, nunca como predictor (R2)",clave,no es predictor,COD_HOSPITAL
 EDAD_ANIOS,"Edad al ingreso, en años cumplidos (vacía si es imposible)",numérica,permitida,FECHA_NACIMIENTO y FECHA_INGRESO
 SEXO,"Sexo registrado (MUJER, HOMBRE o SIN_DATO)",categórica,permitida,SEXO
@@ -9,7 +9,6 @@ ES_FIN_SEMANA,1 si el ingreso fue sábado o domingo,binaria,permitida (señal ba
 TIPO_INGRESO,Forma de ingreso (urgencia o programado),categórica,condicional,TIPO_INGRESO
 TIPO_PROCEDENCIA,De dónde viene el paciente,categórica,condicional,TIPO_PROCEDENCIA
 PROCEDENCIA_AGR,"Procedencia agrupada: URGENCIA, PROGRAMADO o DERIVADO_OTRO_HOSPITAL (pendiente de revisión clínica)",categórica,condicional,TIPO_PROCEDENCIA
-NIVEL_CUIDADO_INGRESO,"1 si ingresó a una unidad de cuidados especiales (UCI, UTI o intermedios); vacía si falta el servicio",binaria,condicional,SERVICIOINGRESO
 CIE10_3C,Diagnóstico principal en 3 caracteres (los poco frecuentes: RARO),categórica,permitida con reserva,DIAGNOSTICO1
 GRUPO_CLINICO,Capítulo CIE-10 del diagnóstico principal,categórica,permitida con reserva,DIAGNOSTICO1 y catálogo CIE-10
 ELIX_01,Elixhauser: Insuficiencia cardíaca congestiva (solo diagnósticos secundarios),binaria,permitida con reserva,DIAGNOSTICO2 a DIAGNOSTICO35
@@ -45,9 +44,50 @@ ELIX_30,Elixhauser: Psicosis (solo diagnósticos secundarios),binaria,permitida 
 ELIX_31,Elixhauser: Depresión (solo diagnósticos secundarios),binaria,permitida con reserva,DIAGNOSTICO2 a DIAGNOSTICO35
 EN_COHORTE_D,El egreso pertenece a la cohorte de mortalidad (vacía en 2024),marca,no es predictor,cohortes
 EN_COHORTE_E,El egreso pertenece a la cohorte de estadía (vacía en 2024),marca,no es predictor,cohortes
-MORTALIDAD_BINARIA,1 si el paciente falleció; archivo de desenlace aparte,desenlace,desenlace,TIPOALTA
+EN_COHORTE_D_B,El egreso pertenece a la cohorte de mortalidad de la opción B de D14 (sensibilidad S6; vacía en 2024),marca,no es predictor,enlaces
+MORTALIDAD_BINARIA,"1 si el paciente falleció (en la opción B, en el hospital que recibe al trasladado); archivo de desenlace aparte",desenlace,desenlace,TIPOALTA
+ES_HOSP_DOMICILIARIA,1 si el alta fue a hospitalización domiciliaria (sensibilidad S7); archivo de desenlace aparte,desenlace,desenlace,TIPOALTA
 ESTANCIA_DIAS,Días de hospitalización (fecha de alta menos fecha de ingreso); archivo de desenlace aparte,desenlace,desenlace,FECHAALTA y FECHA_INGRESO
-ESTANCIA_DIAS_TOPE,Estadía recortada en el percentil 99 de 2019–2022; archivo de desenlace aparte,desenlace,desenlace,ESTANCIA_DIAS
+ESTANCIA_DIAS_TOPE,Estadía recortada en el percentil 99 de los años de entrenamiento (2019–2022); archivo de desenlace aparte,desenlace,desenlace,ESTANCIA_DIAS
 N_COMORB_ELIX,Número de categorías de Elixhauser; tabla de línea base aparte,numérica,solo línea base,ELIX_01 a ELIX_31
 PUNTAJE_VAN_WALRAVEN,Puntaje de van Walraven; tabla de línea base aparte,numérica,solo línea base,ELIX_01 a ELIX_31
-N_DX_SECUNDARIOS,Cantidad de diagnósticos secundarios (exhaustividad); tabla de línea base aparte,numérica,no es predictor,DIAGNOSTICO2 a DIAGNOSTICO35
+N_DX_SECUNDARIOS,"Cantidad de diagnósticos secundarios informados (exhaustividad, C1); tabla de línea base aparte",numérica,no es predictor,DIAGNOSTICO2 a DIAGNOSTICO35
+N_DX_SEC_10,Lo mismo con las 10 primeras posiciones (D16); tabla de línea base aparte,numérica,no es predictor,DIAGNOSTICO2 a DIAGNOSTICO11
+NIVEL_CUIDADO_INGRESO,"1 si ingresó a UCI, UTI o intermedios; vacía si falta el servicio. Fuera del modelo principal (R9/D3): solo sensibilidad S2",binaria,solo sensibilidad,SERVICIOINGRESO
+DX4,Diagnóstico principal en 4 caracteres (sensibilidad S4),categórica,solo sensibilidad,DIAGNOSTICO1
+CODIGO_DESENLACE,"I46, R57, J96, R99 o Z515 si el diagnóstico principal es un código de desenlace (S4, C2)",categórica,solo sensibilidad,DIAGNOSTICO1
+ES_CODIGO_DESENLACE,1 si CODIGO_DESENLACE no está vacío,binaria,solo sensibilidad,DIAGNOSTICO1
+U07_PRINCIPAL,1 si el diagnóstico principal es U07 (fuera de D por EX10),binaria,solo sensibilidad,DIAGNOSTICO1
+U07_CUALQUIER,1 si hay U07 en cualquier posición (sensibilidad S11),binaria,solo sensibilidad,DIAGNOSTICO1 a DIAGNOSTICO35
+ES_TRASLADO_ENTRANTE,1 si la procedencia es otro hospital (C3),binaria,solo sensibilidad,TIPO_PROCEDENCIA
+ELIX10_01,"Elixhauser con las 10 primeras posiciones secundarias: Insuficiencia cardíaca congestiva (sensibilidad S12, D16)",binaria,solo sensibilidad,DIAGNOSTICO2 a DIAGNOSTICO11
+ELIX10_02,"Elixhauser con las 10 primeras posiciones secundarias: Arritmias cardíacas (sensibilidad S12, D16)",binaria,solo sensibilidad,DIAGNOSTICO2 a DIAGNOSTICO11
+ELIX10_03,"Elixhauser con las 10 primeras posiciones secundarias: Valvulopatía (sensibilidad S12, D16)",binaria,solo sensibilidad,DIAGNOSTICO2 a DIAGNOSTICO11
+ELIX10_04,"Elixhauser con las 10 primeras posiciones secundarias: Trastornos de la circulación pulmonar (sensibilidad S12, D16)",binaria,solo sensibilidad,DIAGNOSTICO2 a DIAGNOSTICO11
+ELIX10_05,"Elixhauser con las 10 primeras posiciones secundarias: Enfermedad vascular periférica (sensibilidad S12, D16)",binaria,solo sensibilidad,DIAGNOSTICO2 a DIAGNOSTICO11
+ELIX10_06,"Elixhauser con las 10 primeras posiciones secundarias: Hipertensión no complicada (sensibilidad S12, D16)",binaria,solo sensibilidad,DIAGNOSTICO2 a DIAGNOSTICO11
+ELIX10_07,"Elixhauser con las 10 primeras posiciones secundarias: Hipertensión complicada (sensibilidad S12, D16)",binaria,solo sensibilidad,DIAGNOSTICO2 a DIAGNOSTICO11
+ELIX10_08,"Elixhauser con las 10 primeras posiciones secundarias: Parálisis (sensibilidad S12, D16)",binaria,solo sensibilidad,DIAGNOSTICO2 a DIAGNOSTICO11
+ELIX10_09,"Elixhauser con las 10 primeras posiciones secundarias: Otros trastornos neurológicos (sensibilidad S12, D16)",binaria,solo sensibilidad,DIAGNOSTICO2 a DIAGNOSTICO11
+ELIX10_10,"Elixhauser con las 10 primeras posiciones secundarias: Enfermedad pulmonar crónica (sensibilidad S12, D16)",binaria,solo sensibilidad,DIAGNOSTICO2 a DIAGNOSTICO11
+ELIX10_11,"Elixhauser con las 10 primeras posiciones secundarias: Diabetes no complicada (sensibilidad S12, D16)",binaria,solo sensibilidad,DIAGNOSTICO2 a DIAGNOSTICO11
+ELIX10_12,"Elixhauser con las 10 primeras posiciones secundarias: Diabetes complicada (sensibilidad S12, D16)",binaria,solo sensibilidad,DIAGNOSTICO2 a DIAGNOSTICO11
+ELIX10_13,"Elixhauser con las 10 primeras posiciones secundarias: Hipotiroidismo (sensibilidad S12, D16)",binaria,solo sensibilidad,DIAGNOSTICO2 a DIAGNOSTICO11
+ELIX10_14,"Elixhauser con las 10 primeras posiciones secundarias: Insuficiencia renal (sensibilidad S12, D16)",binaria,solo sensibilidad,DIAGNOSTICO2 a DIAGNOSTICO11
+ELIX10_15,"Elixhauser con las 10 primeras posiciones secundarias: Enfermedad hepática (sensibilidad S12, D16)",binaria,solo sensibilidad,DIAGNOSTICO2 a DIAGNOSTICO11
+ELIX10_16,"Elixhauser con las 10 primeras posiciones secundarias: Úlcera péptica sin sangrado (sensibilidad S12, D16)",binaria,solo sensibilidad,DIAGNOSTICO2 a DIAGNOSTICO11
+ELIX10_17,"Elixhauser con las 10 primeras posiciones secundarias: VIH/SIDA (sensibilidad S12, D16)",binaria,solo sensibilidad,DIAGNOSTICO2 a DIAGNOSTICO11
+ELIX10_18,"Elixhauser con las 10 primeras posiciones secundarias: Linfoma (sensibilidad S12, D16)",binaria,solo sensibilidad,DIAGNOSTICO2 a DIAGNOSTICO11
+ELIX10_19,"Elixhauser con las 10 primeras posiciones secundarias: Cáncer metastásico (sensibilidad S12, D16)",binaria,solo sensibilidad,DIAGNOSTICO2 a DIAGNOSTICO11
+ELIX10_20,"Elixhauser con las 10 primeras posiciones secundarias: Tumor sólido sin metástasis (sensibilidad S12, D16)",binaria,solo sensibilidad,DIAGNOSTICO2 a DIAGNOSTICO11
+ELIX10_21,"Elixhauser con las 10 primeras posiciones secundarias: Artritis reumatoide y colagenopatías (sensibilidad S12, D16)",binaria,solo sensibilidad,DIAGNOSTICO2 a DIAGNOSTICO11
+ELIX10_22,"Elixhauser con las 10 primeras posiciones secundarias: Coagulopatía (sensibilidad S12, D16)",binaria,solo sensibilidad,DIAGNOSTICO2 a DIAGNOSTICO11
+ELIX10_23,"Elixhauser con las 10 primeras posiciones secundarias: Obesidad (sensibilidad S12, D16)",binaria,solo sensibilidad,DIAGNOSTICO2 a DIAGNOSTICO11
+ELIX10_24,"Elixhauser con las 10 primeras posiciones secundarias: Pérdida de peso (sensibilidad S12, D16)",binaria,solo sensibilidad,DIAGNOSTICO2 a DIAGNOSTICO11
+ELIX10_25,"Elixhauser con las 10 primeras posiciones secundarias: Trastornos hidroelectrolíticos (sensibilidad S12, D16)",binaria,solo sensibilidad,DIAGNOSTICO2 a DIAGNOSTICO11
+ELIX10_26,"Elixhauser con las 10 primeras posiciones secundarias: Anemia por pérdida de sangre (sensibilidad S12, D16)",binaria,solo sensibilidad,DIAGNOSTICO2 a DIAGNOSTICO11
+ELIX10_27,"Elixhauser con las 10 primeras posiciones secundarias: Anemia por deficiencia (sensibilidad S12, D16)",binaria,solo sensibilidad,DIAGNOSTICO2 a DIAGNOSTICO11
+ELIX10_28,"Elixhauser con las 10 primeras posiciones secundarias: Abuso de alcohol (sensibilidad S12, D16)",binaria,solo sensibilidad,DIAGNOSTICO2 a DIAGNOSTICO11
+ELIX10_29,"Elixhauser con las 10 primeras posiciones secundarias: Abuso de drogas (sensibilidad S12, D16)",binaria,solo sensibilidad,DIAGNOSTICO2 a DIAGNOSTICO11
+ELIX10_30,"Elixhauser con las 10 primeras posiciones secundarias: Psicosis (sensibilidad S12, D16)",binaria,solo sensibilidad,DIAGNOSTICO2 a DIAGNOSTICO11
+ELIX10_31,"Elixhauser con las 10 primeras posiciones secundarias: Depresión (sensibilidad S12, D16)",binaria,solo sensibilidad,DIAGNOSTICO2 a DIAGNOSTICO11

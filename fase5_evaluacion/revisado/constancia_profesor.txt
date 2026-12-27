@@ -1,0 +1,9 @@
+firmante: Manuel Villalobos Cid, profesor guía
+fecha: 2026-12-27
+alcance: lectura de los datos de 2024 para la evaluación de la Fase 5, después de agregar a la Parte 2 del informe las cuatro reglas de la sección 2 de la revisión, con la fecha en que se fijaron
+
+Texto de la revisión: «Se puede pasar a la Fase 5 y leer los datos de 2024. Antes de abrirlos se deben agregar a la Parte 2 las cuatro reglas de la sección 2, con la fecha en que se fijaron. No hace falta esperar otra revisión para comenzar.»
+
+Documento: Revision 27 de diciembre.pdf (2 páginas, creado el 27-12-2026 a las 15:25; sin firma manuscrita). Lo entregó el autor el 27-12-2026.
+SHA-256 del documento: 8d0c8b9084a04ee30b5f6f360e7fea297ffa995793a78c8c010d4f89bdc87496
+Reglas registradas en: docs/fase5_evaluacion/ENMIENDA_PROTOCOLO_2026-12-27.md

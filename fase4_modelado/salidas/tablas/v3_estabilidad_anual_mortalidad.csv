@@ -1,0 +1,2 @@
+criterio,descripcion,establecimientos,pct_misma_zona,cambian_zona,kappa,rho,marcados_base,siguen_marcados,fraccion_siguen_marcados,max_dif_oe,umbral,cumple
+V3,Spearman del O/E por hospital entre 2022 y 2023,60,0.9666666666666667,2,0.7849462365591398,0.8772436787996667,5,4,0.8,0.2526539852150024,0.7,True

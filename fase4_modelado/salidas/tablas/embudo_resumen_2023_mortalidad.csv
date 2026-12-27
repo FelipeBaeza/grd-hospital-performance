@@ -1,0 +1,3 @@
+candidato,tau2,dispersion,establecimientos_elegibles,fuera_95,pct_fuera_95,factor_reescalado,metodo_recalibracion
+logistica_simple,0.028700596816742925,1.0,62,4,0.06451612903225806,1.0007278036977785,curva_riesgo_edad
+logistica_ampliada,0.028409123655395038,1.0,62,5,0.08064516129032258,1.000200608208483,curva_riesgo_edad

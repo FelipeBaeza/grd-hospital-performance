@@ -1,0 +1,5 @@
+grupo_pares,establecimientos,n_egresos,observado,esperado,oe
+General de alta complejidad,52,505891,23488.0,23012.457731859336,1.0206645580268596
+General de mediana complejidad,14,41988,1931.0,2386.326300570759,0.8091936125994779
+Instituto,3,9619,,220.86829697857263,
+Pediátrico,3,115,,1.3476705913335498,

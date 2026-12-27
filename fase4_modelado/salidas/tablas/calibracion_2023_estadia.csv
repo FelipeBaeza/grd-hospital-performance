@@ -1,0 +1,2 @@
+modelo,metodo,n,media_obs,media_pred,devianza_poisson,rmse,mae,oe_global,cumple_pendiente,cumple_oe_global
+poisson_ampliada,curva_media,478591,7.048945759531625,7.042318145830867,4.77190546975304,7.577316279774695,4.529615152896104,1.000941112509193,True,True

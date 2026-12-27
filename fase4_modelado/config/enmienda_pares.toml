@@ -1,0 +1,22 @@
+# Enmienda E-pares de la Fase 4 v1.1.
+# Decisión posterior a ver 2023 y registrada ANTES de abrir el año de prueba.
+# Conserva intactas las reglas congeladas en reglas_fase4.toml y todas las salidas oficiales del embudo nacional.
+
+version = "1.1"
+enmienda = "E-pares"
+fecha = "2026-12-21"
+momento = "posterior a ver 2023; registrada antes de abrir el año de prueba"
+decision_fase1_ratificada = "D7 (Fase 1 v1.1): separa alta y mediana complejidad para la lectura del embudo"
+politica_conservacion = "El resultado original (embudo nacional) se conserva sin cambios y se reporta al lado de la lectura por pares."
+
+motivo = """En el año de calibración (2023) el grupo General de mediana complejidad se apartó del rango de calibración [0,90; 1,10] (criterio V4) en mortalidad y en estadía; las cifras vigentes de la Fase 4 v1.1 se reportan en las tablas salidas/tablas/pares_*.csv. El reescalado del esperado por grupo de pares con embudo común elimina la brecha agregada de grupo, evita falsas alarmas ante un posible artefacto de gravedad no medida, recupera sensibilidad en alta complejidad y evita estimar tau2 por separado con pocos establecimientos en mediana complejidad. Los factores de 2023 se guardan en modelos/factores_pares.json para aplicarlos fijos en el año de prueba."""
+
+[pares]
+metodo = "pares_reescalado"
+grupos = ["General de alta complejidad", "General de mediana complejidad"]
+referencia_reglas_base = "config/reglas_fase4.toml"
+seccion_indicador_base = "indicador"
+parametros_heredados = ["min_egresos", "min_esperado", "winsor", "z_alerta", "z_senal"]
+excluir_robustez = ["sin_comorbilidades"]
+replicas_bootstrap = 2000
+semilla_bootstrap = 20261213

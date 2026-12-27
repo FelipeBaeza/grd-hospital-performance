@@ -1,0 +1,3 @@
+candidato,tau2,dispersion,establecimientos_elegibles,fuera_95,pct_fuera_95,factor_reescalado,metodo_recalibracion
+poisson_simple,0.011387795093713652,6.544652034153258,62,10,0.16129032258064516,1.000869208320373,curva_media
+poisson_ampliada,0.010528912640603294,6.4110082936532455,62,10,0.16129032258064516,1.000941112509193,curva_media

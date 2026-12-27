@@ -1,0 +1,8 @@
+paso,criterio,valor,umbral,cumple
+1,kappa de las zonas (poisson_simple frente a poisson_ampliada),1.0,>= 0.8,True
+1,Spearman del O/E por hospital,0.997330714411624,>= 0.95,True
+1,establecimientos que cambian de zona,0,<= 2,True
+2,pérdida media 2021–2022 (devianza_poisson): poisson_simple vs poisson_ampliada,5.025726 vs 4.934174,menor gana si son equivalentes,True
+informativo,V4 poisson_simple (no decide),"1.013, 0.824",entre 0.9 y 1.1,False
+informativo,V4 poisson_ampliada (no decide),"1.013, 0.832",entre 0.9 y 1.1,False
+resultado,estado / modelo elegido,poisson_ampliada,equivalentes en 2023; menor pérdida media 2021–2022 para poisson_ampliada (4.934174 frente a 5.025726),True

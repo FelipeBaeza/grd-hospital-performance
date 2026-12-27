@@ -1,3 +1,4 @@
-con_condicionales,n_predictores,n_hospitales,n_evaluacion,exactitud_top1,clase_mayoritaria
-True,40,65,98161,0.08155988630922668,0.04532233037803533
-False,36,65,98161,0.03934352747017655,0.04532233037803533
+modelo_auxiliar,predictores_usados,log_loss_multiclase,exactitud_top1,ganancia_bits,establecimientos,n_evaluacion
+solo edad y sexo,2,3.964330709966735,0.04338704773487382,0.0,65,98670
+34 predictores,34,3.6657256137624077,0.0920543224891051,0.430796091478155,65,98670
+sin condicionales,31,3.7660625632790468,0.07700415526502483,0.28604047199257354,65,98670
