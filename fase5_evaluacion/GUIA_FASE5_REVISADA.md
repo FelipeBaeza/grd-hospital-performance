@@ -1,6 +1,6 @@
 # Guía de la Fase 5 v1.0 (enfoque revisado)
 
-**Estado al 23-12-2026: preparada y ensayada con 2023. 2024 no se ha leído con esta versión.** Evalúa los modelos de la Fase 4 v1.1. `GUIA_FASE5.md` y el resto de la carpeta describen la evaluación de octubre y noviembre, con otros modelos: son historial.
+**Estado al 27-12-2026: evaluación oficial de 2024 hecha, en una sola corrida con los modelos de la Fase 4 v1.1.** Resultados en `salidas/revisado/oficial_2024/`; reglas en `docs/fase5_evaluacion/ENMIENDA_PROTOCOLO_2026-12-27.md`. La evaluación anterior está en `archivo/fase5_anterior/`. Evalúa los modelos de la Fase 4 v1.1. `GUIA_FASE5.md` y el resto de la carpeta describen la evaluación de octubre y noviembre, con otros modelos: son historial.
 
 - Protocolo aprobado: `docs/fase5_evaluacion/PROTOCOLO_Fase5_v1.0_enfoque_revisado.md` (huellas en `revisado/registro_protocolo.json`).
 - Código: `run_fase5_revisado.py` y `revisado/`; pruebas en `tests_revisado/`. Huellas del código en `revisado/registro_codigo.json`: si cambia un archivo, hay que revisarlo y registrarlo de nuevo antes de abrir 2024.

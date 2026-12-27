@@ -21,7 +21,7 @@ fuera de lo esperado es una señal para revisar, no una calificación de la cali
 | 5. Evaluación | 2024 evaluado el 27-12-2026; informe en revisión | [Protocolo](docs/fase5_evaluacion/PROTOCOLO_Fase5_v1.0_enfoque_revisado.md) y [reglas del 27-12-2026](docs/fase5_evaluacion/ENMIENDA_PROTOCOLO_2026-12-27.md) |
 | 6. Plataforma web | Pendiente de actualizar: la versión publicada usa los modelos anteriores | [Guía](fase6_despliegue/GUIA_FASE6.md) |
 
-Los demás informes de `docs/` corresponden a versiones anteriores y se conservan como historial.
+Todos los informes vigentes están en el [índice de documentos](docs/README.md). Las versiones anteriores están en [`archivo/`](archivo/README.md).
 
 ## Resultados de 2024
 
@@ -50,7 +50,16 @@ La situación en mortalidad cambia entre años: de los 5 hospitales fuera de lo 
 Tablas completas: [`fase5_evaluacion/salidas/revisado/oficial_2024/tablas/`](fase5_evaluacion/salidas/revisado/oficial_2024/tablas/).
 
 **Modelos anteriores:** 2024 ya se había evaluado con ellos entre septiembre y noviembre de 2026, por lo que no es una
-prueba ciega. El detalle está en el [registro de incidentes](fase5_evaluacion/documentos/INCIDENTES.md).
+prueba ciega. Esos modelos y sus registros están en [`archivo/`](archivo/README.md).
+
+## Estructura
+
+| Carpeta | Contenido |
+| --- | --- |
+| `docs/` | Informes y documentos vigentes de cada fase |
+| `fase2_eda/` a `fase5_evaluacion/` | Código, pruebas y resultados de cada fase |
+| `fase6_despliegue/` | Plataforma web |
+| `archivo/` | Versiones anteriores, como respaldo |
 
 ## Cómo correr el código
 

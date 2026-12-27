@@ -18,7 +18,5 @@ Para reproducir: `python run_fase2_v1.py --fuente completo --data-root <carpeta 
 
 | Archivo | Qué es |
 |---|---|
-| `Informe_Fase2_v8.docx` | Último informe del enfoque anterior (02-11-2026). Copia en `docs/historial/fase2/Informe_Fase2_v8_enfoque_anterior.docx` |
-| `Informe_Fase2_v7_definitivo.docx` y `.pdf` | Versión revisada por el profesor guía el 02-11-2026 |
-| `Felipe Ignacio Baeza Muñoz.pdf` | Revisión técnica del profesor guía sobre la v7 (02-11-2026) |
+| `Informe_Fase2_v7.docx` | Informe del enfoque anterior. Está en [`archivo/documentos/fase2/`](../../archivo/documentos/fase2/) |
 | Demás CSV y XLSX | Tablas de apoyo del enfoque anterior |
