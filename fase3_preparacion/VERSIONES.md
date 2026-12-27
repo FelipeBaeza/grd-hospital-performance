@@ -28,8 +28,7 @@ numeración y las mismas reglas que la Fase 2 v1.0.
 | — | Plata: el identificador centinela no se usa; diagnósticos informados sin centinelas; `N_DX_SEC_10`; `ROL_ESTANCIA` y `ES_DERIVACION` en el desenlace. |
 | — | Puertas: P3 compara la cascada y la opción B con la Fase 2 v1.0 cifra por cifra; nueva P9 compara la tabla hospital-año con `v1_hospital_indicador.csv`. |
 
-Pendientes que no dependen del código: F3-08 (redactar el informe Word de la Fase 3 v1.0 con las salidas ya generadas el 06-12-2026) y
-F3-09 (el sello de 2024 sigue siendo de procedimiento: se documenta como limitación).
+F3-08 (informe Word de la Fase 3 v1.0) se cerró el 27-12-2026. Pendiente que no depende del código: F3-09 (el sello de 2024 sigue siendo de procedimiento: se documenta como limitación).
 
 ## Estado de la corrida oficial (06-12-2026, configuración 3.1)
 
@@ -38,6 +37,13 @@ La corrida completa de la Fase 3 v1.0 (configuración 3.1) se ejecutó el 6 de d
 - P3: 98 de 98 cifras de cascada y 54 de 54 cifras de opción B coinciden exactamente con la Fase 2 v1.0; la cascada cuadra en todos los años.
 - P4–P7: 39 predictores en Oro sin `NIVEL_CUIDADO_INGRESO`, 0 lecturas de 2024 en esta corrida, 0 hallazgos de privacidad, vocabularios y tope de 53 días aprendidos solo con 2019–2022.
 - P8–P9: 83/83 pruebas en PASS (`pytest_resumen.json`), 56 de 56 archivos Parquet idénticos por SHA-256 en dos corridas completas (`determinismo.json`, pico de RAM 4,2 GB) y 4.470 de 4.470 celdas hospital-año idénticas a `v1_hospital_indicador.csv`.
+
+## Medición del 27-12-2026: embarazo sin parto
+
+EX03 saca el MDC 14, que contiene solo partos. Los abortos y las hospitalizaciones del embarazo o del posparto están en el MDC 13 y siguen en
+las cohortes (217.614 egresos de D en 2019–2023). `medicion_embarazo_2023.py` los quita de 2023 y vuelve a clasificar los hospitales con las
+predicciones guardadas de la Fase 4 v1.1: ninguno de los 62 cambia de situación, en mortalidad ni en estadía
+(`salidas/tablas/medicion_embarazo_2023.csv`). No cambia la cohorte ni los modelos y no lee 2024.
 
 ## Cifras de aceptación (2019–2023, de la Fase 2 v1.0)
 

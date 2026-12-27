@@ -16,7 +16,7 @@ fuera de lo esperado es una señal para revisar, no una calificación de la cali
 | --- | --- | --- |
 | 1. Comprensión del dominio | v1.1, vigente | [Informe](docs/fase1_comprension_dominio/Informe_Fase1_v1.1_enfoque_revisado.docx) |
 | 2. Comprensión de los datos | v1.0, vigente | [Informe](docs/fase2_comprension_datos/Informe_Fase2_v1.0_enfoque_revisado.docx) |
-| 3. Preparación de los datos | v1.0, vigente | [Versiones](fase3_preparacion/VERSIONES.md) |
+| 3. Preparación de los datos | v1.0, vigente | [Informe](docs/fase3_preparacion_datos/Informe_Fase3_v1.0_enfoque_revisado.docx) y [versiones](fase3_preparacion/VERSIONES.md) |
 | 4. Modelado | v1.1, vigente | [Informe](docs/fase4_modelado/Informe_Fase4_v1.1.docx) y [guía](fase4_modelado/GUIA_FASE4.md) |
 | 5. Evaluación | 2024 evaluado el 27-12-2026; informe en revisión | [Protocolo](docs/fase5_evaluacion/PROTOCOLO_Fase5_v1.0_enfoque_revisado.md) y [reglas del 27-12-2026](docs/fase5_evaluacion/ENMIENDA_PROTOCOLO_2026-12-27.md) |
 | 6. Plataforma web | Pendiente de actualizar: la versión publicada usa los modelos anteriores | [Guía](fase6_despliegue/GUIA_FASE6.md) |

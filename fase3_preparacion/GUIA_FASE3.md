@@ -5,7 +5,7 @@
 
 Sigue a la Fase 1 v1.1 (`docs/fase1_comprension_dominio/Informe_Fase1_v1.1_enfoque_revisado.docx`) y a la Fase 2 v1.0
 (`docs/fase2_comprension_datos/Informe_Fase2_v1.0_enfoque_revisado.docx`). La corrida completa de la configuración 3.1 se ejecutó el
-6 de diciembre de 2026 con las 9 puertas (P1 a P9) en PASS (`salidas/tablas/tabla_verificacion.csv`); falta redactar el informe de la Fase 3 v1.0.
+6 de diciembre de 2026 con las 9 puertas (P1 a P9) en PASS (`salidas/tablas/tabla_verificacion.csv`). El informe es `docs/fase3_preparacion_datos/Informe_Fase3_v1.0_enfoque_revisado.docx`.
 
 ## Cómo ejecutar
 Antes: haber corrido la Fase 2 v1.0 (`fase2_eda/run_fase2_v1.py`), porque la puerta P9 compara con su `v1_hospital_indicador.csv`.
@@ -30,7 +30,7 @@ Las capas (Bronce, Plata, cohortes, Oro, sellado) se escriben en `--capas`, nunc
 | verificacion | tablas de resumen, determinismo, pruebas y las 9 puertas | `salidas/tablas/tabla_verificacion.csv` |
 
 ## Cohorte (única)
-EX01 GRD no agrupable · EX02 recién nacidos · EX03 todo el MDC 14 → **A** · EX04 menores o edad desconocida → **B** · EX05 no es
+EX01 GRD no agrupable · EX02 recién nacidos · EX03 todo el MDC 14 (solo partos; los abortos y el embarazo sin parto están en el MDC 13 y se mantienen, ver `medicion_embarazo_2023.py`) → **A** · EX04 menores o edad desconocida → **B** · EX05 no es
 hospitalización → **C** · EX06 salientes y sin desenlace conocido (hospitalización domiciliaria = egreso vivo) · EX09 filas repetidas
 (Q15) · EX10 COVID-19 principal (U07) → **D** · EX07 fallecidos · EX07b hospitalización domiciliaria · EX08 estadía 0 o desconocida → **E**.
 
@@ -68,4 +68,4 @@ P8 Reproducibilidad (pruebas y dos corridas idénticas) · P9 Tabla hospital-añ
 
 ## Estado de la corrida oficial (06-12-2026) y pendientes
 - **Ejecutada (configuración 3.1, `salidas/tablas/tabla_verificacion.csv`):** P1 a P9 en PASS — 5.808.535 filas leídas en Bronce y Plata (1 línea rechazada en 2022); 98 de 98 cifras de cascada y 54 de 54 de opción B idénticas a la Fase 2 v1.0 (P3); 39 predictores en Oro sin `NIVEL_CUIDADO_INGRESO` (P4); 0 lecturas de 2024 en esta corrida (P5); 0 hallazgos de privacidad (P6); vocabularios y tope de 53 días aprendidos solo con 2019–2022 (P7); 83/83 pruebas y 56/56 archivos idénticos por SHA-256 en dos corridas completas con pico de 4,2 GB de RAM (P8); 4.470/4.470 celdas hospital-año idénticas a `v1_hospital_indicador.csv` (P9). *(Nota: `salidas/tablas/tiempos_etapas.csv` solo registra `oro`, `hospital` y `catalogo` porque esa ejecución reutilizó las tres capas previas ya presentes en `--capas`.)*
-- **Pendiente:** redactar el informe Word de la Fase 3 v1.0 y recabar la ratificación formal del profesor guía de D3 a D9 y D14 a D16. La Fase 4 v1.0 ya se entrenó sobre estas capas el 07–08-12-2026.
+- **Pendiente:** recabar la ratificación formal del profesor guía de D3 a D9 y D14 a D16. La Fase 4 v1.0 ya se entrenó sobre estas capas el 07–08-12-2026.

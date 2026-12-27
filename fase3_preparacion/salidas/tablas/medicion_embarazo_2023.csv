@@ -1,0 +1,3 @@
+indicador,egresos_2023,egresos_embarazo,hospitales,pct_misma_zona,cambian_zona,kappa,rho,marcados_base,siguen_marcados,fraccion_siguen_marcados,max_dif_oe,base_bajo,base_dentro,base_sobre,sin_bajo,sin_dentro,sin_sobre,cumple_v2
+mortalidad,526994,44093,62,1.0,0,1.0,1.0,5,5,1.0,0.00269554552382667,4,57,1,4,57,1,True
+estadia,478591,40332,62,1.0,0,1.0,0.997481806048702,10,10,1.0,0.036109505365471306,7,52,3,7,52,3,True
