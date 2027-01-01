@@ -1,0 +1,42 @@
+{
+  "name": "plataforma-web",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "description": "Aplicación web de indicadores hospitalarios ajustados por riesgo",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "vue-tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "tipos": "vue-tsc --noEmit",
+    "api": "openapi-typescript ../contratos/openapi.yaml -o src/api/esquema.d.ts",
+    "test": "vitest run",
+    "e2e": "playwright test"
+  },
+  "dependencies": {
+    "@fontsource/atkinson-hyperlegible": "^5.3.0",
+    "@tanstack/vue-query": "5.107.1",
+    "openapi-fetch": "0.17.0",
+    "pinia": "4.1.0",
+    "vue": "3.5.45",
+    "vue-router": "5.5.0"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.0",
+    "@playwright/test": "1.63.0",
+    "@tailwindcss/vite": "4.3.5",
+    "@types/node": "24.19.2",
+    "@vitejs/plugin-vue": "6.0.11",
+    "@vue/test-utils": "2.5.1",
+    "happy-dom": "21.0.4",
+    "openapi-typescript": "7.13.0",
+    "tailwindcss": "4.3.5",
+    "typescript": "5.9.3",
+    "vite": "8.3.8",
+    "vitest": "5.1.0",
+    "vue-tsc": "3.3.14"
+  }
+}

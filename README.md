@@ -19,7 +19,7 @@ fuera de lo esperado es una señal para revisar, no una calificación de la cali
 | 3. Preparación de los datos | v1.0, vigente | [Informe](docs/fase3_preparacion_datos/Informe_Fase3_v1.0_enfoque_revisado.docx) y [versiones](fase3_preparacion/VERSIONES.md) |
 | 4. Modelado | v1.1, vigente | [Informe](docs/fase4_modelado/Informe_Fase4_v1.1.docx) y [guía](fase4_modelado/GUIA_FASE4.md) |
 | 5. Evaluación | 2024 evaluado el 27-12-2026; informe en revisión | [Protocolo](docs/fase5_evaluacion/PROTOCOLO_Fase5_v1.0_enfoque_revisado.md) y [reglas del 27-12-2026](docs/fase5_evaluacion/ENMIENDA_PROTOCOLO_2026-12-27.md) |
-| 6. Plataforma web | Pendiente de actualizar: la versión publicada usa los modelos anteriores | [Guía](fase6_despliegue/GUIA_FASE6.md) |
+| 6. Plataforma web | En desarrollo: plan aprobado y base lista; todavía no muestra indicadores | [Plan](docs/fase6_despliegue/planificacion/Plan_Software_Fase6.pdf) y [cómo abrirla](plataforma/README.md) |
 
 Todos los informes vigentes están en el [índice de documentos](docs/README.md). Las versiones anteriores están en [`archivo/`](archivo/README.md).
 
@@ -58,7 +58,8 @@ prueba ciega. Esos modelos y sus registros están en [`archivo/`](archivo/README
 | --- | --- |
 | `docs/` | Informes y documentos vigentes de cada fase |
 | `fase2_eda/` a `fase5_evaluacion/` | Código, pruebas y resultados de cada fase |
-| `fase6_despliegue/` | Plataforma web |
+| `plataforma/` | Plataforma web en desarrollo |
+| `fase6_despliegue/` | Plataforma anterior, con los modelos que ya no se usan |
 | `archivo/` | Versiones anteriores, como respaldo |
 
 ## Cómo correr el código

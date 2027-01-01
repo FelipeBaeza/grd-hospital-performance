@@ -1,0 +1,80 @@
+[project]
+name = "plataforma"
+version = "0.2.0"
+description = "API de la plataforma de indicadores hospitalarios ajustados por riesgo"
+requires-python = "==3.12.*"  # la misma con que se crearon los modelos de la Fase 4
+dependencies = [
+    "fastapi>=0.162,<0.163",
+    "uvicorn[standard]>=0.54,<0.55",
+    "pydantic>=2.14,<3",
+    "pydantic-settings>=2.16,<3",
+    "sqlalchemy[asyncio]>=2.1,<2.2",
+    "psycopg[binary]>=3.3,<3.4",
+    "alembic>=1.20,<2",
+    "argon2-cffi>=25.1",
+    "structlog>=26.1",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2",
+    "pytest-cov>=7",
+    "anyio>=4.16",
+    "httpx>=0.28",
+    "aiosqlite>=0.22",
+    "jsonschema[format]>=4.25",
+    "pyyaml>=6",
+    "ruff>=0.17",
+    "mypy>=2.4",
+]
+# Versiones exactas del entorno que creó los modelos de la Fase 4. Se usan desde la etapa 3.
+modelos = [
+    "polars==2.0.0",
+    "numpy==2.5.3",
+    "pandas==3.1.2",
+    "scipy==1.18.1",
+    "scikit-learn==1.9.1",
+    "joblib==1.6.0",
+    "lightgbm==4.7.0",  # no predice: el código de la Fase 4 lo importa al abrir los modelos
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/plataforma"]
+
+[tool.uv]
+default-groups = ["dev", "modelos"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "."]
+addopts = "-q"
+
+[tool.coverage.run]
+source = ["plataforma"]
+concurrency = ["thread", "greenlet"]
+
+[tool.coverage.report]
+fail_under = 80
+
+[tool.ruff]
+line-length = 110
+target-version = "py312"
+src = ["src", "tests", "herramientas"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "S", "ASYNC", "RUF"]
+ignore = ["E501", "S101", "RUF001", "RUF002", "RUF003", "B008"]  # E501: el largo de línea lo cuida el formateador
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S105", "S106"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+mypy_path = "src"
+packages = ["plataforma"]
+plugins = ["pydantic.mypy"]

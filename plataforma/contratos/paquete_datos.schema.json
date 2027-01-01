@@ -1,0 +1,164 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "paquete_datos.schema.json",
+  "title": "Manifiesto del paquete de datos de la plataforma",
+  "description": "Acompaña a los CSV que entran a la plataforma, vengan de la Fase 5 o del procesador de años nuevos. La carga se rechaza completa si algo no coincide.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "version_contrato",
+    "version_datos",
+    "generado_en",
+    "modelos",
+    "minimo_casos",
+    "archivos"
+  ],
+  "properties": {
+    "version_contrato": {
+      "const": "1.2"
+    },
+    "version_datos": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}\\.[0-9]+$"
+    },
+    "generado_en": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "minimo_casos": {
+      "const": 10
+    },
+    "modelos": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "version",
+        "sha256_manifiesto"
+      ],
+      "properties": {
+        "version": {
+          "type": "string"
+        },
+        "sha256_manifiesto": {
+          "$ref": "#/$defs/sha256"
+        }
+      }
+    },
+    "archivos": {
+      "type": "array",
+      "minItems": 8,
+      "maxItems": 8,
+      "uniqueItems": true,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "nombre",
+          "filas",
+          "sha256"
+        ],
+        "properties": {
+          "nombre": {
+            "enum": [
+              "hospital.csv",
+              "indicador.csv",
+              "contexto.csv",
+              "calidad_modelo.csv",
+              "condicion_lectura.csv",
+              "filtro_hospital.csv",
+              "filtro_nacional.csv",
+              "filtro_anual.csv"
+            ]
+          },
+          "filas": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "sha256": {
+            "$ref": "#/$defs/sha256"
+          }
+        }
+      },
+      "allOf": [
+        {
+          "contains": {
+            "properties": {
+              "nombre": {
+                "const": "hospital.csv"
+              }
+            }
+          }
+        },
+        {
+          "contains": {
+            "properties": {
+              "nombre": {
+                "const": "indicador.csv"
+              }
+            }
+          }
+        },
+        {
+          "contains": {
+            "properties": {
+              "nombre": {
+                "const": "contexto.csv"
+              }
+            }
+          }
+        },
+        {
+          "contains": {
+            "properties": {
+              "nombre": {
+                "const": "calidad_modelo.csv"
+              }
+            }
+          }
+        },
+        {
+          "contains": {
+            "properties": {
+              "nombre": {
+                "const": "condicion_lectura.csv"
+              }
+            }
+          }
+        },
+        {
+          "contains": {
+            "properties": {
+              "nombre": {
+                "const": "filtro_hospital.csv"
+              }
+            }
+          }
+        },
+        {
+          "contains": {
+            "properties": {
+              "nombre": {
+                "const": "filtro_nacional.csv"
+              }
+            }
+          }
+        },
+        {
+          "contains": {
+            "properties": {
+              "nombre": {
+                "const": "filtro_anual.csv"
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  "$defs": {
+    "sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    }
+  }
+}

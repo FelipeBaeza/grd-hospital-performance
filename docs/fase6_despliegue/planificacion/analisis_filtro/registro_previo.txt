@@ -1,0 +1,4 @@
+6209b34b92317a4593d029f83e7c05a6f33ba9cfad39e567556ee767df0e3f8f  docs/fase6_despliegue/planificacion/analisis_filtro/PROTOCOLO_filtro.md
+754ac943e4615a58566633cdbc1ff2d83bba49a79919344b750d1cb1e117b58e  docs/fase6_despliegue/planificacion/analisis_filtro/analizar_filtro.py
+2026-12-31 22:54:35 registrado antes de correr
+Cambio posterior (31-12-2026): solo la escritura del CSV, que ahora redondea egresos y observados a la decena por privacidad. Cálculos y criterios sin cambio.

@@ -1,0 +1,37 @@
+# Para activarla, copie este archivo a .github/workflows/plataforma.yml en la raíz del repositorio.
+name: plataforma
+on:
+  push: { paths: ["plataforma/**"] }
+  pull_request: { paths: ["plataforma/**"] }
+permissions: { contents: read }
+
+jobs:
+  api:
+    runs-on: ubuntu-latest
+    defaults: { run: { working-directory: plataforma/api } }
+    services:
+      bd:
+        image: postgres:18-alpine
+        env: { POSTGRES_PASSWORD: prueba, POSTGRES_DB: grd_pruebas }
+        ports: ["5432:5432"]
+        options: --health-cmd pg_isready --health-interval 3s --health-retries 20
+    steps:
+      - uses: actions/checkout@v5
+      - uses: astral-sh/setup-uv@v7
+      - run: uv sync --frozen
+      - run: uv run ruff format --check . && uv run ruff check . && uv run mypy
+      - run: uv run pytest --cov
+      - run: uv run pytest
+        env: { PLATAFORMA_PRUEBAS_URL: "postgresql+psycopg://postgres:prueba@127.0.0.1:5432/grd_pruebas" }
+
+  web:
+    runs-on: ubuntu-latest
+    defaults: { run: { working-directory: plataforma/web } }
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: 26, cache: npm, cache-dependency-path: plataforma/web/package-lock.json }
+      - run: npm ci
+      - name: Los tipos están al día con el contrato
+        run: npm run api && git diff --exit-code src/api/esquema.d.ts
+      - run: npm run build && npm test

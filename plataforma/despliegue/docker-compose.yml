@@ -1,0 +1,70 @@
+# Plataforma completa. Desde la carpeta plataforma/:
+#   cp despliegue/.env.example despliegue/.env     (y cambiar la clave de la base)
+#   docker compose -f despliegue/docker-compose.yml up -d --build
+# Solo la web queda expuesta; la base y la API se alcanzan por la red interna.
+name: plataforma-grd
+
+x-api: &api
+  build: ../api
+  environment: &entorno
+    PLATAFORMA_URL_BASE_DATOS: postgresql+psycopg://plataforma:${POSTGRES_PASSWORD:?defina POSTGRES_PASSWORD en despliegue/.env}@bd:5432/plataforma
+    PLATAFORMA_COOKIE_SEGURA: ${COOKIE_SEGURA:-true}
+  networks: [interna]
+  read_only: true
+  tmpfs: [/tmp]
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+
+services:
+  bd:
+    image: postgres:18-alpine
+    environment:
+      POSTGRES_USER: plataforma
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: plataforma
+    volumes: [datos_bd:/var/lib/postgresql]
+    networks: [interna]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U plataforma -d plataforma"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+    restart: unless-stopped
+
+  migracion:
+    <<: *api
+    command: ["alembic", "upgrade", "head"]
+    depends_on:
+      bd: { condition: service_healthy }
+    restart: "no"
+
+  api:
+    <<: *api
+    depends_on:
+      migracion: { condition: service_completed_successfully }
+    restart: unless-stopped
+
+  web:
+    build: ../web
+    environment:
+      SITIO: ${SITIO:-:80}
+    ports:
+      - "${ENLACE:-127.0.0.1}:${PUERTO_HTTP:-8080}:80"
+      - "${ENLACE:-127.0.0.1}:${PUERTO_HTTPS:-8443}:443"
+    volumes: [caddy_datos:/data, caddy_config:/config]
+    networks: [interna, externa]
+    depends_on:
+      api: { condition: service_healthy }
+    cap_drop: [ALL]
+    cap_add: [NET_BIND_SERVICE]
+    security_opt: ["no-new-privileges:true"]
+    restart: unless-stopped
+
+networks:
+  interna: { internal: true }
+  externa:
+
+volumes:
+  datos_bd:
+  caddy_datos:
+  caddy_config:

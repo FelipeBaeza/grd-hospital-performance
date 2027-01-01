@@ -1,0 +1,1615 @@
+openapi: 3.1.0
+info:
+  title: API de la plataforma de indicadores hospitalarios ajustados por riesgo
+  version: 0.6.1
+  description: 'Contrato propuesto para la Fase 6. Es un borrador: queda fijo cuando el autor lo apruebe.
+
+    Reglas generales:
+
+    - Hay dos roles. El consultor es cualquier persona y no inicia sesión. El administrador sí.
+
+    - Las listas de hospitales se ordenan siempre por código. No existe un parámetro para ordenar por O/E.
+
+    - Los hospitales se identifican por nombre y código. Si el nombre no está confirmado, se entrega como null.
+
+    - Una cifra basada en 1 a 9 casos se entrega como null, con suprimido = true.
+
+    - La demostración y el filtro no guardan ni registran lo que se ingresó.
+
+    - Solo existen años que no entrenaron los modelos: desde 2023. Los años 2019 a 2022 no se cargan ni se muestran.
+
+    '
+servers:
+- url: /api/v1
+security:
+- sesion: []
+tags:
+- name: Consulta
+- name: Filtro de pacientes
+- name: Demostración
+- name: Sesión
+- name: Administradores
+- name: Carga de años
+- name: Servicio
+paths:
+  /sesion:
+    post:
+      tags:
+      - Sesión
+      operationId: iniciarSesion
+      summary: Iniciar sesión
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Credenciales'
+      responses:
+        '200':
+          description: Sesión iniciada. La cookie se envía en Set-Cookie.
+          headers:
+            Set-Cookie:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Sesion'
+        '401':
+          $ref: '#/components/responses/NoAutenticado'
+        '422':
+          $ref: '#/components/responses/DatosInvalidos'
+        '429':
+          $ref: '#/components/responses/DemasiadosIntentos'
+    get:
+      tags:
+      - Sesión
+      operationId: verSesion
+      summary: Ver la sesión actual
+      responses:
+        '200':
+          description: Sesión vigente
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Sesion'
+        '401':
+          $ref: '#/components/responses/NoAutenticado'
+    delete:
+      tags:
+      - Sesión
+      operationId: cerrarSesion
+      summary: Cerrar sesión
+      parameters:
+      - $ref: '#/components/parameters/Csrf'
+      responses:
+        '204':
+          description: Sesión cerrada
+        '401':
+          $ref: '#/components/responses/NoAutenticado'
+        '403':
+          $ref: '#/components/responses/Prohibido'
+  /cuenta/clave:
+    put:
+      tags:
+      - Sesión
+      operationId: cambiarClave
+      summary: Cambiar la clave propia
+      description: Obligatorio en el primer ingreso. Cierra las demás sesiones de la cuenta.
+      parameters:
+      - $ref: '#/components/parameters/Csrf'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CambioClave'
+      responses:
+        '204':
+          description: Clave cambiada
+        '401':
+          $ref: '#/components/responses/NoAutenticado'
+        '403':
+          $ref: '#/components/responses/Prohibido'
+        '422':
+          $ref: '#/components/responses/DatosInvalidos'
+        '429':
+          $ref: '#/components/responses/DemasiadosIntentos'
+  /indicadores:
+    get:
+      tags:
+      - Consulta
+      operationId: listarIndicadores
+      summary: Indicador de todos los hospitales en un año (embudo y tabla)
+      parameters:
+      - name: indicador
+        in: query
+        required: true
+        schema:
+          $ref: '#/components/schemas/TipoIndicador'
+      - name: anio
+        in: query
+        required: true
+        schema:
+          $ref: '#/components/schemas/Anio'
+      - name: complejidad
+        in: query
+        schema:
+          $ref: '#/components/schemas/Complejidad'
+      - name: situacion
+        in: query
+        schema:
+          $ref: '#/components/schemas/Situacion'
+      responses:
+        '200':
+          description: Lista ordenada por código de hospital
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ListaIndicadores'
+        '422':
+          $ref: '#/components/responses/DatosInvalidos'
+      security: []
+  /hospitales/{codigo}:
+    get:
+      tags:
+      - Consulta
+      operationId: verHospital
+      summary: Ficha de un hospital con los dos indicadores y sus años disponibles
+      parameters:
+      - name: codigo
+        in: path
+        required: true
+        schema:
+          $ref: '#/components/schemas/CodigoHospital'
+      responses:
+        '200':
+          description: Ficha del hospital
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FichaHospital'
+        '404':
+          $ref: '#/components/responses/NoEncontrado'
+        '422':
+          $ref: '#/components/responses/DatosInvalidos'
+      security: []
+  /metodologia:
+    get:
+      tags:
+      - Consulta
+      operationId: verMetodologia
+      summary: Método, calidad de los modelos, límites y versión de los datos
+      security: []
+      responses:
+        '200':
+          description: Contenido agregado, sin hospitales
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Metodologia'
+  /demo/formulario:
+    get:
+      tags:
+      - Demostración
+      operationId: verFormularioDemo
+      summary: Opciones válidas del formulario de la demostración
+      security: []
+      responses:
+        '200':
+          description: Categorías que conoce el modelo
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FormularioDemo'
+  /demo/prediccion:
+    post:
+      tags:
+      - Demostración
+      operationId: predecirDemo
+      summary: Predicción para un perfil sintético
+      description: No guarda el perfil. No devuelve hospitales.
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PerfilSintetico'
+      responses:
+        '200':
+          description: Predicción explicada
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Prediccion'
+        '422':
+          $ref: '#/components/responses/DatosInvalidos'
+        '429':
+          $ref: '#/components/responses/DemasiadosIntentos'
+        '503':
+          $ref: '#/components/responses/NoDisponible'
+  /salud:
+    get:
+      tags:
+      - Servicio
+      operationId: verSalud
+      summary: Estado del servicio
+      security: []
+      responses:
+        '200':
+          description: Base, datos y modelos listos
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Salud'
+        '503':
+          $ref: '#/components/responses/NoDisponible'
+  /filtros:
+    get:
+      tags:
+      - Filtro de pacientes
+      operationId: verFiltros
+      summary: Condiciones disponibles para filtrar pacientes
+      security: []
+      responses:
+        '200':
+          description: Condiciones y años con filtro disponible
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OpcionesFiltro'
+  /filtros/consulta:
+    post:
+      tags:
+      - Filtro de pacientes
+      operationId: consultarFiltro
+      summary: Resultado para un grupo de pacientes
+      security: []
+      description: Se usa POST para que las condiciones no queden en la dirección ni en los registros. Entrega el O/E por hospital solo si el
+        filtro cumple los criterios F1 a F3.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ConsultaFiltro'
+      responses:
+        '200':
+          description: Resultado según lo que los datos permiten
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ResultadoFiltro'
+        '404':
+          $ref: '#/components/responses/NoEncontrado'
+        '422':
+          $ref: '#/components/responses/DatosInvalidos'
+        '429':
+          $ref: '#/components/responses/DemasiadosIntentos'
+  /administracion/administradores:
+    get:
+      tags:
+      - Administradores
+      operationId: listarAdministradores
+      summary: Lista de administradores
+      responses:
+        '200':
+          description: Administradores
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Administrador'
+        '401':
+          $ref: '#/components/responses/NoAutenticado'
+        '403':
+          $ref: '#/components/responses/Prohibido'
+    post:
+      tags:
+      - Administradores
+      operationId: crearAdministrador
+      summary: Crear un administrador
+      description: Entrega una clave temporal que se muestra una sola vez y debe cambiarse en el primer ingreso.
+      parameters:
+      - $ref: '#/components/parameters/Csrf'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/NuevoAdministrador'
+      responses:
+        '201':
+          description: Creado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AdministradorCreado'
+        '401':
+          $ref: '#/components/responses/NoAutenticado'
+        '403':
+          $ref: '#/components/responses/Prohibido'
+        '409':
+          $ref: '#/components/responses/Conflicto'
+        '422':
+          $ref: '#/components/responses/DatosInvalidos'
+  /administracion/administradores/{id}:
+    patch:
+      tags:
+      - Administradores
+      operationId: cambiarAdministrador
+      summary: Activar o desactivar un administrador
+      description: No permite desactivarse a sí mismo ni dejar la plataforma sin administradores activos.
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      - $ref: '#/components/parameters/Csrf'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required:
+              - activo
+              properties:
+                activo:
+                  type: boolean
+      responses:
+        '200':
+          description: Actualizado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Administrador'
+        '401':
+          $ref: '#/components/responses/NoAutenticado'
+        '403':
+          $ref: '#/components/responses/Prohibido'
+        '404':
+          $ref: '#/components/responses/NoEncontrado'
+        '409':
+          $ref: '#/components/responses/Conflicto'
+        '422':
+          $ref: '#/components/responses/DatosInvalidos'
+  /administracion/cargas:
+    get:
+      tags:
+      - Carga de años
+      operationId: listarCargas
+      summary: Cargas realizadas y su estado
+      responses:
+        '200':
+          description: Cargas
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Carga'
+        '401':
+          $ref: '#/components/responses/NoAutenticado'
+        '403':
+          $ref: '#/components/responses/Prohibido'
+    post:
+      tags:
+      - Carga de años
+      operationId: subirAnio
+      summary: Subir el archivo de egresos de un año
+      description: ZIP con un solo archivo de texto en el formato de FONASA. Responde de inmediato; el proceso sigue en segundo plano.
+      parameters:
+      - name: anio
+        in: query
+        required: true
+        schema:
+          $ref: '#/components/schemas/Anio'
+      - $ref: '#/components/parameters/Csrf'
+      requestBody:
+        required: true
+        content:
+          application/zip:
+            schema:
+              type: string
+              format: binary
+      responses:
+        '202':
+          description: Recibida
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Carga'
+        '401':
+          $ref: '#/components/responses/NoAutenticado'
+        '403':
+          $ref: '#/components/responses/Prohibido'
+        '409':
+          $ref: '#/components/responses/Conflicto'
+        '413':
+          $ref: '#/components/responses/MuyGrande'
+        '422':
+          $ref: '#/components/responses/DatosInvalidos'
+  /administracion/cargas/{id}:
+    get:
+      tags:
+      - Carga de años
+      operationId: verCarga
+      summary: Avance e informe de control de una carga
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      responses:
+        '200':
+          description: Carga
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Carga'
+        '401':
+          $ref: '#/components/responses/NoAutenticado'
+        '403':
+          $ref: '#/components/responses/Prohibido'
+        '404':
+          $ref: '#/components/responses/NoEncontrado'
+    delete:
+      tags:
+      - Carga de años
+      operationId: descartarCarga
+      summary: Descartar una carga no publicada y borrar sus archivos
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      - $ref: '#/components/parameters/Csrf'
+      responses:
+        '204':
+          description: Descartada
+        '401':
+          $ref: '#/components/responses/NoAutenticado'
+        '403':
+          $ref: '#/components/responses/Prohibido'
+        '404':
+          $ref: '#/components/responses/NoEncontrado'
+        '409':
+          $ref: '#/components/responses/Conflicto'
+  /administracion/cargas/{id}/publicacion:
+    post:
+      tags:
+      - Carga de años
+      operationId: publicarCarga
+      summary: Publicar los resultados de una carga revisada
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      - $ref: '#/components/parameters/Csrf'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required:
+              - revise_informe
+              properties:
+                revise_informe:
+                  type: boolean
+                  const: true
+                justificacion:
+                  type: string
+                  maxLength: 1000
+                  description: Obligatoria si hay un control no cumplido
+      responses:
+        '200':
+          description: Publicada
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Carga'
+        '401':
+          $ref: '#/components/responses/NoAutenticado'
+        '403':
+          $ref: '#/components/responses/Prohibido'
+        '404':
+          $ref: '#/components/responses/NoEncontrado'
+        '409':
+          $ref: '#/components/responses/Conflicto'
+        '422':
+          $ref: '#/components/responses/DatosInvalidos'
+  /administracion/versiones/{version}/activacion:
+    post:
+      tags:
+      - Carga de años
+      operationId: activarVersion
+      summary: Volver a una versión anterior de los datos
+      parameters:
+      - name: version
+        in: path
+        required: true
+        schema:
+          type: string
+      - $ref: '#/components/parameters/Csrf'
+      responses:
+        '204':
+          description: Activada
+        '401':
+          $ref: '#/components/responses/NoAutenticado'
+        '403':
+          $ref: '#/components/responses/Prohibido'
+        '404':
+          $ref: '#/components/responses/NoEncontrado'
+        '409':
+          $ref: '#/components/responses/Conflicto'
+  /administracion/registro:
+    get:
+      tags:
+      - Administradores
+      operationId: verRegistro
+      summary: Acciones de los administradores
+      parameters:
+      - name: limite
+        in: query
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 500
+          default: 100
+      responses:
+        '200':
+          description: Acciones, de la más reciente a la más antigua
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Accion'
+        '401':
+          $ref: '#/components/responses/NoAutenticado'
+        '403':
+          $ref: '#/components/responses/Prohibido'
+        '422':
+          $ref: '#/components/responses/DatosInvalidos'
+  /historial:
+    get:
+      tags:
+      - Consulta
+      operationId: verHistorial
+      summary: Años publicados y O/E de cada hospital en cada año
+      security: []
+      parameters:
+      - name: indicador
+        in: query
+        required: true
+        schema:
+          $ref: '#/components/schemas/TipoIndicador'
+      - name: complejidad
+        in: query
+        schema:
+          $ref: '#/components/schemas/Complejidad'
+      responses:
+        '200':
+          description: Historial ordenado por código de hospital
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Historial'
+        '422':
+          $ref: '#/components/responses/DatosInvalidos'
+components:
+  securitySchemes:
+    sesion:
+      type: apiKey
+      in: cookie
+      name: sesion
+  parameters:
+    Csrf:
+      name: X-CSRF-Token
+      in: header
+      required: true
+      schema:
+        type: string
+        minLength: 32
+  responses:
+    NoAutenticado:
+      description: Falta iniciar sesión o las credenciales no son válidas
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+    Prohibido:
+      description: Token CSRF ausente o inválido, o falta cambiar la clave inicial
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+    NoEncontrado:
+      description: El hospital no existe o no tiene indicador publicable
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+    DatosInvalidos:
+      description: Un dato no cumple el contrato. El mensaje nombra el campo, pero no repite el valor.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+    DemasiadosIntentos:
+      description: Se superó el límite de solicitudes
+      headers:
+        Retry-After:
+          schema:
+            type: integer
+            minimum: 1
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+    NoDisponible:
+      description: El servicio no está listo
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+    Conflicto:
+      description: La acción no es posible en el estado actual
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+    MuyGrande:
+      description: El archivo supera el tamaño permitido
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+  schemas:
+    CodigoHospital:
+      type: string
+      pattern: ^[0-9]{6}$
+    NombreHospital:
+      type:
+      - string
+      - 'null'
+      minLength: 3
+      maxLength: 160
+    TipoIndicador:
+      type: string
+      enum:
+      - mortalidad
+      - estadia
+    Anio:
+      type: integer
+      minimum: 2023
+      maximum: 2100
+    Complejidad:
+      type: string
+      enum:
+      - alta
+      - mediana
+    Situacion:
+      type: string
+      enum:
+      - bajo
+      - dentro
+      - sobre
+      - depende_del_modelo
+      description: Bajo, dentro o sobre solo si se mantiene en las dos pruebas (regla 4 de la Fase 5).
+    Zona:
+      type: string
+      enum:
+      - bajo
+      - dentro
+      - sobre
+    Credenciales:
+      type: object
+      additionalProperties: false
+      required:
+      - usuario
+      - clave
+      properties:
+        usuario:
+          type: string
+          minLength: 3
+          maxLength: 60
+        clave:
+          type: string
+          minLength: 12
+          maxLength: 128
+          writeOnly: true
+    Sesion:
+      type: object
+      additionalProperties: false
+      required:
+      - usuario
+      - vence_en
+      - csrf
+      - debe_cambiar_clave
+      properties:
+        debe_cambiar_clave:
+          type: boolean
+        usuario:
+          type: string
+        vence_en:
+          type: string
+          format: date-time
+        csrf:
+          type: string
+    CambioClave:
+      type: object
+      additionalProperties: false
+      required:
+      - clave_actual
+      - clave_nueva
+      properties:
+        clave_actual:
+          type: string
+          minLength: 12
+          maxLength: 128
+          writeOnly: true
+        clave_nueva:
+          type: string
+          minLength: 12
+          maxLength: 128
+          writeOnly: true
+    Indicador:
+      type: object
+      additionalProperties: false
+      required:
+      - codigo
+      - nombre
+      - complejidad
+      - indicador
+      - anio
+      - n_egresos
+      - observado
+      - esperado
+      - oe
+      - ic_inf
+      - ic_sup
+      - lim_inf_95
+      - lim_sup_95
+      - lim_inf_998
+      - lim_sup_998
+      - situacion
+      - motivo_depende
+      - comparacion_grupo
+      - suprimido
+      properties:
+        codigo:
+          $ref: '#/components/schemas/CodigoHospital'
+        nombre:
+          $ref: '#/components/schemas/NombreHospital'
+        complejidad:
+          $ref: '#/components/schemas/Complejidad'
+        indicador:
+          $ref: '#/components/schemas/TipoIndicador'
+        anio:
+          $ref: '#/components/schemas/Anio'
+        n_egresos:
+          type: integer
+          minimum: 500
+        observado:
+          type:
+          - number
+          - 'null'
+          minimum: 0
+          description: Muertes o días de estadía
+        esperado:
+          type:
+          - number
+          - 'null'
+          exclusiveMinimum: 0
+        oe:
+          type:
+          - number
+          - 'null'
+          minimum: 0
+        ic_inf:
+          type:
+          - number
+          - 'null'
+          minimum: 0
+        ic_sup:
+          type:
+          - number
+          - 'null'
+          minimum: 0
+        lim_inf_95:
+          type:
+          - number
+          - 'null'
+          minimum: 0
+        lim_sup_95:
+          type:
+          - number
+          - 'null'
+          minimum: 0
+        lim_inf_998:
+          type:
+          - number
+          - 'null'
+          minimum: 0
+        lim_sup_998:
+          type:
+          - number
+          - 'null'
+          minimum: 0
+        situacion:
+          anyOf:
+          - $ref: '#/components/schemas/Situacion'
+          - type: 'null'
+        motivo_depende:
+          type: array
+          items:
+            type: string
+            enum:
+            - nivel_de_cuidado
+            - tipo_de_ingreso_y_procedencia
+        comparacion_grupo:
+          type: object
+          additionalProperties: false
+          required:
+          - oe
+          - zona
+          description: Comparación secundaria con hospitales de la misma complejidad
+          properties:
+            oe:
+              type:
+              - number
+              - 'null'
+              minimum: 0
+            zona:
+              anyOf:
+              - $ref: '#/components/schemas/Zona'
+              - type: 'null'
+        suprimido:
+          type: boolean
+    ListaIndicadores:
+      type: object
+      additionalProperties: false
+      required:
+      - version_datos
+      - orden
+      - total
+      - advertencias
+      - datos
+      properties:
+        version_datos:
+          type: string
+        orden:
+          type: string
+          const: codigo
+        total:
+          type: integer
+          minimum: 0
+        advertencias:
+          type: array
+          minItems: 1
+          items:
+            type: string
+        datos:
+          type: array
+          items:
+            $ref: '#/components/schemas/Indicador'
+    MedidaContexto:
+      type: object
+      additionalProperties: false
+      required:
+      - medida
+      - anio
+      - valor
+      - disponible
+      - suprimido
+      properties:
+        medida:
+          type: string
+          enum:
+          - traslado_saliente
+          - hospitalizacion_domiciliaria
+          - reingreso_30_dias
+          - exhaustividad_codificacion
+          - codigos_desenlace
+          - traslado_entrante
+        anio:
+          $ref: '#/components/schemas/Anio'
+        valor:
+          type:
+          - number
+          - 'null'
+          minimum: 0
+        disponible:
+          type: boolean
+        suprimido:
+          type: boolean
+    FichaHospital:
+      type: object
+      additionalProperties: false
+      required:
+      - version_datos
+      - codigo
+      - nombre
+      - complejidad
+      - indicadores
+      - contexto
+      - condiciones_lectura
+      - advertencias
+      properties:
+        version_datos:
+          type: string
+        codigo:
+          $ref: '#/components/schemas/CodigoHospital'
+        nombre:
+          $ref: '#/components/schemas/NombreHospital'
+        complejidad:
+          $ref: '#/components/schemas/Complejidad'
+        indicadores:
+          type: array
+          items:
+            $ref: '#/components/schemas/Indicador'
+        contexto:
+          type: array
+          items:
+            $ref: '#/components/schemas/MedidaContexto'
+        condiciones_lectura:
+          type: array
+          items:
+            type: object
+            additionalProperties: false
+            required:
+            - anio
+            - texto
+            - completa
+            properties:
+              completa:
+                type: boolean
+                description: Falso si faltó alguna medida de contexto para evaluarla
+              anio:
+                $ref: '#/components/schemas/Anio'
+              texto:
+                type: string
+        advertencias:
+          type: array
+          minItems: 1
+          items:
+            type: string
+    Metodologia:
+      type: object
+      additionalProperties: false
+      required:
+      - version_datos
+      - version_modelos
+      - secciones
+      - calidad
+      properties:
+        version_datos:
+          type: string
+        version_modelos:
+          type: string
+        secciones:
+          type: array
+          items:
+            type: object
+            additionalProperties: false
+            required:
+            - titulo
+            - texto
+            properties:
+              titulo:
+                type: string
+              texto:
+                type: string
+        calidad:
+          type: array
+          items:
+            type: object
+            additionalProperties: false
+            required:
+            - medida
+            - anio
+            - valor
+            - limite
+            - cumple
+            properties:
+              medida:
+                type: string
+              anio:
+                $ref: '#/components/schemas/Anio'
+              valor:
+                type: number
+              limite:
+                type:
+                - string
+                - 'null'
+              cumple:
+                type:
+                - boolean
+                - 'null'
+    Opcion:
+      type: object
+      additionalProperties: false
+      required:
+      - codigo
+      - texto
+      properties:
+        codigo:
+          type: string
+        texto:
+          type: string
+    FormularioDemo:
+      type: object
+      additionalProperties: false
+      required:
+      - sexo
+      - tipo_ingreso
+      - tipo_procedencia
+      - procedencia
+      - diagnosticos
+      - comorbilidades
+      properties:
+        sexo:
+          type: array
+          items:
+            $ref: '#/components/schemas/Opcion'
+        tipo_ingreso:
+          type: array
+          items:
+            $ref: '#/components/schemas/Opcion'
+        tipo_procedencia:
+          type: array
+          items:
+            $ref: '#/components/schemas/Opcion'
+        procedencia:
+          type: array
+          items:
+            $ref: '#/components/schemas/Opcion'
+        diagnosticos:
+          type: array
+          items:
+            $ref: '#/components/schemas/Opcion'
+        comorbilidades:
+          type: array
+          minItems: 26
+          maxItems: 26
+          items:
+            $ref: '#/components/schemas/Opcion'
+    PerfilSintetico:
+      type: object
+      additionalProperties: false
+      required:
+      - edad
+      - sexo
+      - tipo_ingreso
+      - tipo_procedencia
+      - procedencia
+      - diagnostico
+      - fin_de_semana
+      - comorbilidades
+      properties:
+        edad:
+          type: integer
+          minimum: 18
+          maximum: 110
+        sexo:
+          type: string
+        tipo_ingreso:
+          type: string
+        tipo_procedencia:
+          type: string
+        procedencia:
+          type: string
+        diagnostico:
+          type: string
+          pattern: ^[A-Z][0-9][0-9A-Z]$
+          description: Código CIE-10 de tres caracteres. El grupo clínico se obtiene de él.
+        fin_de_semana:
+          type: boolean
+        comorbilidades:
+          type: array
+          uniqueItems: true
+          maxItems: 26
+          items:
+            type: string
+            pattern: ^ELIX_(0[1-3]|0[5-9]|1[0-9]|2[0-1]|23|2[7-9]|3[0-1])$
+    Efecto:
+      type: object
+      additionalProperties: false
+      required:
+      - factor
+      - valor_sin_factor
+      - diferencia
+      properties:
+        factor:
+          type: string
+        valor_sin_factor:
+          type: number
+        diferencia:
+          type: number
+    Prediccion:
+      type: object
+      additionalProperties: false
+      required:
+      - mortalidad
+      - estadia
+      - version_modelos
+      - advertencia
+      properties:
+        mortalidad:
+          type: object
+          additionalProperties: false
+          required:
+          - probabilidad
+          - efectos
+          properties:
+            probabilidad:
+              type: number
+              minimum: 0
+              maximum: 1
+            efectos:
+              type: array
+              items:
+                $ref: '#/components/schemas/Efecto'
+        estadia:
+          type: object
+          additionalProperties: false
+          required:
+          - dias
+          - efectos
+          properties:
+            dias:
+              type: number
+              minimum: 0
+            efectos:
+              type: array
+              items:
+                $ref: '#/components/schemas/Efecto'
+        version_modelos:
+          type: string
+        advertencia:
+          type: string
+    Salud:
+      type: object
+      additionalProperties: false
+      required:
+      - estado
+      - version_datos
+      - version_modelos
+      properties:
+        estado:
+          type: string
+          const: listo
+        version_datos:
+          type: string
+        version_modelos:
+          type: string
+    Error:
+      type: object
+      additionalProperties: false
+      required:
+      - codigo
+      - mensaje
+      properties:
+        codigo:
+          type: string
+        mensaje:
+          type: string
+        campos:
+          type: array
+          items:
+            type: string
+    Condicion:
+      type: object
+      additionalProperties: false
+      required:
+      - variable
+      - valor
+      properties:
+        variable:
+          type: string
+          enum:
+          - edad
+          - sexo
+          - tipo_ingreso
+          - grupo_clinico
+          - comorbilidad
+        valor:
+          type: string
+    OpcionesFiltro:
+      type: object
+      additionalProperties: false
+      required:
+      - anios
+      - maximo_condiciones
+      - condiciones
+      properties:
+        anios:
+          type: array
+          minItems: 1
+          maxItems: 3
+          items:
+            $ref: '#/components/schemas/Anio'
+          description: 'Años que se juntan: los últimos 3 con datos de filtro, o menos si aún no hay 3'
+        maximo_condiciones:
+          type: integer
+          const: 3
+        condiciones:
+          type: array
+          items:
+            type: object
+            additionalProperties: false
+            required:
+            - variable
+            - valor
+            - texto
+            properties:
+              variable:
+                type: string
+                enum:
+                - edad
+                - sexo
+                - tipo_ingreso
+                - grupo_clinico
+                - comorbilidad
+              valor:
+                type: string
+              texto:
+                type: string
+    ConsultaFiltro:
+      type: object
+      additionalProperties: false
+      required:
+      - indicador
+      - condiciones
+      properties:
+        indicador:
+          $ref: '#/components/schemas/TipoIndicador'
+        condiciones:
+          type: array
+          minItems: 1
+          maxItems: 3
+          uniqueItems: true
+          items:
+            $ref: '#/components/schemas/Condicion'
+    ResultadoFiltro:
+      type: object
+      additionalProperties: false
+      required:
+      - version_datos
+      - anios
+      - tipo
+      - motivos
+      - resumen_nacional
+      - hospitales
+      - hospitales_no_mostrados
+      - advertencias
+      properties:
+        version_datos:
+          type: string
+        tipo:
+          type: string
+          enum:
+          - oe_por_hospital
+          - solo_resumen_nacional
+          - casos_insuficientes
+        motivos:
+          type: array
+          items:
+            type: string
+            enum:
+            - modelo_no_calibrado
+            - pocos_hospitales
+            - resultado_poco_confiable
+        resumen_nacional:
+          anyOf:
+          - type: object
+            additionalProperties: false
+            required:
+            - egresos_redondeados
+            - valor
+            properties:
+              egresos_redondeados:
+                type: integer
+                minimum: 100
+                multipleOf: 10
+              valor:
+                type:
+                - number
+                - 'null'
+                minimum: 0
+                description: Muertes por cada 100 egresos o promedio de días
+          - type: 'null'
+        hospitales:
+          type: array
+          description: Vacío salvo en oe_por_hospital. Ordenado por código. No lleva situación.
+          items:
+            type: object
+            additionalProperties: false
+            required:
+            - codigo
+            - nombre
+            - complejidad
+            - oe
+            - ic_inf
+            - ic_sup
+            properties:
+              codigo:
+                $ref: '#/components/schemas/CodigoHospital'
+              nombre:
+                $ref: '#/components/schemas/NombreHospital'
+              complejidad:
+                $ref: '#/components/schemas/Complejidad'
+              oe:
+                type: number
+                minimum: 0
+              ic_inf:
+                type: number
+                minimum: 0
+              ic_sup:
+                type: number
+                minimum: 0
+        hospitales_no_mostrados:
+          type: integer
+          minimum: 0
+        advertencias:
+          type: array
+          minItems: 1
+          items:
+            type: string
+        anios:
+          type: array
+          minItems: 1
+          maxItems: 3
+          items:
+            $ref: '#/components/schemas/Anio'
+          description: 'Años que se juntan: los últimos 3 con datos de filtro, o menos si aún no hay 3'
+    Administrador:
+      type: object
+      additionalProperties: false
+      required:
+      - id
+      - usuario
+      - activo
+      - creado_en
+      - creado_por
+      properties:
+        id:
+          type: string
+          format: uuid
+        usuario:
+          type: string
+        activo:
+          type: boolean
+        creado_en:
+          type: string
+          format: date-time
+        creado_por:
+          type:
+          - string
+          - 'null'
+    NuevoAdministrador:
+      type: object
+      additionalProperties: false
+      required:
+      - usuario
+      properties:
+        usuario:
+          type: string
+          minLength: 3
+          maxLength: 60
+    AdministradorCreado:
+      type: object
+      additionalProperties: false
+      required:
+      - administrador
+      - clave_temporal
+      properties:
+        administrador:
+          $ref: '#/components/schemas/Administrador'
+        clave_temporal:
+          type: string
+          readOnly: true
+    Carga:
+      type: object
+      additionalProperties: false
+      required:
+      - id
+      - anio
+      - estado
+      - creada_en
+      - creada_por
+      - controles
+      - error
+      - archivos_borrados
+      properties:
+        id:
+          type: string
+          format: uuid
+        anio:
+          $ref: '#/components/schemas/Anio'
+        estado:
+          type: string
+          enum:
+          - recibida
+          - procesando
+          - rechazada
+          - por_revisar
+          - publicada
+          - descartada
+        creada_en:
+          type: string
+          format: date-time
+        creada_por:
+          type: string
+        controles:
+          type: array
+          items:
+            type: object
+            additionalProperties: false
+            required:
+            - nombre
+            - valor
+            - limite
+            - cumple
+            - bloquea
+            properties:
+              nombre:
+                type: string
+              valor:
+                type: string
+              limite:
+                type: string
+              cumple:
+                type: boolean
+              bloquea:
+                type: boolean
+                description: Si bloquea y no se cumple, no se puede publicar
+        error:
+          type:
+          - string
+          - 'null'
+        archivos_borrados:
+          type: boolean
+    Accion:
+      type: object
+      additionalProperties: false
+      required:
+      - momento
+      - usuario
+      - accion
+      - detalle
+      properties:
+        momento:
+          type: string
+          format: date-time
+        usuario:
+          type: string
+        accion:
+          type: string
+        detalle:
+          type:
+          - string
+          - 'null'
+    AnioDisponible:
+      type: object
+      additionalProperties: false
+      required:
+      - anio
+      - uso
+      - origen
+      - hospitales
+      properties:
+        anio:
+          $ref: '#/components/schemas/Anio'
+        uso:
+          type: string
+          enum:
+          - calibracion
+          - evaluacion
+          - posterior
+          description: 2023 calibró los modelos, 2024 los evaluó y los siguientes son posteriores
+        origen:
+          type: string
+          enum:
+          - paquete_inicial
+          - cargado_en_plataforma
+        hospitales:
+          type: integer
+          minimum: 0
+    ResultadoAnual:
+      type: object
+      additionalProperties: false
+      required:
+      - anio
+      - oe
+      - ic_inf
+      - ic_sup
+      - situacion
+      - suprimido
+      properties:
+        anio:
+          $ref: '#/components/schemas/Anio'
+        oe:
+          type:
+          - number
+          - 'null'
+          minimum: 0
+        ic_inf:
+          type:
+          - number
+          - 'null'
+          minimum: 0
+        ic_sup:
+          type:
+          - number
+          - 'null'
+          minimum: 0
+        situacion:
+          anyOf:
+          - $ref: '#/components/schemas/Situacion'
+          - type: 'null'
+        suprimido:
+          type: boolean
+    Historial:
+      type: object
+      additionalProperties: false
+      required:
+      - version_datos
+      - orden
+      - anios
+      - hospitales
+      - advertencias
+      properties:
+        version_datos:
+          type: string
+        orden:
+          type: string
+          const: codigo
+        anios:
+          type: array
+          items:
+            $ref: '#/components/schemas/AnioDisponible'
+        hospitales:
+          type: array
+          items:
+            type: object
+            additionalProperties: false
+            required:
+            - codigo
+            - nombre
+            - complejidad
+            - resultados
+            properties:
+              codigo:
+                $ref: '#/components/schemas/CodigoHospital'
+              nombre:
+                $ref: '#/components/schemas/NombreHospital'
+              complejidad:
+                $ref: '#/components/schemas/Complejidad'
+              resultados:
+                type: array
+                description: Del año más antiguo al más reciente. Un año sin indicador no aparece.
+                items:
+                  $ref: '#/components/schemas/ResultadoAnual'
+        advertencias:
+          type: array
+          minItems: 1
+          items:
+            type: string
