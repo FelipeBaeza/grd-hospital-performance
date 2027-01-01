@@ -307,15 +307,13 @@
     "S13": "topes de estadía por GRD (no factible: sin puntos de corte)"
   },
   "plataforma": {
-    "mostrar_nombres_hospital": false,
+    "mostrar_nombres_hospital": true,
     "orden": "por codigo",
     "ranking": false,
-    "acceso_vista_institucional": [
-      "profesor guia",
-      "comite evaluador"
-    ],
-    "hasta": "respuesta escrita de FONASA y revision del Comite de Etica Institucional",
-    "estado": "por ratificar (D9); revierte E2 del 08-11-2026"
+    "estado": "decidida por el autor el 31-12-2026; por ratificar por el profesor (D9)",
+    "consulta": "abierta, sin cuenta",
+    "cuenta": "solo administradores",
+    "antes_de_abrir_en_internet": "solicitar respuesta escrita de FONASA y revision del Comite de Etica Institucional"
   },
   "cohorte": {
     "reglas": "enmienda 03 + v1.1",

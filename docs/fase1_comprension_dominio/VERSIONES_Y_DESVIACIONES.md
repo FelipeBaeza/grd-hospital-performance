@@ -77,6 +77,9 @@ El 03-12-2026 el autor cambió el enfoque del proyecto. La Fase 1 se reescribió
   de pares), que reemplazan la regla del 80 % de hospitales en la misma zona (D6).
 - **Plataforma.** Solo códigos y acceso restringido hasta la respuesta de FONASA y la revisión ética (D9). Revierte la
   desviación 13.
+  **Actualización del 31-12-2026:** el autor decidió mostrar nombre y código, con consulta abierta y cuenta solo para
+  administradores. La respuesta de FONASA y la revisión ética siguen pendientes y se solicitarán antes de abrir la
+  plataforma en internet. Falta la ratificación del profesor guía.
 
 **Cómo se protege la evaluación.** La v1.0 se escribió después de explorar los datos y de abrir 2024 dos veces con
 el enfoque anterior. Por eso no es un pre-registro. Todo análisis nuevo que exige se registra con fecha y código

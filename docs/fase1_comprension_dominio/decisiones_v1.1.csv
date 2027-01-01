@@ -7,7 +7,7 @@ D5,Medida de balance,"B1 a B4, C1 a C3 y condiciones de lectura con umbrales p10
 D6,Validez del indicador,Criterios V1 a V4,Por ratificar,Nueva: reemplaza la regla del 80 % de hospitales en la misma zona
 D7,Grupos de pares,Embudo principal con hospitales generales; cada instituto contra su propia historia (v1.1); pediatricos fuera,Por ratificar,"Cambia: antes, un solo embudo"
 D8,Re-basado,Recalibrar el esperado cada anio en el despliegue,Por ratificar,Nueva
-D9,Plataforma,Solo codigos y acceso restringido hasta la respuesta de FONASA y la revision etica,Por ratificar (autor y profesor),Revierte la decision del 08-11-2026 de mostrar nombres
+D9,Plataforma,Nombre y codigo con consulta abierta y cuenta solo para administradores; solicitar la respuesta de FONASA y la revision etica antes de abrir en internet,Decidida por el autor (31-12-2026); por ratificar (profesor),Retoma la decision del 08-11-2026 de mostrar nombres; antes se pedian solo codigos y acceso restringido
 D10,Diseno anidado,"Todo analisis nuevo: entrenar 2019-2021, elegir 2022, evaluar 2023; 2024 es dato secundario",Adoptada,Igual que las enmiendas del enfoque anterior
 D11,Comorbilidades que pueden ser complicaciones,Una sola lista (ELIX_04; 22; 24; 25; 26); salen del modelo principal y pasan a la sensibilidad S1,Adoptada; el profesor guia definio los modelos sin ellas (16-12-2026),Cambia: antes entraban al modelo principal
 D12,Cohorte,Reglas de la enmienda 03,Adoptada,Sin cambio
